@@ -1,0 +1,80 @@
+{
+  "status": "pass",
+  "private_verified_source": "internal/figure_style_v032.py",
+  "private_script_sha256": "792aa648fc5f05b648e55472ea6467fd6699c640d01254846b1cfe94595ddb55",
+  "portable_script_sha256": "fd2346a4385ff4267e3aed427dcbe1479b2098c1b008df980c6e763bff03d435",
+  "caption_sha256": "1d4f15b5deedd46726cfd30eda1979b8a6215bd9816c32992970256e0588e462",
+  "caption_wording_correction": {"figure": 2, "previous": "reported dose", "final": "reported concentration", "reason": "Terminology aligned to the plotted concentration variable; no changes to figures, scripts or source data."},
+  "release_doi": "10.5281/zenodo.25593191",
+  "release_version": "v2.1.0",
+  "release_commit": "bbc3c81137c2cbfee5a4ee6c401147d71c3fb1be",
+  "release_archive_sha256": "af826b8f0110a3e73825166985c2e26e3d29928eb49ea0dd8e8b817c28d0dac3",
+  "adaptations": [
+    "Explicit --repo-root and --out CLI",
+    "Read revision/ scripts and results plus root data/ and results/",
+    "Replace private Word/Figure1 guard with public canonical/prediction guards",
+    "No changes to plotting or numerical helper functions"
+  ],
+  "unchanged_function_AST": [
+    "composition",
+    "diagnostics",
+    "digest",
+    "domain_legend",
+    "evaluation_legend",
+    "grid",
+    "learning_line",
+    "panel",
+    "performance",
+    "read",
+    "save",
+    "source"
+  ],
+  "identical_pngs": {
+    "Figure_2.png": true,
+    "Figure_3.png": true,
+    "Figure_4.png": true,
+    "Figure_5.png": true,
+    "Figure_6.png": true
+  },
+  "identical_source_CSVs": {
+    "F2B_dose_ecdf.csv": true,
+    "F2D_context_shift.csv": true,
+    "F2E_unseen.csv": true,
+    "F2F_roles.csv": true,
+    "F3AB_point_intervals.csv": true,
+    "F4ABCD_coverage_intervals.csv": true,
+    "F4EF_partition.csv": true,
+    "F5A_distance_ecdf.csv": true,
+    "F5D_context_strata.csv": true,
+    "F5F_novelty.csv": true,
+    "F6F_matched.csv": true,
+    "F6_learning.csv": true
+  },
+  "mapped_input_hashes_identical": true,
+  "expected_input_sha256": {
+    "data/processed/canonical.csv": "4d82dcd72afe3752d38cb449725682760069c786ad2056a207e5a00394e1d0a3",
+    "revision/round2_diagnostic_predictions.csv": "b03fd507c514d614214709ec2607c209b1f6518e0fb47791107f462010593b9e",
+    "revision/revision_calibration_predictions.csv": "d864325a14ab87a12dc63821d3d3d9fa071c78ec175b5ed41e122382ac52724d",
+    "revision/round2_rf_point_intervals.csv": "87cbf217722b71a1ab02083b4e12569fdb7c0654e0066ca81c8f4b182f68c43f",
+    "revision/round2_distance_bins.csv": "573fa9924f8aa8b7300dbb842a9e610591e8dd18fee317d15ebb45135712d231",
+    "revision/round2_error_detection.csv": "737dc43172669159310385622a5c9f5331c56a1c53027b283dfc43d45946a69c",
+    "revision/round2_novelty_contrasts.csv": "6f3157dd52f103f7a38ca2fe65970e580e0683718e52bffc32ece3ed659b8a57",
+    "revision/round2_context_strata.csv": "39b16cc76db8cc14064790cffe20cc40f4db59b5af984fe6fb47af05a44a6ec5",
+    "revision/round2_source_diagnostics.csv": "a06f33bda6cc6c05cf0aec9265e45c4ee9762349f6335968aaa4c1bc2992664a",
+    "revision/round2_rf_coverage_intervals.csv": "d1681219b0eaf79746a1dad3e8fb87b15828265b59971801f705df0afc79eff5",
+    "revision/round2_variability_external_partitions.csv": "7d759b674b1055fa27161361e0cf46eaae40a2a67fa7270cc9332a58de5168fc",
+    "revision/repeat_results.json": "c83dd9cb91b2024eed37c58b4121f20476581e3491097c91d8b7d6da5d74d571",
+    "results/v2/learning_curve.csv": "3c4853d77cc6996ce7d10bb118dbad723b5bce6f2e751d586f2656941dd90ed7",
+    "revision/round2_variability_strict_learning_curve.csv": "5e3e342723ee431281d2f9c348751fcf8f2ccd28f87d6e685e68b0d3b39ab818",
+    "revision/revision_predictions.csv": "3d3dedca1ad1bc8f9d2736f3bebd8ffb6e3cfdd2af6cac42821b16572ea373e3",
+    "results/v2/predictions.csv": "ffb0754cb9c3ba108dcc7f869c148449f159e9fe387fd92c511b874c5d672c5c"
+  },
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.3.2",
+    "pandas": "2.2.2",
+    "matplotlib": "3.9.0",
+    "scikit-learn": "1.8.0"
+  },
+  "scope": "Additional presentation companion; not part of immutable v2.1.0 publication. No model fits, bootstrap reruns or figure1 dependency."
+}

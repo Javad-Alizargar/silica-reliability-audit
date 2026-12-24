@@ -2,11 +2,13 @@
 
 Upload labeled model predictions, check source separation, compare calibration rules and export an auditable reliability report. The standalone browser workbench runs locally and does not send uploaded files to a server.
 
-Version v2.1.0. This repository supplies data and code for a reproducible silica cytotoxicity benchmark and a reusable binary-prediction audit.
+Version v2.1.1. This repository supplies data and code for a reproducible silica cytotoxicity benchmark and a reusable binary-prediction audit.
 
 Software is licensed under [MIT](LICENSE). Original and derived data retain [CC BY-NC 4.0](DATA_LICENSE.md); the software license does not relicense the data.
 
-Version identifier for v2.1.0: [10.5281/zenodo.25593191](https://doi.org/10.5281/zenodo.25593191).
+Version identifier for v2.1.1: [10.5281/zenodo.25600853](https://doi.org/10.5281/zenodo.25600853).
+
+Version v2.1.1 adds the complete [presentation companion](presentation_companion/) and [final-figure reproduction instructions](PRESENTATION_REPRODUCTION.md). All computational scripts, predictions, source tables and scientific results remain byte-identical to [v2.1.0](https://doi.org/10.5281/zenodo.25593191). Only root README, citation metadata and the root release manifest change; the existing computational release and all earlier immutable versions are preserved.
 
 The original [release v2.0.1](https://github.com/Javad-Alizargar/silica-reliability-audit/releases/tag/v2.0.1) remains preserved at [Zenodo version DOI 10.5281/zenodo.24347308](https://doi.org/10.5281/zenodo.24347308). That immutable November baseline does not include the subsequent revision analyses.
 
