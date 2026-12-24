@@ -1,0 +1,5 @@
+regime,fit_domain,metric,contrast,n,sources,logistic_estimate,random_forest_estimate,difference,ci_lower,ci_upper,confidence_level,bootstrap_draws,finite_draws,undefined_draws,seed,inference
+study,full_range,auroc,logistic_minus_random_forest,4116,115,0.6951908063754675,0.668340748698493,0.02685005767697446,-0.020553568506139895,0.08381480092362113,0.95,2000,2000,0,20261118,conditional_on_fixed_primary_predictions
+study,full_range,brier,logistic_minus_random_forest,4116,115,0.24104682894835622,0.2499403493584023,-0.008893520410046069,-0.05000526429576548,0.02989986032698997,0.95,2000,2000,0,20261118,conditional_on_fixed_primary_predictions
+external,full_range,auroc,logistic_minus_random_forest,905,26,0.896483660130719,0.8736633986928104,0.022820261437908607,-0.040805715856311334,0.08783349261973028,0.95,2000,2000,0,20261118,conditional_on_fixed_primary_predictions
+external,full_range,brier,logistic_minus_random_forest,905,26,0.10965186932605342,0.11657768054792947,-0.006925811221876049,-0.03394949505918026,0.02367769956403709,0.95,2000,2000,0,20261118,conditional_on_fixed_primary_predictions

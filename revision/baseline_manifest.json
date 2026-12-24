@@ -1,0 +1,87 @@
+{
+  "commit": "ad5068d5391d03af0ee7616bff775555be210584",
+  "tag": "v2.0.1",
+  "version_doi": "10.5281/zenodo.24347308",
+  "repository": "https://github.com/Javad-Alizargar/silica-reliability-audit",
+  "files": [
+    {
+      "path": "data/processed/canonical.csv",
+      "bytes": 968518,
+      "sha256": "4d82dcd72afe3752d38cb449725682760069c786ad2056a207e5a00394e1d0a3"
+    },
+    {
+      "path": "results/split_membership.csv",
+      "bytes": 14152838,
+      "sha256": "fea0c695f632f4801e373f06177af03c44bcff64cbd8f76f83b0c843710d215e"
+    },
+    {
+      "path": "results/predictions.csv",
+      "bytes": 16028912,
+      "sha256": "75b9e281c4d1ce58f398be19fe83c6eab4e006f3466b040c3f3856a959eb20a7"
+    },
+    {
+      "path": "results/v2/predictions.csv",
+      "bytes": 2849482,
+      "sha256": "ffb0754cb9c3ba108dcc7f869c148449f159e9fe387fd92c511b874c5d672c5c"
+    },
+    {
+      "path": "results/v2/calibration_predictions.csv",
+      "bytes": 2172491,
+      "sha256": "d067a70e8967fef8248c58e24536efc0e2675673276c5a548a225c7112f21900"
+    },
+    {
+      "path": "results/v2/point_metrics.csv",
+      "bytes": 490,
+      "sha256": "80763825e7a5cb987d077c5ef040d73c3c9a20aaf4c4eba27394fad21fb1b92c"
+    },
+    {
+      "path": "results/v2/calibration_performance.csv",
+      "bytes": 19913,
+      "sha256": "1ec68a1166f83775509af14ea293edd6f632d05cc8c4c867a0ffca5937db82d7"
+    },
+    {
+      "path": "results/v2/learning_curve.csv",
+      "bytes": 31655,
+      "sha256": "3c4853d77cc6996ce7d10bb118dbad723b5bce6f2e751d586f2656941dd90ed7"
+    },
+    {
+      "path": "scripts/analyze.py",
+      "bytes": 8877,
+      "sha256": "3d6467be8c36abb171af365f0a11c91444a1df52f4e6cffb525c8a444eba7183"
+    },
+    {
+      "path": "scripts/reliability.py",
+      "bytes": 2317,
+      "sha256": "2f5814e8603965d73245936ed9f8e503c5e11d81c100a986eb86c18216aee0cc"
+    },
+    {
+      "path": "scripts/analyze_v2.py",
+      "bytes": 12994,
+      "sha256": "f6248bdff300e9d7800cf177678d9ffd119debd4d39e616c0385e63fba717869"
+    },
+    {
+      "path": "results/execution.json",
+      "bytes": 476,
+      "sha256": "ed67a0f208df2b695418a8cb4c28bbcc8abb63621dd5e2307704ae956c04a6bc"
+    },
+    {
+      "path": "results/v2/execution.json",
+      "bytes": 415,
+      "sha256": "b86aa927304dffe5ace62492d67d2c36328c012d2a078c8013d4880d25feae0d"
+    },
+    {
+      "path": "results/v2/thresholds.csv",
+      "bytes": 45633,
+      "sha256": "c506cc46a033e99d6f6369a8565a7bcbfc81a193a629560c3be10616d0533c6f"
+    }
+  ],
+  "external_workbook": {
+    "filename": "nn2c11968_si_003.xlsx",
+    "relative_download_destination": "revision/nn2c11968_si_003.xlsx",
+    "doi": "10.1021/acsnano.2c11968.s003",
+    "url": "https://ndownloader.figshare.com/files/40837010",
+    "bytes": 796716,
+    "sha256": "cb637a97a24166d13492a22102c913e45a3e868fab52a56f9fb97202552dfd87",
+    "license": "CC-BY-NC-4.0"
+  }
+}

@@ -1,0 +1,3 @@
+regime,n,positive,sources,coverage0,coverage1,whole_coverage,whole_n,single_rate,single_n,single_error_n,single_error,false_negative_n,two_label_n,empty_n
+study,4116,1457,115,0.9390748401654757,0.9045984900480439,0.782608695652174,90,0.26068999028182704,1073,301,0.2805219012115564,139,3043,0
+external,905,225,26,1.0,1.0,1.0,26,0.022099447513812154,20,0,0.0,0,885,0

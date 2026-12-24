@@ -1,0 +1,3948 @@
+{
+  "archive_commit": "ad5068d5391d03af0ee7616bff775555be210584",
+  "study_additional": [
+    {
+      "repeat": 3,
+      "fold_counts": [
+        {
+          "fit": {
+            "n": 2932,
+            "sources": 69,
+            "cytotoxic": 1010,
+            "non_cytotoxic": 1922
+          },
+          "calibration": {
+            "n": 741,
+            "sources": 23,
+            "cytotoxic": 302,
+            "non_cytotoxic": 439
+          },
+          "test": {
+            "n": 443,
+            "sources": 23,
+            "cytotoxic": 145,
+            "non_cytotoxic": 298
+          }
+        },
+        {
+          "fit": {
+            "n": 2514,
+            "sources": 69,
+            "cytotoxic": 729,
+            "non_cytotoxic": 1785
+          },
+          "calibration": {
+            "n": 970,
+            "sources": 23,
+            "cytotoxic": 424,
+            "non_cytotoxic": 546
+          },
+          "test": {
+            "n": 632,
+            "sources": 23,
+            "cytotoxic": 304,
+            "non_cytotoxic": 328
+          }
+        },
+        {
+          "fit": {
+            "n": 2717,
+            "sources": 69,
+            "cytotoxic": 991,
+            "non_cytotoxic": 1726
+          },
+          "calibration": {
+            "n": 498,
+            "sources": 23,
+            "cytotoxic": 174,
+            "non_cytotoxic": 324
+          },
+          "test": {
+            "n": 901,
+            "sources": 23,
+            "cytotoxic": 292,
+            "non_cytotoxic": 609
+          }
+        },
+        {
+          "fit": {
+            "n": 2071,
+            "sources": 69,
+            "cytotoxic": 817,
+            "non_cytotoxic": 1254
+          },
+          "calibration": {
+            "n": 792,
+            "sources": 23,
+            "cytotoxic": 210,
+            "non_cytotoxic": 582
+          },
+          "test": {
+            "n": 1253,
+            "sources": 23,
+            "cytotoxic": 430,
+            "non_cytotoxic": 823
+          }
+        },
+        {
+          "fit": {
+            "n": 2701,
+            "sources": 69,
+            "cytotoxic": 1003,
+            "non_cytotoxic": 1698
+          },
+          "calibration": {
+            "n": 528,
+            "sources": 23,
+            "cytotoxic": 168,
+            "non_cytotoxic": 360
+          },
+          "test": {
+            "n": 887,
+            "sources": 23,
+            "cytotoxic": 286,
+            "non_cytotoxic": 601
+          }
+        }
+      ],
+      "point": {
+        "n": 4116,
+        "sources": 115,
+        "cytotoxic": 1457,
+        "non_cytotoxic": 2659,
+        "auroc": 0.6606460543864572,
+        "average_precision": 0.4455249210993748,
+        "brier": 0.2535109058526723,
+        "source_balanced_brier": 0.21540640217293505,
+        "sensitivity_at_0_5": 0.4639670555936857,
+        "specificity_at_0_5": 0.735238811583302
+      },
+      "calibration": {
+        "pooled": {
+          "n": 4116,
+          "studies": 115,
+          "positive": 1457,
+          "row_coverage": 0.8406219630709426,
+          "study_coverage": 0.8873556138584162,
+          "whole_coverage": 0.5565217391304348,
+          "coverage_negative": 0.89206468597217,
+          "coverage_positive": 0.7467398764584763,
+          "singleton_rate": 0.5570942662779398,
+          "singleton_n": 2293,
+          "singleton_errors": 656,
+          "singleton_error": 0.28608809419973835,
+          "false_negative_n": 369,
+          "false_negative_fraction": 0.25326012354152366,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.4429057337220603,
+          "covered_positive": 1088,
+          "covered_negative": 2372,
+          "whole_sources_covered": 64
+        },
+        "one_per_study": {
+          "n": 4116,
+          "studies": 115,
+          "positive": 1457,
+          "row_coverage": 0.7917881438289601,
+          "study_coverage": 0.8137987861652362,
+          "whole_coverage": 0.3565217391304348,
+          "coverage_negative": 0.8612260248213615,
+          "coverage_positive": 0.6650652024708305,
+          "singleton_rate": 0.6669096209912536,
+          "singleton_n": 2745,
+          "singleton_errors": 815,
+          "singleton_error": 0.29690346083788705,
+          "false_negative_n": 467,
+          "false_negative_fraction": 0.3205216197666438,
+          "empty_rate": 0.01020408163265306,
+          "mean_set_size": 1.3126822157434401,
+          "covered_positive": 969,
+          "covered_negative": 2290,
+          "whole_sources_covered": 41
+        },
+        "study_max": {
+          "n": 4116,
+          "studies": 115,
+          "positive": 1457,
+          "row_coverage": 0.9929543245869776,
+          "study_coverage": 0.9959832340473654,
+          "whole_coverage": 0.9391304347826087,
+          "coverage_negative": 0.9996239187664535,
+          "coverage_positive": 0.9807824296499656,
+          "singleton_rate": 0.11491739552964043,
+          "singleton_n": 473,
+          "singleton_errors": 29,
+          "singleton_error": 0.0613107822410148,
+          "false_negative_n": 28,
+          "false_negative_fraction": 0.019217570350034317,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.8850826044703595,
+          "covered_positive": 1429,
+          "covered_negative": 2658,
+          "whole_sources_covered": 108
+        },
+        "label_conditional": {
+          "n": 4116,
+          "studies": 115,
+          "positive": 1457,
+          "row_coverage": 0.8058794946550049,
+          "study_coverage": 0.8482347874150823,
+          "whole_coverage": 0.40869565217391307,
+          "coverage_negative": 0.790898834148176,
+          "coverage_positive": 0.8332189430336308,
+          "singleton_rate": 0.6115160349854227,
+          "singleton_n": 2517,
+          "singleton_errors": 799,
+          "singleton_error": 0.3174413984902662,
+          "false_negative_n": 243,
+          "false_negative_fraction": 0.16678105696636925,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.3884839650145773,
+          "covered_positive": 1214,
+          "covered_negative": 2103,
+          "whole_sources_covered": 47
+        }
+      }
+    },
+    {
+      "repeat": 4,
+      "fold_counts": [
+        {
+          "fit": {
+            "n": 2231,
+            "sources": 69,
+            "cytotoxic": 573,
+            "non_cytotoxic": 1658
+          },
+          "calibration": {
+            "n": 699,
+            "sources": 23,
+            "cytotoxic": 322,
+            "non_cytotoxic": 377
+          },
+          "test": {
+            "n": 1186,
+            "sources": 23,
+            "cytotoxic": 562,
+            "non_cytotoxic": 624
+          }
+        },
+        {
+          "fit": {
+            "n": 2829,
+            "sources": 69,
+            "cytotoxic": 1070,
+            "non_cytotoxic": 1759
+          },
+          "calibration": {
+            "n": 800,
+            "sources": 23,
+            "cytotoxic": 246,
+            "non_cytotoxic": 554
+          },
+          "test": {
+            "n": 487,
+            "sources": 23,
+            "cytotoxic": 141,
+            "non_cytotoxic": 346
+          }
+        },
+        {
+          "fit": {
+            "n": 1931,
+            "sources": 69,
+            "cytotoxic": 787,
+            "non_cytotoxic": 1144
+          },
+          "calibration": {
+            "n": 1243,
+            "sources": 23,
+            "cytotoxic": 483,
+            "non_cytotoxic": 760
+          },
+          "test": {
+            "n": 942,
+            "sources": 23,
+            "cytotoxic": 187,
+            "non_cytotoxic": 755
+          }
+        },
+        {
+          "fit": {
+            "n": 2194,
+            "sources": 69,
+            "cytotoxic": 721,
+            "non_cytotoxic": 1473
+          },
+          "calibration": {
+            "n": 1478,
+            "sources": 23,
+            "cytotoxic": 585,
+            "non_cytotoxic": 893
+          },
+          "test": {
+            "n": 444,
+            "sources": 23,
+            "cytotoxic": 151,
+            "non_cytotoxic": 293
+          }
+        },
+        {
+          "fit": {
+            "n": 2629,
+            "sources": 69,
+            "cytotoxic": 868,
+            "non_cytotoxic": 1761
+          },
+          "calibration": {
+            "n": 430,
+            "sources": 23,
+            "cytotoxic": 173,
+            "non_cytotoxic": 257
+          },
+          "test": {
+            "n": 1057,
+            "sources": 23,
+            "cytotoxic": 416,
+            "non_cytotoxic": 641
+          }
+        }
+      ],
+      "point": {
+        "n": 4116,
+        "sources": 115,
+        "cytotoxic": 1457,
+        "non_cytotoxic": 2659,
+        "auroc": 0.696430170852388,
+        "average_precision": 0.4896483805349884,
+        "brier": 0.23145841870242034,
+        "source_balanced_brier": 0.2022143498638984,
+        "sensitivity_at_0_5": 0.47014413177762526,
+        "specificity_at_0_5": 0.7856336968785258
+      },
+      "calibration": {
+        "pooled": {
+          "n": 4116,
+          "studies": 115,
+          "positive": 1457,
+          "row_coverage": 0.8768221574344023,
+          "study_coverage": 0.9155604655266038,
+          "whole_coverage": 0.5217391304347826,
+          "coverage_negative": 0.9183903723204212,
+          "coverage_positive": 0.8009608785175018,
+          "singleton_rate": 0.4897959183673469,
+          "singleton_n": 2016,
+          "singleton_errors": 507,
+          "singleton_error": 0.25148809523809523,
+          "false_negative_n": 290,
+          "false_negative_fraction": 0.19903912148249828,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.510204081632653,
+          "covered_positive": 1167,
+          "covered_negative": 2442,
+          "whole_sources_covered": 60
+        },
+        "one_per_study": {
+          "n": 4116,
+          "studies": 115,
+          "positive": 1457,
+          "row_coverage": 0.8882410106899903,
+          "study_coverage": 0.9186705716486288,
+          "whole_coverage": 0.5391304347826087,
+          "coverage_negative": 0.9225272658894321,
+          "coverage_positive": 0.8256691832532601,
+          "singleton_rate": 0.46574344023323616,
+          "singleton_n": 1917,
+          "singleton_errors": 460,
+          "singleton_error": 0.23995826812728221,
+          "false_negative_n": 254,
+          "false_negative_fraction": 0.17433081674673986,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.534256559766764,
+          "covered_positive": 1203,
+          "covered_negative": 2453,
+          "whole_sources_covered": 62
+        },
+        "study_max": {
+          "n": 4116,
+          "studies": 115,
+          "positive": 1457,
+          "row_coverage": 0.9849368318756074,
+          "study_coverage": 0.9948415511882137,
+          "whole_coverage": 0.9478260869565217,
+          "coverage_negative": 0.9977435125987213,
+          "coverage_positive": 0.9615648592999314,
+          "singleton_rate": 0.1239067055393586,
+          "singleton_n": 510,
+          "singleton_errors": 62,
+          "singleton_error": 0.12156862745098039,
+          "false_negative_n": 56,
+          "false_negative_fraction": 0.038435140700068635,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.8760932944606414,
+          "covered_positive": 1401,
+          "covered_negative": 2653,
+          "whole_sources_covered": 109
+        },
+        "label_conditional": {
+          "n": 4116,
+          "studies": 115,
+          "positive": 1457,
+          "row_coverage": 0.8498542274052479,
+          "study_coverage": 0.8961673545583303,
+          "whole_coverage": 0.4956521739130435,
+          "coverage_negative": 0.8555848063181647,
+          "coverage_positive": 0.8393960192175703,
+          "singleton_rate": 0.5376579203109816,
+          "singleton_n": 2213,
+          "singleton_errors": 618,
+          "singleton_error": 0.2792589245368278,
+          "false_negative_n": 234,
+          "false_negative_fraction": 0.16060398078242966,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.4623420796890185,
+          "covered_positive": 1223,
+          "covered_negative": 2275,
+          "whole_sources_covered": 57
+        }
+      }
+    },
+    {
+      "repeat": 5,
+      "fold_counts": [
+        {
+          "fit": {
+            "n": 1600,
+            "sources": 69,
+            "cytotoxic": 480,
+            "non_cytotoxic": 1120
+          },
+          "calibration": {
+            "n": 671,
+            "sources": 23,
+            "cytotoxic": 298,
+            "non_cytotoxic": 373
+          },
+          "test": {
+            "n": 1845,
+            "sources": 23,
+            "cytotoxic": 679,
+            "non_cytotoxic": 1166
+          }
+        },
+        {
+          "fit": {
+            "n": 2319,
+            "sources": 69,
+            "cytotoxic": 711,
+            "non_cytotoxic": 1608
+          },
+          "calibration": {
+            "n": 945,
+            "sources": 23,
+            "cytotoxic": 414,
+            "non_cytotoxic": 531
+          },
+          "test": {
+            "n": 852,
+            "sources": 23,
+            "cytotoxic": 332,
+            "non_cytotoxic": 520
+          }
+        },
+        {
+          "fit": {
+            "n": 2672,
+            "sources": 69,
+            "cytotoxic": 928,
+            "non_cytotoxic": 1744
+          },
+          "calibration": {
+            "n": 953,
+            "sources": 23,
+            "cytotoxic": 374,
+            "non_cytotoxic": 579
+          },
+          "test": {
+            "n": 491,
+            "sources": 23,
+            "cytotoxic": 155,
+            "non_cytotoxic": 336
+          }
+        },
+        {
+          "fit": {
+            "n": 2780,
+            "sources": 69,
+            "cytotoxic": 1106,
+            "non_cytotoxic": 1674
+          },
+          "calibration": {
+            "n": 885,
+            "sources": 23,
+            "cytotoxic": 253,
+            "non_cytotoxic": 632
+          },
+          "test": {
+            "n": 451,
+            "sources": 23,
+            "cytotoxic": 98,
+            "non_cytotoxic": 353
+          }
+        },
+        {
+          "fit": {
+            "n": 2824,
+            "sources": 69,
+            "cytotoxic": 920,
+            "non_cytotoxic": 1904
+          },
+          "calibration": {
+            "n": 815,
+            "sources": 23,
+            "cytotoxic": 344,
+            "non_cytotoxic": 471
+          },
+          "test": {
+            "n": 477,
+            "sources": 23,
+            "cytotoxic": 193,
+            "non_cytotoxic": 284
+          }
+        }
+      ],
+      "point": {
+        "n": 4116,
+        "sources": 115,
+        "cytotoxic": 1457,
+        "non_cytotoxic": 2659,
+        "auroc": 0.6812337271302215,
+        "average_precision": 0.47968708037028185,
+        "brier": 0.24026289014716196,
+        "source_balanced_brier": 0.21031660911917371,
+        "sensitivity_at_0_5": 0.45229924502402197,
+        "specificity_at_0_5": 0.7901466716810831
+      },
+      "calibration": {
+        "pooled": {
+          "n": 4116,
+          "studies": 115,
+          "positive": 1457,
+          "row_coverage": 0.8675898931000972,
+          "study_coverage": 0.9167160015428082,
+          "whole_coverage": 0.5652173913043478,
+          "coverage_negative": 0.9172621286197818,
+          "coverage_positive": 0.7769389155799589,
+          "singleton_rate": 0.47254616132167154,
+          "singleton_n": 1945,
+          "singleton_errors": 545,
+          "singleton_error": 0.2802056555269923,
+          "false_negative_n": 325,
+          "false_negative_fraction": 0.2230610844200412,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.5274538386783285,
+          "covered_positive": 1132,
+          "covered_negative": 2439,
+          "whole_sources_covered": 65
+        },
+        "one_per_study": {
+          "n": 4116,
+          "studies": 115,
+          "positive": 1457,
+          "row_coverage": 0.8406219630709426,
+          "study_coverage": 0.9013162942629664,
+          "whole_coverage": 0.5478260869565217,
+          "coverage_negative": 0.9033471229785633,
+          "coverage_positive": 0.726149622512011,
+          "singleton_rate": 0.5335276967930029,
+          "singleton_n": 2196,
+          "singleton_errors": 656,
+          "singleton_error": 0.2987249544626594,
+          "false_negative_n": 399,
+          "false_negative_fraction": 0.273850377487989,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.466472303206997,
+          "covered_positive": 1058,
+          "covered_negative": 2402,
+          "whole_sources_covered": 63
+        },
+        "study_max": {
+          "n": 4116,
+          "studies": 115,
+          "positive": 1457,
+          "row_coverage": 0.9931972789115646,
+          "study_coverage": 0.9986331894585395,
+          "whole_coverage": 0.9652173913043478,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9807824296499656,
+          "singleton_rate": 0.0738581146744412,
+          "singleton_n": 304,
+          "singleton_errors": 28,
+          "singleton_error": 0.09210526315789473,
+          "false_negative_n": 28,
+          "false_negative_fraction": 0.019217570350034317,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.9261418853255587,
+          "covered_positive": 1429,
+          "covered_negative": 2659,
+          "whole_sources_covered": 111
+        },
+        "label_conditional": {
+          "n": 4116,
+          "studies": 115,
+          "positive": 1457,
+          "row_coverage": 0.8462099125364432,
+          "study_coverage": 0.8752206449253392,
+          "whole_coverage": 0.43478260869565216,
+          "coverage_negative": 0.8537044001504325,
+          "coverage_positive": 0.8325326012354153,
+          "singleton_rate": 0.4616132167152575,
+          "singleton_n": 1900,
+          "singleton_errors": 633,
+          "singleton_error": 0.3331578947368421,
+          "false_negative_n": 244,
+          "false_negative_fraction": 0.16746739876458477,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.5383867832847424,
+          "covered_positive": 1213,
+          "covered_negative": 2270,
+          "whole_sources_covered": 50
+        }
+      }
+    }
+  ],
+  "external_additional": [
+    {
+      "repeat": 5,
+      "partition_counts": {
+        "fit": {
+          "n": 2119,
+          "sources": 86,
+          "cytotoxic": 726,
+          "non_cytotoxic": 1393
+        },
+        "calibration": {
+          "n": 1997,
+          "sources": 29,
+          "cytotoxic": 731,
+          "non_cytotoxic": 1266
+        },
+        "test": {
+          "n": 905,
+          "sources": 26,
+          "cytotoxic": 225,
+          "non_cytotoxic": 680
+        }
+      },
+      "point": {
+        "n": 905,
+        "sources": 26,
+        "cytotoxic": 225,
+        "non_cytotoxic": 680,
+        "auroc": 0.873173202614379,
+        "average_precision": 0.7210116759783813,
+        "brier": 0.11729276580886722,
+        "source_balanced_brier": 0.15430582125536424,
+        "sensitivity_at_0_5": 0.4533333333333333,
+        "specificity_at_0_5": 0.9426470588235294
+      },
+      "calibration": {
+        "pooled": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9911602209944751,
+          "study_coverage": 0.9874666999667,
+          "whole_coverage": 0.8846153846153846,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9644444444444444,
+          "singleton_rate": 0.292817679558011,
+          "singleton_n": 265,
+          "singleton_errors": 8,
+          "singleton_error": 0.03018867924528302,
+          "false_negative_n": 8,
+          "false_negative_fraction": 0.035555555555555556,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.707182320441989,
+          "covered_positive": 217,
+          "covered_negative": 680,
+          "whole_sources_covered": 23
+        },
+        "one_per_study": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9933701657458563,
+          "study_coverage": 0.9882700632700632,
+          "whole_coverage": 0.8846153846153846,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9733333333333334,
+          "singleton_rate": 0.19668508287292819,
+          "singleton_n": 178,
+          "singleton_errors": 6,
+          "singleton_error": 0.033707865168539325,
+          "false_negative_n": 6,
+          "false_negative_fraction": 0.02666666666666667,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.803314917127072,
+          "covered_positive": 219,
+          "covered_negative": 680,
+          "whole_sources_covered": 23
+        },
+        "study_max": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 1.0,
+          "study_coverage": 1.0,
+          "whole_coverage": 1.0,
+          "coverage_negative": 1.0,
+          "coverage_positive": 1.0,
+          "singleton_rate": 0.0,
+          "singleton_n": 0,
+          "singleton_errors": 0,
+          "singleton_error": null,
+          "false_negative_n": 0,
+          "false_negative_fraction": 0.0,
+          "empty_rate": 0.0,
+          "mean_set_size": 2.0,
+          "covered_positive": 225,
+          "covered_negative": 680,
+          "whole_sources_covered": 26
+        },
+        "label_conditional": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.994475138121547,
+          "study_coverage": 0.9886363636363635,
+          "whole_coverage": 0.9230769230769231,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9777777777777777,
+          "singleton_rate": 0.19337016574585636,
+          "singleton_n": 175,
+          "singleton_errors": 5,
+          "singleton_error": 0.02857142857142857,
+          "false_negative_n": 5,
+          "false_negative_fraction": 0.022222222222222223,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.8066298342541436,
+          "covered_positive": 220,
+          "covered_negative": 680,
+          "whole_sources_covered": 24
+        }
+      }
+    },
+    {
+      "repeat": 6,
+      "partition_counts": {
+        "fit": {
+          "n": 2772,
+          "sources": 86,
+          "cytotoxic": 873,
+          "non_cytotoxic": 1899
+        },
+        "calibration": {
+          "n": 1344,
+          "sources": 29,
+          "cytotoxic": 584,
+          "non_cytotoxic": 760
+        },
+        "test": {
+          "n": 905,
+          "sources": 26,
+          "cytotoxic": 225,
+          "non_cytotoxic": 680
+        }
+      },
+      "point": {
+        "n": 905,
+        "sources": 26,
+        "cytotoxic": 225,
+        "non_cytotoxic": 680,
+        "auroc": 0.8766503267973856,
+        "average_precision": 0.7131592984899463,
+        "brier": 0.1213691578748087,
+        "source_balanced_brier": 0.14000627945826663,
+        "sensitivity_at_0_5": 0.36,
+        "specificity_at_0_5": 0.9632352941176471
+      },
+      "calibration": {
+        "pooled": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9712707182320443,
+          "study_coverage": 0.983583179218853,
+          "whole_coverage": 0.6923076923076923,
+          "coverage_negative": 0.9897058823529412,
+          "coverage_positive": 0.9155555555555556,
+          "singleton_rate": 0.5535911602209945,
+          "singleton_n": 501,
+          "singleton_errors": 26,
+          "singleton_error": 0.05189620758483034,
+          "false_negative_n": 19,
+          "false_negative_fraction": 0.08444444444444445,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.4464088397790056,
+          "covered_positive": 206,
+          "covered_negative": 673,
+          "whole_sources_covered": 18
+        },
+        "one_per_study": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9447513812154696,
+          "study_coverage": 0.9568403298953585,
+          "whole_coverage": 0.5384615384615384,
+          "coverage_negative": 0.9897058823529412,
+          "coverage_positive": 0.8088888888888889,
+          "singleton_rate": 0.6651933701657459,
+          "singleton_n": 602,
+          "singleton_errors": 50,
+          "singleton_error": 0.08305647840531562,
+          "false_negative_n": 43,
+          "false_negative_fraction": 0.19111111111111112,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.3348066298342542,
+          "covered_positive": 182,
+          "covered_negative": 673,
+          "whole_sources_covered": 14
+        },
+        "study_max": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9977900552486187,
+          "study_coverage": 0.9991258741258741,
+          "whole_coverage": 0.9615384615384616,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9911111111111112,
+          "singleton_rate": 0.12265193370165746,
+          "singleton_n": 111,
+          "singleton_errors": 2,
+          "singleton_error": 0.018018018018018018,
+          "false_negative_n": 2,
+          "false_negative_fraction": 0.008888888888888889,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.8773480662983426,
+          "covered_positive": 223,
+          "covered_negative": 680,
+          "whole_sources_covered": 25
+        },
+        "label_conditional": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9767955801104973,
+          "study_coverage": 0.9807515233369123,
+          "whole_coverage": 0.6153846153846154,
+          "coverage_negative": 0.9735294117647059,
+          "coverage_positive": 0.9866666666666667,
+          "singleton_rate": 0.2751381215469613,
+          "singleton_n": 249,
+          "singleton_errors": 21,
+          "singleton_error": 0.08433734939759036,
+          "false_negative_n": 3,
+          "false_negative_fraction": 0.013333333333333334,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.7248618784530387,
+          "covered_positive": 222,
+          "covered_negative": 662,
+          "whole_sources_covered": 16
+        }
+      }
+    },
+    {
+      "repeat": 7,
+      "partition_counts": {
+        "fit": {
+          "n": 2891,
+          "sources": 86,
+          "cytotoxic": 972,
+          "non_cytotoxic": 1919
+        },
+        "calibration": {
+          "n": 1225,
+          "sources": 29,
+          "cytotoxic": 485,
+          "non_cytotoxic": 740
+        },
+        "test": {
+          "n": 905,
+          "sources": 26,
+          "cytotoxic": 225,
+          "non_cytotoxic": 680
+        }
+      },
+      "point": {
+        "n": 905,
+        "sources": 26,
+        "cytotoxic": 225,
+        "non_cytotoxic": 680,
+        "auroc": 0.8955784313725491,
+        "average_precision": 0.7815820050063497,
+        "brier": 0.10730864773467241,
+        "source_balanced_brier": 0.1331927650913035,
+        "sensitivity_at_0_5": 0.5422222222222223,
+        "specificity_at_0_5": 0.9779411764705882
+      },
+      "calibration": {
+        "pooled": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9679558011049724,
+          "study_coverage": 0.9668044321270126,
+          "whole_coverage": 0.6153846153846154,
+          "coverage_negative": 0.9985294117647059,
+          "coverage_positive": 0.8755555555555555,
+          "singleton_rate": 0.5867403314917127,
+          "singleton_n": 531,
+          "singleton_errors": 29,
+          "singleton_error": 0.054613935969868174,
+          "false_negative_n": 28,
+          "false_negative_fraction": 0.12444444444444444,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.4132596685082872,
+          "covered_positive": 197,
+          "covered_negative": 679,
+          "whole_sources_covered": 16
+        },
+        "one_per_study": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.994475138121547,
+          "study_coverage": 0.9929695304695305,
+          "whole_coverage": 0.8846153846153846,
+          "coverage_negative": 0.9985294117647059,
+          "coverage_positive": 0.9822222222222222,
+          "singleton_rate": 0.36464088397790057,
+          "singleton_n": 330,
+          "singleton_errors": 5,
+          "singleton_error": 0.015151515151515152,
+          "false_negative_n": 4,
+          "false_negative_fraction": 0.017777777777777778,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.6353591160220995,
+          "covered_positive": 221,
+          "covered_negative": 679,
+          "whole_sources_covered": 23
+        },
+        "study_max": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 1.0,
+          "study_coverage": 1.0,
+          "whole_coverage": 1.0,
+          "coverage_negative": 1.0,
+          "coverage_positive": 1.0,
+          "singleton_rate": 0.08508287292817679,
+          "singleton_n": 77,
+          "singleton_errors": 0,
+          "singleton_error": 0.0,
+          "false_negative_n": 0,
+          "false_negative_fraction": 0.0,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.9149171270718233,
+          "covered_positive": 225,
+          "covered_negative": 680,
+          "whole_sources_covered": 26
+        },
+        "label_conditional": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9767955801104973,
+          "study_coverage": 0.9761066890099148,
+          "whole_coverage": 0.6923076923076923,
+          "coverage_negative": 0.9970588235294118,
+          "coverage_positive": 0.9155555555555556,
+          "singleton_rate": 0.5281767955801105,
+          "singleton_n": 478,
+          "singleton_errors": 21,
+          "singleton_error": 0.043933054393305436,
+          "false_negative_n": 19,
+          "false_negative_fraction": 0.08444444444444445,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.4718232044198896,
+          "covered_positive": 206,
+          "covered_negative": 678,
+          "whole_sources_covered": 18
+        }
+      }
+    },
+    {
+      "repeat": 8,
+      "partition_counts": {
+        "fit": {
+          "n": 3244,
+          "sources": 86,
+          "cytotoxic": 1132,
+          "non_cytotoxic": 2112
+        },
+        "calibration": {
+          "n": 872,
+          "sources": 29,
+          "cytotoxic": 325,
+          "non_cytotoxic": 547
+        },
+        "test": {
+          "n": 905,
+          "sources": 26,
+          "cytotoxic": 225,
+          "non_cytotoxic": 680
+        }
+      },
+      "point": {
+        "n": 905,
+        "sources": 26,
+        "cytotoxic": 225,
+        "non_cytotoxic": 680,
+        "auroc": 0.8738398692810457,
+        "average_precision": 0.7566593795153864,
+        "brier": 0.11349147655484013,
+        "source_balanced_brier": 0.13007548832660928,
+        "sensitivity_at_0_5": 0.5555555555555556,
+        "specificity_at_0_5": 0.9558823529411765
+      },
+      "calibration": {
+        "pooled": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9646408839779006,
+          "study_coverage": 0.9608756737788995,
+          "whole_coverage": 0.6153846153846154,
+          "coverage_negative": 0.9955882352941177,
+          "coverage_positive": 0.8711111111111111,
+          "singleton_rate": 0.6165745856353592,
+          "singleton_n": 558,
+          "singleton_errors": 32,
+          "singleton_error": 0.05734767025089606,
+          "false_negative_n": 29,
+          "false_negative_fraction": 0.1288888888888889,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.383425414364641,
+          "covered_positive": 196,
+          "covered_negative": 677,
+          "whole_sources_covered": 16
+        },
+        "one_per_study": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9812154696132597,
+          "study_coverage": 0.9866601140794689,
+          "whole_coverage": 0.7692307692307693,
+          "coverage_negative": 0.9985294117647059,
+          "coverage_positive": 0.9288888888888889,
+          "singleton_rate": 0.45966850828729283,
+          "singleton_n": 416,
+          "singleton_errors": 17,
+          "singleton_error": 0.040865384615384616,
+          "false_negative_n": 16,
+          "false_negative_fraction": 0.07111111111111111,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.5403314917127071,
+          "covered_positive": 209,
+          "covered_negative": 679,
+          "whole_sources_covered": 20
+        },
+        "study_max": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9955801104972376,
+          "study_coverage": 0.9968156843156842,
+          "whole_coverage": 0.9230769230769231,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9822222222222222,
+          "singleton_rate": 0.18121546961325966,
+          "singleton_n": 164,
+          "singleton_errors": 4,
+          "singleton_error": 0.024390243902439025,
+          "false_negative_n": 4,
+          "false_negative_fraction": 0.017777777777777778,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.8187845303867403,
+          "covered_positive": 221,
+          "covered_negative": 680,
+          "whole_sources_covered": 24
+        },
+        "label_conditional": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9458563535911603,
+          "study_coverage": 0.9122472189004446,
+          "whole_coverage": 0.38461538461538464,
+          "coverage_negative": 0.9970588235294118,
+          "coverage_positive": 0.7911111111111111,
+          "singleton_rate": 0.6850828729281768,
+          "singleton_n": 620,
+          "singleton_errors": 49,
+          "singleton_error": 0.07903225806451612,
+          "false_negative_n": 47,
+          "false_negative_fraction": 0.2088888888888889,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.3149171270718232,
+          "covered_positive": 178,
+          "covered_negative": 678,
+          "whole_sources_covered": 10
+        }
+      }
+    },
+    {
+      "repeat": 9,
+      "partition_counts": {
+        "fit": {
+          "n": 3099,
+          "sources": 86,
+          "cytotoxic": 1131,
+          "non_cytotoxic": 1968
+        },
+        "calibration": {
+          "n": 1017,
+          "sources": 29,
+          "cytotoxic": 326,
+          "non_cytotoxic": 691
+        },
+        "test": {
+          "n": 905,
+          "sources": 26,
+          "cytotoxic": 225,
+          "non_cytotoxic": 680
+        }
+      },
+      "point": {
+        "n": 905,
+        "sources": 26,
+        "cytotoxic": 225,
+        "non_cytotoxic": 680,
+        "auroc": 0.9165588235294118,
+        "average_precision": 0.8329980201439573,
+        "brier": 0.0966573634606108,
+        "source_balanced_brier": 0.11934194316450651,
+        "sensitivity_at_0_5": 0.6933333333333334,
+        "specificity_at_0_5": 0.9455882352941176
+      },
+      "calibration": {
+        "pooled": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9845303867403314,
+          "study_coverage": 0.9766192141192143,
+          "whole_coverage": 0.7692307692307693,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9377777777777778,
+          "singleton_rate": 0.5082872928176796,
+          "singleton_n": 460,
+          "singleton_errors": 14,
+          "singleton_error": 0.030434782608695653,
+          "false_negative_n": 14,
+          "false_negative_fraction": 0.06222222222222222,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.4917127071823204,
+          "covered_positive": 211,
+          "covered_negative": 680,
+          "whole_sources_covered": 20
+        },
+        "one_per_study": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9734806629834254,
+          "study_coverage": 0.9660940664972923,
+          "whole_coverage": 0.6923076923076923,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.8933333333333333,
+          "singleton_rate": 0.6232044198895028,
+          "singleton_n": 564,
+          "singleton_errors": 24,
+          "singleton_error": 0.0425531914893617,
+          "false_negative_n": 24,
+          "false_negative_fraction": 0.10666666666666667,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.3767955801104972,
+          "covered_positive": 201,
+          "covered_negative": 680,
+          "whole_sources_covered": 18
+        },
+        "study_max": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 1.0,
+          "study_coverage": 1.0,
+          "whole_coverage": 1.0,
+          "coverage_negative": 1.0,
+          "coverage_positive": 1.0,
+          "singleton_rate": 0.06740331491712707,
+          "singleton_n": 61,
+          "singleton_errors": 0,
+          "singleton_error": 0.0,
+          "false_negative_n": 0,
+          "false_negative_fraction": 0.0,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.9325966850828729,
+          "covered_positive": 225,
+          "covered_negative": 680,
+          "whole_sources_covered": 26
+        },
+        "label_conditional": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9767955801104973,
+          "study_coverage": 0.9730047868093409,
+          "whole_coverage": 0.6538461538461539,
+          "coverage_negative": 0.9720588235294118,
+          "coverage_positive": 0.9911111111111112,
+          "singleton_rate": 0.35911602209944754,
+          "singleton_n": 325,
+          "singleton_errors": 21,
+          "singleton_error": 0.06461538461538462,
+          "false_negative_n": 2,
+          "false_negative_fraction": 0.008888888888888889,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.6408839779005524,
+          "covered_positive": 223,
+          "covered_negative": 661,
+          "whole_sources_covered": 17
+        }
+      }
+    }
+  ],
+  "learning_additional": [
+    {
+      "repeat": 5,
+      "fitting_sources": 10,
+      "fitting_rows": 420,
+      "observed_assays": 9,
+      "observed_cells": 12,
+      "observed_media": 6,
+      "partition_counts": {
+        "fit": {
+          "n": 420,
+          "sources": 10,
+          "cytotoxic": 155,
+          "non_cytotoxic": 265
+        },
+        "calibration": {
+          "n": 1456,
+          "sources": 29,
+          "cytotoxic": 532,
+          "non_cytotoxic": 924
+        },
+        "test": {
+          "n": 905,
+          "sources": 26,
+          "cytotoxic": 225,
+          "non_cytotoxic": 680
+        }
+      },
+      "point": {
+        "n": 905,
+        "sources": 26,
+        "cytotoxic": 225,
+        "non_cytotoxic": 680,
+        "auroc": 0.7724215686274509,
+        "average_precision": 0.643885929160874,
+        "brier": 0.16026357951124795,
+        "source_balanced_brier": 0.21197079307093997,
+        "sensitivity_at_0_5": 0.11555555555555555,
+        "specificity_at_0_5": 1.0
+      },
+      "calibration": {
+        "pooled": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9403314917127071,
+          "study_coverage": 0.9037698920763437,
+          "whole_coverage": 0.5,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.76,
+          "singleton_rate": 0.487292817679558,
+          "singleton_n": 441,
+          "singleton_errors": 54,
+          "singleton_error": 0.12244897959183673,
+          "false_negative_n": 54,
+          "false_negative_fraction": 0.24,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.5127071823204419,
+          "covered_positive": 171,
+          "covered_negative": 680,
+          "whole_sources_covered": 13
+        },
+        "one_per_study": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9259668508287293,
+          "study_coverage": 0.8852627289059927,
+          "whole_coverage": 0.3076923076923077,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.7022222222222222,
+          "singleton_rate": 0.6,
+          "singleton_n": 543,
+          "singleton_errors": 67,
+          "singleton_error": 0.12338858195211787,
+          "false_negative_n": 67,
+          "false_negative_fraction": 0.29777777777777775,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.4,
+          "covered_positive": 158,
+          "covered_negative": 680,
+          "whole_sources_covered": 8
+        },
+        "study_max": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9767955801104973,
+          "study_coverage": 0.9530687950042789,
+          "whole_coverage": 0.6538461538461539,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9066666666666666,
+          "singleton_rate": 0.24861878453038674,
+          "singleton_n": 225,
+          "singleton_errors": 21,
+          "singleton_error": 0.09333333333333334,
+          "false_negative_n": 21,
+          "false_negative_fraction": 0.09333333333333334,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.7513812154696133,
+          "covered_positive": 204,
+          "covered_negative": 680,
+          "whole_sources_covered": 17
+        },
+        "label_conditional": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9767955801104973,
+          "study_coverage": 0.9530687950042789,
+          "whole_coverage": 0.6538461538461539,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9066666666666666,
+          "singleton_rate": 0.2883977900552486,
+          "singleton_n": 261,
+          "singleton_errors": 21,
+          "singleton_error": 0.08045977011494253,
+          "false_negative_n": 21,
+          "false_negative_fraction": 0.09333333333333334,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.7116022099447514,
+          "covered_positive": 204,
+          "covered_negative": 680,
+          "whole_sources_covered": 17
+        }
+      }
+    },
+    {
+      "repeat": 5,
+      "fitting_sources": 20,
+      "fitting_rows": 738,
+      "observed_assays": 17,
+      "observed_cells": 18,
+      "observed_media": 7,
+      "partition_counts": {
+        "fit": {
+          "n": 738,
+          "sources": 20,
+          "cytotoxic": 220,
+          "non_cytotoxic": 518
+        },
+        "calibration": {
+          "n": 1456,
+          "sources": 29,
+          "cytotoxic": 532,
+          "non_cytotoxic": 924
+        },
+        "test": {
+          "n": 905,
+          "sources": 26,
+          "cytotoxic": 225,
+          "non_cytotoxic": 680
+        }
+      },
+      "point": {
+        "n": 905,
+        "sources": 26,
+        "cytotoxic": 225,
+        "non_cytotoxic": 680,
+        "auroc": 0.8181666666666667,
+        "average_precision": 0.661768780508087,
+        "brier": 0.15503425499872955,
+        "source_balanced_brier": 0.20093467537388998,
+        "sensitivity_at_0_5": 0.17777777777777778,
+        "specificity_at_0_5": 0.9970588235294118
+      },
+      "calibration": {
+        "pooled": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9502762430939227,
+          "study_coverage": 0.9106474134699941,
+          "whole_coverage": 0.38461538461538464,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.8,
+          "singleton_rate": 0.5756906077348066,
+          "singleton_n": 521,
+          "singleton_errors": 45,
+          "singleton_error": 0.08637236084452975,
+          "false_negative_n": 45,
+          "false_negative_fraction": 0.2,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.4243093922651933,
+          "covered_positive": 180,
+          "covered_negative": 680,
+          "whole_sources_covered": 10
+        },
+        "one_per_study": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.943646408839779,
+          "study_coverage": 0.8987960703686511,
+          "whole_coverage": 0.34615384615384615,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.7733333333333333,
+          "singleton_rate": 0.605524861878453,
+          "singleton_n": 548,
+          "singleton_errors": 51,
+          "singleton_error": 0.09306569343065693,
+          "false_negative_n": 51,
+          "false_negative_fraction": 0.22666666666666666,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.394475138121547,
+          "covered_positive": 174,
+          "covered_negative": 680,
+          "whole_sources_covered": 9
+        },
+        "study_max": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9955801104972376,
+          "study_coverage": 0.9976695601695602,
+          "whole_coverage": 0.8846153846153846,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9822222222222222,
+          "singleton_rate": 0.14917127071823205,
+          "singleton_n": 135,
+          "singleton_errors": 4,
+          "singleton_error": 0.02962962962962963,
+          "false_negative_n": 4,
+          "false_negative_fraction": 0.017777777777777778,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.850828729281768,
+          "covered_positive": 221,
+          "covered_negative": 680,
+          "whole_sources_covered": 23
+        },
+        "label_conditional": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9867403314917127,
+          "study_coverage": 0.9718051468051467,
+          "whole_coverage": 0.7307692307692307,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9466666666666667,
+          "singleton_rate": 0.256353591160221,
+          "singleton_n": 232,
+          "singleton_errors": 12,
+          "singleton_error": 0.05172413793103448,
+          "false_negative_n": 12,
+          "false_negative_fraction": 0.05333333333333334,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.743646408839779,
+          "covered_positive": 213,
+          "covered_negative": 680,
+          "whole_sources_covered": 19
+        }
+      }
+    },
+    {
+      "repeat": 5,
+      "fitting_sources": 40,
+      "fitting_rows": 1182,
+      "observed_assays": 18,
+      "observed_cells": 28,
+      "observed_media": 9,
+      "partition_counts": {
+        "fit": {
+          "n": 1182,
+          "sources": 40,
+          "cytotoxic": 361,
+          "non_cytotoxic": 821
+        },
+        "calibration": {
+          "n": 1456,
+          "sources": 29,
+          "cytotoxic": 532,
+          "non_cytotoxic": 924
+        },
+        "test": {
+          "n": 905,
+          "sources": 26,
+          "cytotoxic": 225,
+          "non_cytotoxic": 680
+        }
+      },
+      "point": {
+        "n": 905,
+        "sources": 26,
+        "cytotoxic": 225,
+        "non_cytotoxic": 680,
+        "auroc": 0.8217745098039215,
+        "average_precision": 0.6760917594218795,
+        "brier": 0.1331303079526981,
+        "source_balanced_brier": 0.16209049316410995,
+        "sensitivity_at_0_5": 0.3422222222222222,
+        "specificity_at_0_5": 0.9544117647058824
+      },
+      "calibration": {
+        "pooled": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9977900552486187,
+          "study_coverage": 0.9899475524475524,
+          "whole_coverage": 0.9230769230769231,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9911111111111112,
+          "singleton_rate": 0.11049723756906077,
+          "singleton_n": 100,
+          "singleton_errors": 2,
+          "singleton_error": 0.02,
+          "false_negative_n": 2,
+          "false_negative_fraction": 0.008888888888888889,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.8895027624309393,
+          "covered_positive": 223,
+          "covered_negative": 680,
+          "whole_sources_covered": 24
+        },
+        "one_per_study": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.994475138121547,
+          "study_coverage": 0.9886363636363635,
+          "whole_coverage": 0.9230769230769231,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9777777777777777,
+          "singleton_rate": 0.13591160220994475,
+          "singleton_n": 123,
+          "singleton_errors": 5,
+          "singleton_error": 0.04065040650406504,
+          "false_negative_n": 5,
+          "false_negative_fraction": 0.022222222222222223,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.8640883977900553,
+          "covered_positive": 220,
+          "covered_negative": 680,
+          "whole_sources_covered": 24
+        },
+        "study_max": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9977900552486187,
+          "study_coverage": 0.9899475524475524,
+          "whole_coverage": 0.9230769230769231,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9911111111111112,
+          "singleton_rate": 0.06298342541436464,
+          "singleton_n": 57,
+          "singleton_errors": 2,
+          "singleton_error": 0.03508771929824561,
+          "false_negative_n": 2,
+          "false_negative_fraction": 0.008888888888888889,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.9370165745856354,
+          "covered_positive": 223,
+          "covered_negative": 680,
+          "whole_sources_covered": 24
+        },
+        "label_conditional": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9900552486187846,
+          "study_coverage": 0.985954233938105,
+          "whole_coverage": 0.8461538461538461,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.96,
+          "singleton_rate": 0.17458563535911603,
+          "singleton_n": 158,
+          "singleton_errors": 9,
+          "singleton_error": 0.056962025316455694,
+          "false_negative_n": 9,
+          "false_negative_fraction": 0.04,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.825414364640884,
+          "covered_positive": 216,
+          "covered_negative": 680,
+          "whole_sources_covered": 22
+        }
+      }
+    },
+    {
+      "repeat": 5,
+      "fitting_sources": 60,
+      "fitting_rows": 2007,
+      "observed_assays": 20,
+      "observed_cells": 43,
+      "observed_media": 10,
+      "partition_counts": {
+        "fit": {
+          "n": 2007,
+          "sources": 60,
+          "cytotoxic": 648,
+          "non_cytotoxic": 1359
+        },
+        "calibration": {
+          "n": 1456,
+          "sources": 29,
+          "cytotoxic": 532,
+          "non_cytotoxic": 924
+        },
+        "test": {
+          "n": 905,
+          "sources": 26,
+          "cytotoxic": 225,
+          "non_cytotoxic": 680
+        }
+      },
+      "point": {
+        "n": 905,
+        "sources": 26,
+        "cytotoxic": 225,
+        "non_cytotoxic": 680,
+        "auroc": 0.8372091503267973,
+        "average_precision": 0.6984398517773824,
+        "brier": 0.1267170879263809,
+        "source_balanced_brier": 0.1346060698986093,
+        "sensitivity_at_0_5": 0.4533333333333333,
+        "specificity_at_0_5": 0.9529411764705882
+      },
+      "calibration": {
+        "pooled": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.974585635359116,
+          "study_coverage": 0.9821376204440722,
+          "whole_coverage": 0.8076923076923077,
+          "coverage_negative": 0.9985294117647059,
+          "coverage_positive": 0.9022222222222223,
+          "singleton_rate": 0.46408839779005523,
+          "singleton_n": 420,
+          "singleton_errors": 23,
+          "singleton_error": 0.05476190476190476,
+          "false_negative_n": 22,
+          "false_negative_fraction": 0.09777777777777778,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.5359116022099448,
+          "covered_positive": 203,
+          "covered_negative": 679,
+          "whole_sources_covered": 21
+        },
+        "one_per_study": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9723756906077348,
+          "study_coverage": 0.9813104905846841,
+          "whole_coverage": 0.8076923076923077,
+          "coverage_negative": 0.9985294117647059,
+          "coverage_positive": 0.8933333333333333,
+          "singleton_rate": 0.4696132596685083,
+          "singleton_n": 425,
+          "singleton_errors": 25,
+          "singleton_error": 0.058823529411764705,
+          "false_negative_n": 24,
+          "false_negative_fraction": 0.10666666666666667,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.5303867403314917,
+          "covered_positive": 201,
+          "covered_negative": 679,
+          "whole_sources_covered": 21
+        },
+        "study_max": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9966850828729282,
+          "study_coverage": 0.9986888111888111,
+          "whole_coverage": 0.9615384615384616,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9866666666666667,
+          "singleton_rate": 0.07513812154696133,
+          "singleton_n": 68,
+          "singleton_errors": 3,
+          "singleton_error": 0.04411764705882353,
+          "false_negative_n": 3,
+          "false_negative_fraction": 0.013333333333333334,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.9248618784530387,
+          "covered_positive": 222,
+          "covered_negative": 680,
+          "whole_sources_covered": 25
+        },
+        "label_conditional": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9911602209944751,
+          "study_coverage": 0.9926392156230867,
+          "whole_coverage": 0.8461538461538461,
+          "coverage_negative": 0.9985294117647059,
+          "coverage_positive": 0.9688888888888889,
+          "singleton_rate": 0.1856353591160221,
+          "singleton_n": 168,
+          "singleton_errors": 8,
+          "singleton_error": 0.047619047619047616,
+          "false_negative_n": 7,
+          "false_negative_fraction": 0.03111111111111111,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.814364640883978,
+          "covered_positive": 218,
+          "covered_negative": 679,
+          "whole_sources_covered": 22
+        }
+      }
+    },
+    {
+      "repeat": 6,
+      "fitting_sources": 10,
+      "fitting_rows": 278,
+      "observed_assays": 6,
+      "observed_cells": 10,
+      "observed_media": 7,
+      "partition_counts": {
+        "fit": {
+          "n": 278,
+          "sources": 10,
+          "cytotoxic": 42,
+          "non_cytotoxic": 236
+        },
+        "calibration": {
+          "n": 1456,
+          "sources": 29,
+          "cytotoxic": 532,
+          "non_cytotoxic": 924
+        },
+        "test": {
+          "n": 905,
+          "sources": 26,
+          "cytotoxic": 225,
+          "non_cytotoxic": 680
+        }
+      },
+      "point": {
+        "n": 905,
+        "sources": 26,
+        "cytotoxic": 225,
+        "non_cytotoxic": 680,
+        "auroc": 0.842251633986928,
+        "average_precision": 0.6699882455996797,
+        "brier": 0.14649251399684385,
+        "source_balanced_brier": 0.19944213344877884,
+        "sensitivity_at_0_5": 0.2577777777777778,
+        "specificity_at_0_5": 0.9897058823529412
+      },
+      "calibration": {
+        "pooled": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9370165745856354,
+          "study_coverage": 0.8870584593307552,
+          "whole_coverage": 0.4230769230769231,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.7466666666666667,
+          "singleton_rate": 0.6375690607734806,
+          "singleton_n": 577,
+          "singleton_errors": 57,
+          "singleton_error": 0.09878682842287695,
+          "false_negative_n": 57,
+          "false_negative_fraction": 0.25333333333333335,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.3624309392265193,
+          "covered_positive": 168,
+          "covered_negative": 680,
+          "whole_sources_covered": 11
+        },
+        "one_per_study": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9348066298342541,
+          "study_coverage": 0.8863258585981545,
+          "whole_coverage": 0.4230769230769231,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.7377777777777778,
+          "singleton_rate": 0.6530386740331492,
+          "singleton_n": 591,
+          "singleton_errors": 59,
+          "singleton_error": 0.09983079526226735,
+          "false_negative_n": 59,
+          "false_negative_fraction": 0.26222222222222225,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.346961325966851,
+          "covered_positive": 166,
+          "covered_negative": 680,
+          "whole_sources_covered": 11
+        },
+        "study_max": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.994475138121547,
+          "study_coverage": 0.9791895604395605,
+          "whole_coverage": 0.8076923076923077,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9777777777777777,
+          "singleton_rate": 0.24861878453038674,
+          "singleton_n": 225,
+          "singleton_errors": 5,
+          "singleton_error": 0.022222222222222223,
+          "false_negative_n": 5,
+          "false_negative_fraction": 0.022222222222222223,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.7513812154696133,
+          "covered_positive": 220,
+          "covered_negative": 680,
+          "whole_sources_covered": 21
+        },
+        "label_conditional": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9668508287292817,
+          "study_coverage": 0.9266013082426744,
+          "whole_coverage": 0.5384615384615384,
+          "coverage_negative": 0.9911764705882353,
+          "coverage_positive": 0.8933333333333333,
+          "singleton_rate": 0.47292817679558014,
+          "singleton_n": 428,
+          "singleton_errors": 30,
+          "singleton_error": 0.07009345794392523,
+          "false_negative_n": 24,
+          "false_negative_fraction": 0.10666666666666667,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.5270718232044198,
+          "covered_positive": 201,
+          "covered_negative": 674,
+          "whole_sources_covered": 14
+        }
+      }
+    },
+    {
+      "repeat": 6,
+      "fitting_sources": 20,
+      "fitting_rows": 462,
+      "observed_assays": 11,
+      "observed_cells": 16,
+      "observed_media": 11,
+      "partition_counts": {
+        "fit": {
+          "n": 462,
+          "sources": 20,
+          "cytotoxic": 94,
+          "non_cytotoxic": 368
+        },
+        "calibration": {
+          "n": 1456,
+          "sources": 29,
+          "cytotoxic": 532,
+          "non_cytotoxic": 924
+        },
+        "test": {
+          "n": 905,
+          "sources": 26,
+          "cytotoxic": 225,
+          "non_cytotoxic": 680
+        }
+      },
+      "point": {
+        "n": 905,
+        "sources": 26,
+        "cytotoxic": 225,
+        "non_cytotoxic": 680,
+        "auroc": 0.8658823529411765,
+        "average_precision": 0.7106233282304845,
+        "brier": 0.13601835572778942,
+        "source_balanced_brier": 0.17679221379742682,
+        "sensitivity_at_0_5": 0.2088888888888889,
+        "specificity_at_0_5": 0.9955882352941177
+      },
+      "calibration": {
+        "pooled": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.912707182320442,
+          "study_coverage": 0.929633967726947,
+          "whole_coverage": 0.5,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.6488888888888888,
+          "singleton_rate": 0.7403314917127072,
+          "singleton_n": 670,
+          "singleton_errors": 79,
+          "singleton_error": 0.11791044776119403,
+          "false_negative_n": 79,
+          "false_negative_fraction": 0.3511111111111111,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.2596685082872927,
+          "covered_positive": 146,
+          "covered_negative": 680,
+          "whole_sources_covered": 13
+        },
+        "one_per_study": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9281767955801105,
+          "study_coverage": 0.9432951195996735,
+          "whole_coverage": 0.5384615384615384,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.7111111111111111,
+          "singleton_rate": 0.6762430939226519,
+          "singleton_n": 612,
+          "singleton_errors": 65,
+          "singleton_error": 0.10620915032679738,
+          "false_negative_n": 65,
+          "false_negative_fraction": 0.28888888888888886,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.323756906077348,
+          "covered_positive": 160,
+          "covered_negative": 680,
+          "whole_sources_covered": 14
+        },
+        "study_max": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9933701657458563,
+          "study_coverage": 0.9853479853479854,
+          "whole_coverage": 0.8846153846153846,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9733333333333334,
+          "singleton_rate": 0.26850828729281767,
+          "singleton_n": 243,
+          "singleton_errors": 6,
+          "singleton_error": 0.024691358024691357,
+          "false_negative_n": 6,
+          "false_negative_fraction": 0.02666666666666667,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.7314917127071823,
+          "covered_positive": 219,
+          "covered_negative": 680,
+          "whole_sources_covered": 23
+        },
+        "label_conditional": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9812154696132597,
+          "study_coverage": 0.9672874422874423,
+          "whole_coverage": 0.6923076923076923,
+          "coverage_negative": 0.9970588235294118,
+          "coverage_positive": 0.9333333333333333,
+          "singleton_rate": 0.512707182320442,
+          "singleton_n": 464,
+          "singleton_errors": 17,
+          "singleton_error": 0.036637931034482756,
+          "false_negative_n": 15,
+          "false_negative_fraction": 0.06666666666666667,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.4872928176795581,
+          "covered_positive": 210,
+          "covered_negative": 678,
+          "whole_sources_covered": 18
+        }
+      }
+    },
+    {
+      "repeat": 6,
+      "fitting_sources": 40,
+      "fitting_rows": 1294,
+      "observed_assays": 17,
+      "observed_cells": 28,
+      "observed_media": 13,
+      "partition_counts": {
+        "fit": {
+          "n": 1294,
+          "sources": 40,
+          "cytotoxic": 450,
+          "non_cytotoxic": 844
+        },
+        "calibration": {
+          "n": 1456,
+          "sources": 29,
+          "cytotoxic": 532,
+          "non_cytotoxic": 924
+        },
+        "test": {
+          "n": 905,
+          "sources": 26,
+          "cytotoxic": 225,
+          "non_cytotoxic": 680
+        }
+      },
+      "point": {
+        "n": 905,
+        "sources": 26,
+        "cytotoxic": 225,
+        "non_cytotoxic": 680,
+        "auroc": 0.8209346405228758,
+        "average_precision": 0.6826747608528452,
+        "brier": 0.12896818685756573,
+        "source_balanced_brier": 0.1411243220883605,
+        "sensitivity_at_0_5": 0.5066666666666667,
+        "specificity_at_0_5": 0.9426470588235294
+      },
+      "calibration": {
+        "pooled": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.994475138121547,
+          "study_coverage": 0.9967329967329968,
+          "whole_coverage": 0.9230769230769231,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9777777777777777,
+          "singleton_rate": 0.19779005524861878,
+          "singleton_n": 179,
+          "singleton_errors": 5,
+          "singleton_error": 0.027932960893854747,
+          "false_negative_n": 5,
+          "false_negative_fraction": 0.022222222222222223,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.8022099447513813,
+          "covered_positive": 220,
+          "covered_negative": 680,
+          "whole_sources_covered": 24
+        },
+        "one_per_study": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.974585635359116,
+          "study_coverage": 0.9901590526590527,
+          "whole_coverage": 0.8846153846153846,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.8977777777777778,
+          "singleton_rate": 0.37458563535911604,
+          "singleton_n": 339,
+          "singleton_errors": 23,
+          "singleton_error": 0.06784660766961652,
+          "false_negative_n": 23,
+          "false_negative_fraction": 0.10222222222222223,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.625414364640884,
+          "covered_positive": 202,
+          "covered_negative": 680,
+          "whole_sources_covered": 23
+        },
+        "study_max": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 1.0,
+          "study_coverage": 1.0,
+          "whole_coverage": 1.0,
+          "coverage_negative": 1.0,
+          "coverage_positive": 1.0,
+          "singleton_rate": 0.05966850828729282,
+          "singleton_n": 54,
+          "singleton_errors": 0,
+          "singleton_error": 0.0,
+          "false_negative_n": 0,
+          "false_negative_fraction": 0.0,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.9403314917127072,
+          "covered_positive": 225,
+          "covered_negative": 680,
+          "whole_sources_covered": 26
+        },
+        "label_conditional": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9878453038674033,
+          "study_coverage": 0.9946421821421821,
+          "whole_coverage": 0.8846153846153846,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9511111111111111,
+          "singleton_rate": 0.2674033149171271,
+          "singleton_n": 242,
+          "singleton_errors": 11,
+          "singleton_error": 0.045454545454545456,
+          "false_negative_n": 11,
+          "false_negative_fraction": 0.04888888888888889,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.732596685082873,
+          "covered_positive": 214,
+          "covered_negative": 680,
+          "whole_sources_covered": 23
+        }
+      }
+    },
+    {
+      "repeat": 6,
+      "fitting_sources": 60,
+      "fitting_rows": 1670,
+      "observed_assays": 18,
+      "observed_cells": 36,
+      "observed_media": 14,
+      "partition_counts": {
+        "fit": {
+          "n": 1670,
+          "sources": 60,
+          "cytotoxic": 587,
+          "non_cytotoxic": 1083
+        },
+        "calibration": {
+          "n": 1456,
+          "sources": 29,
+          "cytotoxic": 532,
+          "non_cytotoxic": 924
+        },
+        "test": {
+          "n": 905,
+          "sources": 26,
+          "cytotoxic": 225,
+          "non_cytotoxic": 680
+        }
+      },
+      "point": {
+        "n": 905,
+        "sources": 26,
+        "cytotoxic": 225,
+        "non_cytotoxic": 680,
+        "auroc": 0.8653202614379085,
+        "average_precision": 0.6925417492421972,
+        "brier": 0.12145894921109197,
+        "source_balanced_brier": 0.14403932747319326,
+        "sensitivity_at_0_5": 0.4888888888888889,
+        "specificity_at_0_5": 0.9514705882352941
+      },
+      "calibration": {
+        "pooled": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9834254143646409,
+          "study_coverage": 0.98819070714232,
+          "whole_coverage": 0.8461538461538461,
+          "coverage_negative": 0.9985294117647059,
+          "coverage_positive": 0.9377777777777778,
+          "singleton_rate": 0.4044198895027624,
+          "singleton_n": 366,
+          "singleton_errors": 15,
+          "singleton_error": 0.040983606557377046,
+          "false_negative_n": 14,
+          "false_negative_fraction": 0.06222222222222222,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.5955801104972376,
+          "covered_positive": 211,
+          "covered_negative": 679,
+          "whole_sources_covered": 22
+        },
+        "one_per_study": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9281767955801105,
+          "study_coverage": 0.9221475705346673,
+          "whole_coverage": 0.46153846153846156,
+          "coverage_negative": 0.9823529411764705,
+          "coverage_positive": 0.7644444444444445,
+          "singleton_rate": 0.7425414364640884,
+          "singleton_n": 672,
+          "singleton_errors": 65,
+          "singleton_error": 0.09672619047619048,
+          "false_negative_n": 53,
+          "false_negative_fraction": 0.23555555555555555,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.2574585635359117,
+          "covered_positive": 172,
+          "covered_negative": 668,
+          "whole_sources_covered": 12
+        },
+        "study_max": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9977900552486187,
+          "study_coverage": 0.9981684981684982,
+          "whole_coverage": 0.9615384615384616,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9911111111111112,
+          "singleton_rate": 0.13480662983425415,
+          "singleton_n": 122,
+          "singleton_errors": 2,
+          "singleton_error": 0.01639344262295082,
+          "false_negative_n": 2,
+          "false_negative_fraction": 0.008888888888888889,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.865193370165746,
+          "covered_positive": 223,
+          "covered_negative": 680,
+          "whole_sources_covered": 25
+        },
+        "label_conditional": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9911602209944751,
+          "study_coverage": 0.9916583416583417,
+          "whole_coverage": 0.8846153846153846,
+          "coverage_negative": 0.9985294117647059,
+          "coverage_positive": 0.9688888888888889,
+          "singleton_rate": 0.36353591160220994,
+          "singleton_n": 329,
+          "singleton_errors": 8,
+          "singleton_error": 0.0243161094224924,
+          "false_negative_n": 7,
+          "false_negative_fraction": 0.03111111111111111,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.6364640883977901,
+          "covered_positive": 218,
+          "covered_negative": 679,
+          "whole_sources_covered": 23
+        }
+      }
+    },
+    {
+      "repeat": 7,
+      "fitting_sources": 10,
+      "fitting_rows": 563,
+      "observed_assays": 4,
+      "observed_cells": 11,
+      "observed_media": 6,
+      "partition_counts": {
+        "fit": {
+          "n": 563,
+          "sources": 10,
+          "cytotoxic": 251,
+          "non_cytotoxic": 312
+        },
+        "calibration": {
+          "n": 1456,
+          "sources": 29,
+          "cytotoxic": 532,
+          "non_cytotoxic": 924
+        },
+        "test": {
+          "n": 905,
+          "sources": 26,
+          "cytotoxic": 225,
+          "non_cytotoxic": 680
+        }
+      },
+      "point": {
+        "n": 905,
+        "sources": 26,
+        "cytotoxic": 225,
+        "non_cytotoxic": 680,
+        "auroc": 0.7501339869281045,
+        "average_precision": 0.4945034703850605,
+        "brier": 0.1708728812314607,
+        "source_balanced_brier": 0.16036414757453687,
+        "sensitivity_at_0_5": 0.5288888888888889,
+        "specificity_at_0_5": 0.8294117647058824
+      },
+      "calibration": {
+        "pooled": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9790055248618784,
+          "study_coverage": 0.9822643216998055,
+          "whole_coverage": 0.8076923076923077,
+          "coverage_negative": 0.9941176470588236,
+          "coverage_positive": 0.9333333333333333,
+          "singleton_rate": 0.22099447513812154,
+          "singleton_n": 200,
+          "singleton_errors": 19,
+          "singleton_error": 0.095,
+          "false_negative_n": 15,
+          "false_negative_fraction": 0.06666666666666667,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.7790055248618784,
+          "covered_positive": 210,
+          "covered_negative": 676,
+          "whole_sources_covered": 21
+        },
+        "one_per_study": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.969060773480663,
+          "study_coverage": 0.9631205525560365,
+          "whole_coverage": 0.6923076923076923,
+          "coverage_negative": 0.9941176470588236,
+          "coverage_positive": 0.8933333333333333,
+          "singleton_rate": 0.34033149171270716,
+          "singleton_n": 308,
+          "singleton_errors": 28,
+          "singleton_error": 0.09090909090909091,
+          "false_negative_n": 24,
+          "false_negative_fraction": 0.10666666666666667,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.6596685082872928,
+          "covered_positive": 201,
+          "covered_negative": 676,
+          "whole_sources_covered": 18
+        },
+        "study_max": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9966850828729282,
+          "study_coverage": 0.9964860139860139,
+          "whole_coverage": 0.9230769230769231,
+          "coverage_negative": 0.9970588235294118,
+          "coverage_positive": 0.9955555555555555,
+          "singleton_rate": 0.07845303867403315,
+          "singleton_n": 71,
+          "singleton_errors": 3,
+          "singleton_error": 0.04225352112676056,
+          "false_negative_n": 1,
+          "false_negative_fraction": 0.0044444444444444444,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.9215469613259668,
+          "covered_positive": 224,
+          "covered_negative": 678,
+          "whole_sources_covered": 24
+        },
+        "label_conditional": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.974585635359116,
+          "study_coverage": 0.9786429430784269,
+          "whole_coverage": 0.8076923076923077,
+          "coverage_negative": 0.9941176470588236,
+          "coverage_positive": 0.9155555555555556,
+          "singleton_rate": 0.281767955801105,
+          "singleton_n": 255,
+          "singleton_errors": 23,
+          "singleton_error": 0.09019607843137255,
+          "false_negative_n": 19,
+          "false_negative_fraction": 0.08444444444444445,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.718232044198895,
+          "covered_positive": 206,
+          "covered_negative": 676,
+          "whole_sources_covered": 21
+        }
+      }
+    },
+    {
+      "repeat": 7,
+      "fitting_sources": 20,
+      "fitting_rows": 776,
+      "observed_assays": 11,
+      "observed_cells": 15,
+      "observed_media": 10,
+      "partition_counts": {
+        "fit": {
+          "n": 776,
+          "sources": 20,
+          "cytotoxic": 319,
+          "non_cytotoxic": 457
+        },
+        "calibration": {
+          "n": 1456,
+          "sources": 29,
+          "cytotoxic": 532,
+          "non_cytotoxic": 924
+        },
+        "test": {
+          "n": 905,
+          "sources": 26,
+          "cytotoxic": 225,
+          "non_cytotoxic": 680
+        }
+      },
+      "point": {
+        "n": 905,
+        "sources": 26,
+        "cytotoxic": 225,
+        "non_cytotoxic": 680,
+        "auroc": 0.7466470588235294,
+        "average_precision": 0.4995324761939476,
+        "brier": 0.16162884834094696,
+        "source_balanced_brier": 0.1628879441120596,
+        "sensitivity_at_0_5": 0.3288888888888889,
+        "specificity_at_0_5": 0.9279411764705883
+      },
+      "calibration": {
+        "pooled": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9535911602209944,
+          "study_coverage": 0.9714778109132948,
+          "whole_coverage": 0.7307692307692307,
+          "coverage_negative": 0.9926470588235294,
+          "coverage_positive": 0.8355555555555556,
+          "singleton_rate": 0.4066298342541437,
+          "singleton_n": 368,
+          "singleton_errors": 42,
+          "singleton_error": 0.11413043478260869,
+          "false_negative_n": 37,
+          "false_negative_fraction": 0.16444444444444445,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.5933701657458563,
+          "covered_positive": 188,
+          "covered_negative": 675,
+          "whole_sources_covered": 19
+        },
+        "one_per_study": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9392265193370166,
+          "study_coverage": 0.964640748929174,
+          "whole_coverage": 0.6923076923076923,
+          "coverage_negative": 0.9926470588235294,
+          "coverage_positive": 0.7777777777777778,
+          "singleton_rate": 0.47292817679558014,
+          "singleton_n": 428,
+          "singleton_errors": 55,
+          "singleton_error": 0.12850467289719625,
+          "false_negative_n": 50,
+          "false_negative_fraction": 0.2222222222222222,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.5270718232044198,
+          "covered_positive": 175,
+          "covered_negative": 675,
+          "whole_sources_covered": 18
+        },
+        "study_max": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 1.0,
+          "study_coverage": 1.0,
+          "whole_coverage": 1.0,
+          "coverage_negative": 1.0,
+          "coverage_positive": 1.0,
+          "singleton_rate": 0.07403314917127071,
+          "singleton_n": 67,
+          "singleton_errors": 0,
+          "singleton_error": 0.0,
+          "false_negative_n": 0,
+          "false_negative_fraction": 0.0,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.9259668508287293,
+          "covered_positive": 225,
+          "covered_negative": 680,
+          "whole_sources_covered": 26
+        },
+        "label_conditional": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.974585635359116,
+          "study_coverage": 0.9770623164978004,
+          "whole_coverage": 0.7692307692307693,
+          "coverage_negative": 0.9911764705882353,
+          "coverage_positive": 0.9244444444444444,
+          "singleton_rate": 0.2640883977900553,
+          "singleton_n": 239,
+          "singleton_errors": 23,
+          "singleton_error": 0.09623430962343096,
+          "false_negative_n": 17,
+          "false_negative_fraction": 0.07555555555555556,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.7359116022099448,
+          "covered_positive": 208,
+          "covered_negative": 674,
+          "whole_sources_covered": 20
+        }
+      }
+    },
+    {
+      "repeat": 7,
+      "fitting_sources": 40,
+      "fitting_rows": 1276,
+      "observed_assays": 16,
+      "observed_cells": 26,
+      "observed_media": 10,
+      "partition_counts": {
+        "fit": {
+          "n": 1276,
+          "sources": 40,
+          "cytotoxic": 480,
+          "non_cytotoxic": 796
+        },
+        "calibration": {
+          "n": 1456,
+          "sources": 29,
+          "cytotoxic": 532,
+          "non_cytotoxic": 924
+        },
+        "test": {
+          "n": 905,
+          "sources": 26,
+          "cytotoxic": 225,
+          "non_cytotoxic": 680
+        }
+      },
+      "point": {
+        "n": 905,
+        "sources": 26,
+        "cytotoxic": 225,
+        "non_cytotoxic": 680,
+        "auroc": 0.8458725490196078,
+        "average_precision": 0.6200270610148454,
+        "brier": 0.13003886592195676,
+        "source_balanced_brier": 0.13774073822380498,
+        "sensitivity_at_0_5": 0.6444444444444445,
+        "specificity_at_0_5": 0.8867647058823529
+      },
+      "calibration": {
+        "pooled": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.988950276243094,
+          "study_coverage": 0.9951506826506826,
+          "whole_coverage": 0.9230769230769231,
+          "coverage_negative": 0.9985294117647059,
+          "coverage_positive": 0.96,
+          "singleton_rate": 0.287292817679558,
+          "singleton_n": 260,
+          "singleton_errors": 10,
+          "singleton_error": 0.038461538461538464,
+          "false_negative_n": 9,
+          "false_negative_fraction": 0.04,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.712707182320442,
+          "covered_positive": 216,
+          "covered_negative": 679,
+          "whole_sources_covered": 24
+        },
+        "one_per_study": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9414364640883978,
+          "study_coverage": 0.9292499557015687,
+          "whole_coverage": 0.5384615384615384,
+          "coverage_negative": 0.9735294117647059,
+          "coverage_positive": 0.8444444444444444,
+          "singleton_rate": 0.5922651933701657,
+          "singleton_n": 536,
+          "singleton_errors": 53,
+          "singleton_error": 0.09888059701492537,
+          "false_negative_n": 35,
+          "false_negative_fraction": 0.15555555555555556,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.4077348066298343,
+          "covered_positive": 190,
+          "covered_negative": 662,
+          "whole_sources_covered": 14
+        },
+        "study_max": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9966850828729282,
+          "study_coverage": 0.9986888111888111,
+          "whole_coverage": 0.9615384615384616,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9866666666666667,
+          "singleton_rate": 0.1292817679558011,
+          "singleton_n": 117,
+          "singleton_errors": 3,
+          "singleton_error": 0.02564102564102564,
+          "false_negative_n": 3,
+          "false_negative_fraction": 0.013333333333333334,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.8707182320441988,
+          "covered_positive": 222,
+          "covered_negative": 680,
+          "whole_sources_covered": 25
+        },
+        "label_conditional": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9834254143646409,
+          "study_coverage": 0.9814385614385615,
+          "whole_coverage": 0.8461538461538461,
+          "coverage_negative": 0.9838235294117647,
+          "coverage_positive": 0.9822222222222222,
+          "singleton_rate": 0.1856353591160221,
+          "singleton_n": 168,
+          "singleton_errors": 15,
+          "singleton_error": 0.08928571428571429,
+          "false_negative_n": 4,
+          "false_negative_fraction": 0.017777777777777778,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.814364640883978,
+          "covered_positive": 221,
+          "covered_negative": 669,
+          "whole_sources_covered": 22
+        }
+      }
+    },
+    {
+      "repeat": 7,
+      "fitting_sources": 60,
+      "fitting_rows": 1797,
+      "observed_assays": 20,
+      "observed_cells": 38,
+      "observed_media": 14,
+      "partition_counts": {
+        "fit": {
+          "n": 1797,
+          "sources": 60,
+          "cytotoxic": 705,
+          "non_cytotoxic": 1092
+        },
+        "calibration": {
+          "n": 1456,
+          "sources": 29,
+          "cytotoxic": 532,
+          "non_cytotoxic": 924
+        },
+        "test": {
+          "n": 905,
+          "sources": 26,
+          "cytotoxic": 225,
+          "non_cytotoxic": 680
+        }
+      },
+      "point": {
+        "n": 905,
+        "sources": 26,
+        "cytotoxic": 225,
+        "non_cytotoxic": 680,
+        "auroc": 0.8496437908496732,
+        "average_precision": 0.684731065965665,
+        "brier": 0.12697565995236487,
+        "source_balanced_brier": 0.1416123690128575,
+        "sensitivity_at_0_5": 0.5333333333333333,
+        "specificity_at_0_5": 0.9161764705882353
+      },
+      "calibration": {
+        "pooled": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9933701657458563,
+          "study_coverage": 0.9923201798201797,
+          "whole_coverage": 0.9230769230769231,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9733333333333334,
+          "singleton_rate": 0.2541436464088398,
+          "singleton_n": 230,
+          "singleton_errors": 6,
+          "singleton_error": 0.02608695652173913,
+          "false_negative_n": 6,
+          "false_negative_fraction": 0.02666666666666667,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.7458563535911602,
+          "covered_positive": 219,
+          "covered_negative": 680,
+          "whole_sources_covered": 24
+        },
+        "one_per_study": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9933701657458563,
+          "study_coverage": 0.9923201798201797,
+          "whole_coverage": 0.9230769230769231,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9733333333333334,
+          "singleton_rate": 0.2541436464088398,
+          "singleton_n": 230,
+          "singleton_errors": 6,
+          "singleton_error": 0.02608695652173913,
+          "false_negative_n": 6,
+          "false_negative_fraction": 0.02666666666666667,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.7458563535911602,
+          "covered_positive": 219,
+          "covered_negative": 680,
+          "whole_sources_covered": 24
+        },
+        "study_max": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 1.0,
+          "study_coverage": 1.0,
+          "whole_coverage": 1.0,
+          "coverage_negative": 1.0,
+          "coverage_positive": 1.0,
+          "singleton_rate": 0.07624309392265194,
+          "singleton_n": 69,
+          "singleton_errors": 0,
+          "singleton_error": 0.0,
+          "false_negative_n": 0,
+          "false_negative_fraction": 0.0,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.923756906077348,
+          "covered_positive": 225,
+          "covered_negative": 680,
+          "whole_sources_covered": 26
+        },
+        "label_conditional": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.994475138121547,
+          "study_coverage": 0.9927572427572429,
+          "whole_coverage": 0.9230769230769231,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9777777777777777,
+          "singleton_rate": 0.18895027624309393,
+          "singleton_n": 171,
+          "singleton_errors": 5,
+          "singleton_error": 0.029239766081871343,
+          "false_negative_n": 5,
+          "false_negative_fraction": 0.022222222222222223,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.811049723756906,
+          "covered_positive": 220,
+          "covered_negative": 680,
+          "whole_sources_covered": 24
+        }
+      }
+    },
+    {
+      "repeat": 8,
+      "fitting_sources": 10,
+      "fitting_rows": 254,
+      "observed_assays": 5,
+      "observed_cells": 12,
+      "observed_media": 8,
+      "partition_counts": {
+        "fit": {
+          "n": 254,
+          "sources": 10,
+          "cytotoxic": 88,
+          "non_cytotoxic": 166
+        },
+        "calibration": {
+          "n": 1456,
+          "sources": 29,
+          "cytotoxic": 532,
+          "non_cytotoxic": 924
+        },
+        "test": {
+          "n": 905,
+          "sources": 26,
+          "cytotoxic": 225,
+          "non_cytotoxic": 680
+        }
+      },
+      "point": {
+        "n": 905,
+        "sources": 26,
+        "cytotoxic": 225,
+        "non_cytotoxic": 680,
+        "auroc": 0.8060620915032679,
+        "average_precision": 0.6230820665548013,
+        "brier": 0.14820440016654624,
+        "source_balanced_brier": 0.21119150792163577,
+        "sensitivity_at_0_5": 0.25333333333333335,
+        "specificity_at_0_5": 0.9779411764705882
+      },
+      "calibration": {
+        "pooled": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.907182320441989,
+          "study_coverage": 0.8517755878524379,
+          "whole_coverage": 0.38461538461538464,
+          "coverage_negative": 0.9926470588235294,
+          "coverage_positive": 0.6488888888888888,
+          "singleton_rate": 0.7314917127071823,
+          "singleton_n": 662,
+          "singleton_errors": 84,
+          "singleton_error": 0.1268882175226586,
+          "false_negative_n": 79,
+          "false_negative_fraction": 0.3511111111111111,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.2685082872928177,
+          "covered_positive": 146,
+          "covered_negative": 675,
+          "whole_sources_covered": 10
+        },
+        "one_per_study": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9414364640883978,
+          "study_coverage": 0.8942360415083375,
+          "whole_coverage": 0.46153846153846156,
+          "coverage_negative": 0.9985294117647059,
+          "coverage_positive": 0.7688888888888888,
+          "singleton_rate": 0.5591160220994476,
+          "singleton_n": 506,
+          "singleton_errors": 53,
+          "singleton_error": 0.10474308300395258,
+          "false_negative_n": 52,
+          "false_negative_fraction": 0.2311111111111111,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.4408839779005524,
+          "covered_positive": 173,
+          "covered_negative": 679,
+          "whole_sources_covered": 12
+        },
+        "study_max": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9779005524861878,
+          "study_coverage": 0.9639397788591336,
+          "whole_coverage": 0.6923076923076923,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9111111111111111,
+          "singleton_rate": 0.3370165745856354,
+          "singleton_n": 305,
+          "singleton_errors": 20,
+          "singleton_error": 0.06557377049180328,
+          "false_negative_n": 20,
+          "false_negative_fraction": 0.08888888888888889,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.6629834254143647,
+          "covered_positive": 205,
+          "covered_negative": 680,
+          "whole_sources_covered": 18
+        },
+        "label_conditional": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9646408839779006,
+          "study_coverage": 0.9370760292012664,
+          "whole_coverage": 0.5,
+          "coverage_negative": 0.9897058823529412,
+          "coverage_positive": 0.8888888888888888,
+          "singleton_rate": 0.43425414364640885,
+          "singleton_n": 393,
+          "singleton_errors": 32,
+          "singleton_error": 0.08142493638676845,
+          "false_negative_n": 25,
+          "false_negative_fraction": 0.1111111111111111,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.565745856353591,
+          "covered_positive": 200,
+          "covered_negative": 673,
+          "whole_sources_covered": 13
+        }
+      }
+    },
+    {
+      "repeat": 8,
+      "fitting_sources": 20,
+      "fitting_rows": 496,
+      "observed_assays": 10,
+      "observed_cells": 19,
+      "observed_media": 12,
+      "partition_counts": {
+        "fit": {
+          "n": 496,
+          "sources": 20,
+          "cytotoxic": 158,
+          "non_cytotoxic": 338
+        },
+        "calibration": {
+          "n": 1456,
+          "sources": 29,
+          "cytotoxic": 532,
+          "non_cytotoxic": 924
+        },
+        "test": {
+          "n": 905,
+          "sources": 26,
+          "cytotoxic": 225,
+          "non_cytotoxic": 680
+        }
+      },
+      "point": {
+        "n": 905,
+        "sources": 26,
+        "cytotoxic": 225,
+        "non_cytotoxic": 680,
+        "auroc": 0.7543954248366014,
+        "average_precision": 0.5592966505544773,
+        "brier": 0.16974613368232547,
+        "source_balanced_brier": 0.17397090305224172,
+        "sensitivity_at_0_5": 0.5288888888888889,
+        "specificity_at_0_5": 0.8044117647058824
+      },
+      "calibration": {
+        "pooled": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9458563535911603,
+          "study_coverage": 0.9608607244636655,
+          "whole_coverage": 0.6923076923076923,
+          "coverage_negative": 0.9911764705882353,
+          "coverage_positive": 0.8088888888888889,
+          "singleton_rate": 0.46298342541436466,
+          "singleton_n": 419,
+          "singleton_errors": 49,
+          "singleton_error": 0.11694510739856802,
+          "false_negative_n": 43,
+          "false_negative_fraction": 0.19111111111111112,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.5370165745856355,
+          "covered_positive": 182,
+          "covered_negative": 674,
+          "whole_sources_covered": 18
+        },
+        "one_per_study": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9204419889502763,
+          "study_coverage": 0.9309485912782877,
+          "whole_coverage": 0.5384615384615384,
+          "coverage_negative": 0.9735294117647059,
+          "coverage_positive": 0.76,
+          "singleton_rate": 0.5701657458563536,
+          "singleton_n": 516,
+          "singleton_errors": 72,
+          "singleton_error": 0.13953488372093023,
+          "false_negative_n": 54,
+          "false_negative_fraction": 0.24,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.4298342541436464,
+          "covered_positive": 171,
+          "covered_negative": 662,
+          "whole_sources_covered": 14
+        },
+        "study_max": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9955801104972376,
+          "study_coverage": 0.9890734265734266,
+          "whole_coverage": 0.9230769230769231,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9822222222222222,
+          "singleton_rate": 0.13370165745856355,
+          "singleton_n": 121,
+          "singleton_errors": 4,
+          "singleton_error": 0.03305785123966942,
+          "false_negative_n": 4,
+          "false_negative_fraction": 0.017777777777777778,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.8662983425414366,
+          "covered_positive": 221,
+          "covered_negative": 680,
+          "whole_sources_covered": 24
+        },
+        "label_conditional": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9602209944751381,
+          "study_coverage": 0.9608101167043291,
+          "whole_coverage": 0.6538461538461539,
+          "coverage_negative": 0.9676470588235294,
+          "coverage_positive": 0.9377777777777778,
+          "singleton_rate": 0.3281767955801105,
+          "singleton_n": 297,
+          "singleton_errors": 36,
+          "singleton_error": 0.12121212121212122,
+          "false_negative_n": 14,
+          "false_negative_fraction": 0.06222222222222222,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.6718232044198895,
+          "covered_positive": 211,
+          "covered_negative": 658,
+          "whole_sources_covered": 17
+        }
+      }
+    },
+    {
+      "repeat": 8,
+      "fitting_sources": 40,
+      "fitting_rows": 1080,
+      "observed_assays": 14,
+      "observed_cells": 31,
+      "observed_media": 12,
+      "partition_counts": {
+        "fit": {
+          "n": 1080,
+          "sources": 40,
+          "cytotoxic": 468,
+          "non_cytotoxic": 612
+        },
+        "calibration": {
+          "n": 1456,
+          "sources": 29,
+          "cytotoxic": 532,
+          "non_cytotoxic": 924
+        },
+        "test": {
+          "n": 905,
+          "sources": 26,
+          "cytotoxic": 225,
+          "non_cytotoxic": 680
+        }
+      },
+      "point": {
+        "n": 905,
+        "sources": 26,
+        "cytotoxic": 225,
+        "non_cytotoxic": 680,
+        "auroc": 0.8349967320261438,
+        "average_precision": 0.6536731204115968,
+        "brier": 0.13625317787208427,
+        "source_balanced_brier": 0.14604919825482995,
+        "sensitivity_at_0_5": 0.64,
+        "specificity_at_0_5": 0.8823529411764706
+      },
+      "calibration": {
+        "pooled": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9845303867403314,
+          "study_coverage": 0.9848293373293373,
+          "whole_coverage": 0.8076923076923077,
+          "coverage_negative": 0.9926470588235294,
+          "coverage_positive": 0.96,
+          "singleton_rate": 0.23093922651933702,
+          "singleton_n": 209,
+          "singleton_errors": 14,
+          "singleton_error": 0.06698564593301436,
+          "false_negative_n": 9,
+          "false_negative_fraction": 0.04,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.769060773480663,
+          "covered_positive": 216,
+          "covered_negative": 675,
+          "whole_sources_covered": 21
+        },
+        "one_per_study": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9701657458563536,
+          "study_coverage": 0.9639986439986441,
+          "whole_coverage": 0.6923076923076923,
+          "coverage_negative": 0.9764705882352941,
+          "coverage_positive": 0.9511111111111111,
+          "singleton_rate": 0.3812154696132597,
+          "singleton_n": 345,
+          "singleton_errors": 27,
+          "singleton_error": 0.0782608695652174,
+          "false_negative_n": 11,
+          "false_negative_fraction": 0.04888888888888889,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.6187845303867403,
+          "covered_positive": 214,
+          "covered_negative": 664,
+          "whole_sources_covered": 18
+        },
+        "study_max": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9988950276243094,
+          "study_coverage": 0.9995629370629371,
+          "whole_coverage": 0.9615384615384616,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9955555555555555,
+          "singleton_rate": 0.07292817679558011,
+          "singleton_n": 66,
+          "singleton_errors": 1,
+          "singleton_error": 0.015151515151515152,
+          "false_negative_n": 1,
+          "false_negative_fraction": 0.0044444444444444444,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.92707182320442,
+          "covered_positive": 224,
+          "covered_negative": 680,
+          "whole_sources_covered": 25
+        },
+        "label_conditional": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9845303867403314,
+          "study_coverage": 0.9855161505161506,
+          "whole_coverage": 0.8076923076923077,
+          "coverage_negative": 0.9941176470588236,
+          "coverage_positive": 0.9555555555555556,
+          "singleton_rate": 0.2850828729281768,
+          "singleton_n": 258,
+          "singleton_errors": 14,
+          "singleton_error": 0.05426356589147287,
+          "false_negative_n": 10,
+          "false_negative_fraction": 0.044444444444444446,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.7149171270718233,
+          "covered_positive": 215,
+          "covered_negative": 676,
+          "whole_sources_covered": 21
+        }
+      }
+    },
+    {
+      "repeat": 8,
+      "fitting_sources": 60,
+      "fitting_rows": 2031,
+      "observed_assays": 16,
+      "observed_cells": 47,
+      "observed_media": 14,
+      "partition_counts": {
+        "fit": {
+          "n": 2031,
+          "sources": 60,
+          "cytotoxic": 765,
+          "non_cytotoxic": 1266
+        },
+        "calibration": {
+          "n": 1456,
+          "sources": 29,
+          "cytotoxic": 532,
+          "non_cytotoxic": 924
+        },
+        "test": {
+          "n": 905,
+          "sources": 26,
+          "cytotoxic": 225,
+          "non_cytotoxic": 680
+        }
+      },
+      "point": {
+        "n": 905,
+        "sources": 26,
+        "cytotoxic": 225,
+        "non_cytotoxic": 680,
+        "auroc": 0.8770490196078431,
+        "average_precision": 0.7557893407704818,
+        "brier": 0.10765625128494333,
+        "source_balanced_brier": 0.1246131194954506,
+        "sensitivity_at_0_5": 0.6666666666666666,
+        "specificity_at_0_5": 0.9382352941176471
+      },
+      "calibration": {
+        "pooled": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9966850828729282,
+          "study_coverage": 0.9952797202797203,
+          "whole_coverage": 0.9230769230769231,
+          "coverage_negative": 0.9985294117647059,
+          "coverage_positive": 0.9911111111111112,
+          "singleton_rate": 0.19779005524861878,
+          "singleton_n": 179,
+          "singleton_errors": 3,
+          "singleton_error": 0.01675977653631285,
+          "false_negative_n": 2,
+          "false_negative_fraction": 0.008888888888888889,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.8022099447513813,
+          "covered_positive": 223,
+          "covered_negative": 679,
+          "whole_sources_covered": 24
+        },
+        "one_per_study": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9922651933701657,
+          "study_coverage": 0.9913530913530914,
+          "whole_coverage": 0.8461538461538461,
+          "coverage_negative": 0.9970588235294118,
+          "coverage_positive": 0.9777777777777777,
+          "singleton_rate": 0.2265193370165746,
+          "singleton_n": 205,
+          "singleton_errors": 7,
+          "singleton_error": 0.03414634146341464,
+          "false_negative_n": 5,
+          "false_negative_fraction": 0.022222222222222223,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.7734806629834254,
+          "covered_positive": 220,
+          "covered_negative": 678,
+          "whole_sources_covered": 22
+        },
+        "study_max": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9988950276243094,
+          "study_coverage": 0.9995629370629371,
+          "whole_coverage": 0.9615384615384616,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9955555555555555,
+          "singleton_rate": 0.04861878453038674,
+          "singleton_n": 44,
+          "singleton_errors": 1,
+          "singleton_error": 0.022727272727272728,
+          "false_negative_n": 1,
+          "false_negative_fraction": 0.0044444444444444444,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.9513812154696133,
+          "covered_positive": 224,
+          "covered_negative": 680,
+          "whole_sources_covered": 25
+        },
+        "label_conditional": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9878453038674033,
+          "study_coverage": 0.9903471528471529,
+          "whole_coverage": 0.8846153846153846,
+          "coverage_negative": 0.9985294117647059,
+          "coverage_positive": 0.9555555555555556,
+          "singleton_rate": 0.2861878453038674,
+          "singleton_n": 259,
+          "singleton_errors": 11,
+          "singleton_error": 0.04247104247104247,
+          "false_negative_n": 10,
+          "false_negative_fraction": 0.044444444444444446,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.7138121546961327,
+          "covered_positive": 215,
+          "covered_negative": 679,
+          "whole_sources_covered": 23
+        }
+      }
+    },
+    {
+      "repeat": 9,
+      "fitting_sources": 10,
+      "fitting_rows": 387,
+      "observed_assays": 7,
+      "observed_cells": 9,
+      "observed_media": 7,
+      "partition_counts": {
+        "fit": {
+          "n": 387,
+          "sources": 10,
+          "cytotoxic": 110,
+          "non_cytotoxic": 277
+        },
+        "calibration": {
+          "n": 1456,
+          "sources": 29,
+          "cytotoxic": 532,
+          "non_cytotoxic": 924
+        },
+        "test": {
+          "n": 905,
+          "sources": 26,
+          "cytotoxic": 225,
+          "non_cytotoxic": 680
+        }
+      },
+      "point": {
+        "n": 905,
+        "sources": 26,
+        "cytotoxic": 225,
+        "non_cytotoxic": 680,
+        "auroc": 0.7550522875816993,
+        "average_precision": 0.5299809660824168,
+        "brier": 0.16414217631290348,
+        "source_balanced_brier": 0.1727705667762359,
+        "sensitivity_at_0_5": 0.21777777777777776,
+        "specificity_at_0_5": 0.9529411764705882
+      },
+      "calibration": {
+        "pooled": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9193370165745857,
+          "study_coverage": 0.9213752553410998,
+          "whole_coverage": 0.5384615384615384,
+          "coverage_negative": 0.9985294117647059,
+          "coverage_positive": 0.68,
+          "singleton_rate": 0.6044198895027625,
+          "singleton_n": 547,
+          "singleton_errors": 73,
+          "singleton_error": 0.13345521023765997,
+          "false_negative_n": 72,
+          "false_negative_fraction": 0.32,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.3955801104972376,
+          "covered_positive": 153,
+          "covered_negative": 679,
+          "whole_sources_covered": 14
+        },
+        "one_per_study": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9337016574585635,
+          "study_coverage": 0.935721474834378,
+          "whole_coverage": 0.6538461538461539,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.7333333333333333,
+          "singleton_rate": 0.554696132596685,
+          "singleton_n": 502,
+          "singleton_errors": 60,
+          "singleton_error": 0.11952191235059761,
+          "false_negative_n": 60,
+          "false_negative_fraction": 0.26666666666666666,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.445303867403315,
+          "covered_positive": 165,
+          "covered_negative": 680,
+          "whole_sources_covered": 17
+        },
+        "study_max": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9966850828729282,
+          "study_coverage": 0.9968156843156842,
+          "whole_coverage": 0.9230769230769231,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9866666666666667,
+          "singleton_rate": 0.16243093922651933,
+          "singleton_n": 147,
+          "singleton_errors": 3,
+          "singleton_error": 0.02040816326530612,
+          "false_negative_n": 3,
+          "false_negative_fraction": 0.013333333333333334,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.8375690607734807,
+          "covered_positive": 222,
+          "covered_negative": 680,
+          "whole_sources_covered": 24
+        },
+        "label_conditional": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9303867403314917,
+          "study_coverage": 0.9572776380840898,
+          "whole_coverage": 0.6153846153846154,
+          "coverage_negative": 0.95,
+          "coverage_positive": 0.8711111111111111,
+          "singleton_rate": 0.46519337016574586,
+          "singleton_n": 421,
+          "singleton_errors": 63,
+          "singleton_error": 0.1496437054631829,
+          "false_negative_n": 29,
+          "false_negative_fraction": 0.1288888888888889,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.5348066298342542,
+          "covered_positive": 196,
+          "covered_negative": 646,
+          "whole_sources_covered": 16
+        }
+      }
+    },
+    {
+      "repeat": 9,
+      "fitting_sources": 20,
+      "fitting_rows": 703,
+      "observed_assays": 10,
+      "observed_cells": 17,
+      "observed_media": 9,
+      "partition_counts": {
+        "fit": {
+          "n": 703,
+          "sources": 20,
+          "cytotoxic": 195,
+          "non_cytotoxic": 508
+        },
+        "calibration": {
+          "n": 1456,
+          "sources": 29,
+          "cytotoxic": 532,
+          "non_cytotoxic": 924
+        },
+        "test": {
+          "n": 905,
+          "sources": 26,
+          "cytotoxic": 225,
+          "non_cytotoxic": 680
+        }
+      },
+      "point": {
+        "n": 905,
+        "sources": 26,
+        "cytotoxic": 225,
+        "non_cytotoxic": 680,
+        "auroc": 0.7622418300653594,
+        "average_precision": 0.5364613228435242,
+        "brier": 0.16002994965941325,
+        "source_balanced_brier": 0.15487929324236394,
+        "sensitivity_at_0_5": 0.3377777777777778,
+        "specificity_at_0_5": 0.9470588235294117
+      },
+      "calibration": {
+        "pooled": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9370165745856354,
+          "study_coverage": 0.9521985660031201,
+          "whole_coverage": 0.6153846153846154,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.7466666666666667,
+          "singleton_rate": 0.5016574585635359,
+          "singleton_n": 454,
+          "singleton_errors": 57,
+          "singleton_error": 0.12555066079295155,
+          "false_negative_n": 57,
+          "false_negative_fraction": 0.25333333333333335,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.4983425414364642,
+          "covered_positive": 168,
+          "covered_negative": 680,
+          "whole_sources_covered": 16
+        },
+        "one_per_study": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.8950276243093923,
+          "study_coverage": 0.9186638156277624,
+          "whole_coverage": 0.46153846153846156,
+          "coverage_negative": 0.9985294117647059,
+          "coverage_positive": 0.5822222222222222,
+          "singleton_rate": 0.6883977900552486,
+          "singleton_n": 623,
+          "singleton_errors": 95,
+          "singleton_error": 0.15248796147672553,
+          "false_negative_n": 94,
+          "false_negative_fraction": 0.4177777777777778,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.3116022099447513,
+          "covered_positive": 131,
+          "covered_negative": 679,
+          "whole_sources_covered": 12
+        },
+        "study_max": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9977900552486187,
+          "study_coverage": 0.9977106227106227,
+          "whole_coverage": 0.9230769230769231,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9911111111111112,
+          "singleton_rate": 0.19558011049723756,
+          "singleton_n": 177,
+          "singleton_errors": 2,
+          "singleton_error": 0.011299435028248588,
+          "false_negative_n": 2,
+          "false_negative_fraction": 0.008888888888888889,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.8044198895027623,
+          "covered_positive": 223,
+          "covered_negative": 680,
+          "whole_sources_covered": 24
+        },
+        "label_conditional": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9834254143646409,
+          "study_coverage": 0.9826215451215451,
+          "whole_coverage": 0.8076923076923077,
+          "coverage_negative": 0.9926470588235294,
+          "coverage_positive": 0.9555555555555556,
+          "singleton_rate": 0.32486187845303865,
+          "singleton_n": 294,
+          "singleton_errors": 15,
+          "singleton_error": 0.05102040816326531,
+          "false_negative_n": 10,
+          "false_negative_fraction": 0.044444444444444446,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.6751381215469614,
+          "covered_positive": 215,
+          "covered_negative": 675,
+          "whole_sources_covered": 21
+        }
+      }
+    },
+    {
+      "repeat": 9,
+      "fitting_sources": 40,
+      "fitting_rows": 1380,
+      "observed_assays": 17,
+      "observed_cells": 26,
+      "observed_media": 12,
+      "partition_counts": {
+        "fit": {
+          "n": 1380,
+          "sources": 40,
+          "cytotoxic": 479,
+          "non_cytotoxic": 901
+        },
+        "calibration": {
+          "n": 1456,
+          "sources": 29,
+          "cytotoxic": 532,
+          "non_cytotoxic": 924
+        },
+        "test": {
+          "n": 905,
+          "sources": 26,
+          "cytotoxic": 225,
+          "non_cytotoxic": 680
+        }
+      },
+      "point": {
+        "n": 905,
+        "sources": 26,
+        "cytotoxic": 225,
+        "non_cytotoxic": 680,
+        "auroc": 0.7892450980392156,
+        "average_precision": 0.633690836847514,
+        "brier": 0.13483951153641768,
+        "source_balanced_brier": 0.14130989741835875,
+        "sensitivity_at_0_5": 0.5066666666666667,
+        "specificity_at_0_5": 0.9470588235294117
+      },
+      "calibration": {
+        "pooled": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9723756906077348,
+          "study_coverage": 0.9875889875889876,
+          "whole_coverage": 0.8461538461538461,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.8888888888888888,
+          "singleton_rate": 0.3292817679558011,
+          "singleton_n": 298,
+          "singleton_errors": 25,
+          "singleton_error": 0.08389261744966443,
+          "false_negative_n": 25,
+          "false_negative_fraction": 0.1111111111111111,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.670718232044199,
+          "covered_positive": 200,
+          "covered_negative": 680,
+          "whole_sources_covered": 22
+        },
+        "one_per_study": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9712707182320443,
+          "study_coverage": 0.9873291123291122,
+          "whole_coverage": 0.8461538461538461,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.8844444444444445,
+          "singleton_rate": 0.33591160220994476,
+          "singleton_n": 304,
+          "singleton_errors": 26,
+          "singleton_error": 0.08552631578947369,
+          "false_negative_n": 26,
+          "false_negative_fraction": 0.11555555555555555,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.6640883977900554,
+          "covered_positive": 199,
+          "covered_negative": 680,
+          "whole_sources_covered": 22
+        },
+        "study_max": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9933701657458563,
+          "study_coverage": 0.9976076851076852,
+          "whole_coverage": 0.8846153846153846,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9733333333333334,
+          "singleton_rate": 0.13480662983425415,
+          "singleton_n": 122,
+          "singleton_errors": 6,
+          "singleton_error": 0.04918032786885246,
+          "false_negative_n": 6,
+          "false_negative_fraction": 0.02666666666666667,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.865193370165746,
+          "covered_positive": 219,
+          "covered_negative": 680,
+          "whole_sources_covered": 23
+        },
+        "label_conditional": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9734806629834254,
+          "study_coverage": 0.9885047385047385,
+          "whole_coverage": 0.8461538461538461,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.8933333333333333,
+          "singleton_rate": 0.3082872928176796,
+          "singleton_n": 279,
+          "singleton_errors": 24,
+          "singleton_error": 0.08602150537634409,
+          "false_negative_n": 24,
+          "false_negative_fraction": 0.10666666666666667,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.6917127071823204,
+          "covered_positive": 201,
+          "covered_negative": 680,
+          "whole_sources_covered": 22
+        }
+      }
+    },
+    {
+      "repeat": 9,
+      "fitting_sources": 60,
+      "fitting_rows": 1931,
+      "observed_assays": 20,
+      "observed_cells": 38,
+      "observed_media": 12,
+      "partition_counts": {
+        "fit": {
+          "n": 1931,
+          "sources": 60,
+          "cytotoxic": 701,
+          "non_cytotoxic": 1230
+        },
+        "calibration": {
+          "n": 1456,
+          "sources": 29,
+          "cytotoxic": 532,
+          "non_cytotoxic": 924
+        },
+        "test": {
+          "n": 905,
+          "sources": 26,
+          "cytotoxic": 225,
+          "non_cytotoxic": 680
+        }
+      },
+      "point": {
+        "n": 905,
+        "sources": 26,
+        "cytotoxic": 225,
+        "non_cytotoxic": 680,
+        "auroc": 0.8805816993464053,
+        "average_precision": 0.7317399685959362,
+        "brier": 0.1159908215547628,
+        "source_balanced_brier": 0.12913164520427983,
+        "sensitivity_at_0_5": 0.48,
+        "specificity_at_0_5": 0.9544117647058824
+      },
+      "calibration": {
+        "pooled": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9867403314917127,
+          "study_coverage": 0.9934131728486567,
+          "whole_coverage": 0.8846153846153846,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9466666666666667,
+          "singleton_rate": 0.28950276243093925,
+          "singleton_n": 262,
+          "singleton_errors": 12,
+          "singleton_error": 0.04580152671755725,
+          "false_negative_n": 12,
+          "false_negative_fraction": 0.05333333333333334,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.7104972375690608,
+          "covered_positive": 213,
+          "covered_negative": 680,
+          "whole_sources_covered": 23
+        },
+        "one_per_study": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9867403314917127,
+          "study_coverage": 0.9934131728486567,
+          "whole_coverage": 0.8846153846153846,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9466666666666667,
+          "singleton_rate": 0.3104972375690608,
+          "singleton_n": 281,
+          "singleton_errors": 12,
+          "singleton_error": 0.042704626334519574,
+          "false_negative_n": 12,
+          "false_negative_fraction": 0.05333333333333334,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.6895027624309393,
+          "covered_positive": 213,
+          "covered_negative": 680,
+          "whole_sources_covered": 23
+        },
+        "study_max": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9988950276243094,
+          "study_coverage": 0.999084249084249,
+          "whole_coverage": 0.9615384615384616,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9955555555555555,
+          "singleton_rate": 0.18011049723756906,
+          "singleton_n": 163,
+          "singleton_errors": 1,
+          "singleton_error": 0.006134969325153374,
+          "false_negative_n": 1,
+          "false_negative_fraction": 0.0044444444444444444,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.8198895027624309,
+          "covered_positive": 224,
+          "covered_negative": 680,
+          "whole_sources_covered": 25
+        },
+        "label_conditional": {
+          "n": 905,
+          "studies": 26,
+          "positive": 225,
+          "row_coverage": 0.9966850828729282,
+          "study_coverage": 0.9982571192248612,
+          "whole_coverage": 0.9230769230769231,
+          "coverage_negative": 1.0,
+          "coverage_positive": 0.9866666666666667,
+          "singleton_rate": 0.2110497237569061,
+          "singleton_n": 191,
+          "singleton_errors": 3,
+          "singleton_error": 0.015706806282722512,
+          "false_negative_n": 3,
+          "false_negative_fraction": 0.013333333333333334,
+          "empty_rate": 0.0,
+          "mean_set_size": 1.788950276243094,
+          "covered_positive": 222,
+          "covered_negative": 680,
+          "whole_sources_covered": 24
+        }
+      }
+    }
+  ],
+  "study_all_repeat_ranges": {
+    "auroc": {
+      "minimum": 0.6606460543864572,
+      "median": 0.6844478407335985,
+      "maximum": 0.7249053537499585
+    },
+    "average_precision": {
+      "minimum": 0.4455249210993748,
+      "median": 0.48348969666996433,
+      "maximum": 0.5484833063920938
+    },
+    "brier": {
+      "minimum": 0.21591379042640005,
+      "median": 0.24112838673779696,
+      "maximum": 0.2535109058526723
+    },
+    "source_balanced_brier": {
+      "minimum": 0.20181546336631828,
+      "median": 0.2088874314260999,
+      "maximum": 0.22172349477219516
+    }
+  },
+  "external_all_repeat_ranges": {
+    "auroc": {
+      "minimum": 0.8408104575163399,
+      "median": 0.873545751633987,
+      "maximum": 0.9165588235294118
+    },
+    "average_precision": {
+      "minimum": 0.6953156055555907,
+      "median": 0.7271777132046358,
+      "maximum": 0.8329980201439573
+    },
+    "brier": {
+      "minimum": 0.0966573634606108,
+      "median": 0.11698553982714131,
+      "maximum": 0.1255012991430903
+    },
+    "source_balanced_brier": {
+      "minimum": 0.11934194316450651,
+      "median": 0.13771268107748139,
+      "maximum": 0.1545766527388172
+    }
+  },
+  "learning_all_ten_order_summary": {
+    "10": {
+      "fitting_rows": {
+        "minimum": 187,
+        "median": 289.0,
+        "maximum": 843
+      },
+      "observed_assays": {
+        "minimum": 4,
+        "median": 8.0,
+        "maximum": 12
+      },
+      "observed_cells": {
+        "minimum": 8,
+        "median": 11.5,
+        "maximum": 16
+      },
+      "observed_media": {
+        "minimum": 5,
+        "median": 6.5,
+        "maximum": 8
+      },
+      "auroc": {
+        "minimum": 0.7297385620915032,
+        "median": 0.7700147058823529,
+        "maximum": 0.842251633986928
+      },
+      "descriptive_spearman_with_auroc": {
+        "fitting_rows": -0.4424242424242424,
+        "observed_assays": -0.21541010921383227,
+        "observed_cells": -0.14770978917519928,
+        "observed_media": 0.12506107989614448
+      }
+    },
+    "20": {
+      "fitting_rows": {
+        "minimum": 462,
+        "median": 711.0,
+        "maximum": 1177
+      },
+      "observed_assays": {
+        "minimum": 10,
+        "median": 12.0,
+        "maximum": 17
+      },
+      "observed_cells": {
+        "minimum": 15,
+        "median": 18.0,
+        "maximum": 26
+      },
+      "observed_media": {
+        "minimum": 7,
+        "median": 9.0,
+        "maximum": 12
+      },
+      "auroc": {
+        "minimum": 0.7178954248366013,
+        "median": 0.7651846405228757,
+        "maximum": 0.8658823529411765
+      },
+      "descriptive_spearman_with_auroc": {
+        "fitting_rows": -0.33333333333333326,
+        "observed_assays": -0.0934946990008457,
+        "observed_cells": 0.3486385256233475,
+        "observed_media": 0.012546646533497349
+      }
+    },
+    "40": {
+      "fitting_rows": {
+        "minimum": 833,
+        "median": 1290.0,
+        "maximum": 1602
+      },
+      "observed_assays": {
+        "minimum": 14,
+        "median": 17.0,
+        "maximum": 19
+      },
+      "observed_cells": {
+        "minimum": 26,
+        "median": 30.0,
+        "maximum": 36
+      },
+      "observed_media": {
+        "minimum": 9,
+        "median": 11.5,
+        "maximum": 13
+      },
+      "auroc": {
+        "minimum": 0.7289607843137256,
+        "median": 0.8283856209150326,
+        "maximum": 0.8748464052287581
+      },
+      "descriptive_spearman_with_auroc": {
+        "fitting_rows": -0.6,
+        "observed_assays": -0.2265764736148083,
+        "observed_cells": 0.31805619881428193,
+        "observed_media": -0.33577273163981575
+      }
+    },
+    "60": {
+      "fitting_rows": {
+        "minimum": 1579,
+        "median": 1939.0,
+        "maximum": 2161
+      },
+      "observed_assays": {
+        "minimum": 16,
+        "median": 20.0,
+        "maximum": 21
+      },
+      "observed_cells": {
+        "minimum": 36,
+        "median": 42.0,
+        "maximum": 47
+      },
+      "observed_media": {
+        "minimum": 10,
+        "median": 13.5,
+        "maximum": 14
+      },
+      "auroc": {
+        "minimum": 0.8296830065359477,
+        "median": 0.8583333333333334,
+        "maximum": 0.8854150326797386
+      },
+      "descriptive_spearman_with_auroc": {
+        "fitting_rows": -0.35757575757575755,
+        "observed_assays": -0.36187803325942697,
+        "observed_cells": 0.1773774954925803,
+        "observed_media": -0.13767902008851546
+      }
+    },
+    "86": {
+      "fitting_rows": {
+        "minimum": 2660,
+        "median": 2660.0,
+        "maximum": 2660
+      },
+      "observed_assays": {
+        "minimum": 21,
+        "median": 21.0,
+        "maximum": 21
+      },
+      "observed_cells": {
+        "minimum": 51,
+        "median": 51.0,
+        "maximum": 51
+      },
+      "observed_media": {
+        "minimum": 15,
+        "median": 15.0,
+        "maximum": 15
+      },
+      "auroc": {
+        "minimum": 0.8736633986928104,
+        "median": 0.8736633986928104,
+        "maximum": 0.8736633986928104
+      }
+    }
+  }
+}

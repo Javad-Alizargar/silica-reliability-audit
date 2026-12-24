@@ -1,0 +1,13 @@
+Design,Rule,Class 0 (%),Class 1 (%),Whole sources,Singletons / N,Errors / singletons
+Random rows,Pooled rows,93.2,83.0,21/115,3818/4116,428/3818
+Random rows,One per study,94.4,85.2,23/115,3643/4116,363/3643
+Random rows,Study maximum,99.3,96.6,79/115,2378/4116,69/2378
+Random rows,Label conditional,90.1,90.5,25/115,3675/4116,402/3675
+Held-out studies,Pooled rows,88.1,67.7,50/115,2628/4116,787/2628
+Held-out studies,One per study,86.6,61.3,47/115,2935/4116,919/2935
+Held-out studies,Study maximum,99.1,95.2,102/115,623/4116,95/623
+Held-out studies,Label conditional,79.5,83.7,44/115,2462/4116,783/2462
+External,Pooled rows,100.0,97.3,24/26,216/905,6/216
+External,One per study,100.0,96.9,24/26,241/905,7/241
+External,Study maximum,100.0,100.0,26/26,45/905,0/45
+External,Label conditional,100.0,99.1,25/26,175/905,2/175

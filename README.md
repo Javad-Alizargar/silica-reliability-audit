@@ -2,11 +2,19 @@
 
 Upload labeled model predictions, check source separation, compare calibration rules and export an auditable reliability report. The standalone browser workbench runs locally and does not send uploaded files to a server.
 
-Version v2.0.1. This repository supplies data and code for a reproducible silica cytotoxicity benchmark and a reusable binary-prediction audit.
+Version v2.1.0. This repository supplies data and code for a reproducible silica cytotoxicity benchmark and a reusable binary-prediction audit.
 
 Software is licensed under [MIT](LICENSE). Original and derived data retain [CC BY-NC 4.0](DATA_LICENSE.md); the software license does not relicense the data.
 
-[Archived release v2.0.1](https://github.com/Javad-Alizargar/silica-reliability-audit/releases/tag/v2.0.1) is preserved at [Zenodo version DOI 10.5281/zenodo.24347308](https://doi.org/10.5281/zenodo.24347308).
+Version identifier for v2.1.0: [10.5281/zenodo.25593191](https://doi.org/10.5281/zenodo.25593191).
+
+The original [release v2.0.1](https://github.com/Javad-Alizargar/silica-reliability-audit/releases/tag/v2.0.1) remains preserved at [Zenodo version DOI 10.5281/zenodo.24347308](https://doi.org/10.5281/zenodo.24347308). That immutable November baseline does not include the subsequent revision analyses.
+
+## Minor-revision analyses
+
+[revision/README.md](revision/README.md) gives commands, methods, input checksums and license scope for the December 15 submitted source/tables and the current minor revision. The executable scripts reproduce paired source-level intervals, source-balanced and within-source metrics, strict primary-size <100 nm refits, complete ten-partition calibration summaries, calibration-source budgets and strict-domain learning curves. Combined row-level probabilities, calibration records, role assignments and result tables are included. The plotting code is included; rendered publication figures and authoring documents are excluded.
+
+The revision reads checksum-verified baseline files at the repository root and does not require Git history or symlinks. Begin with `python revision/release_inputs.py` and `python revision/verify_release.py`; see the revision guide for dependencies and complete commands. The standalone browser workbench and the original baseline inputs remain unchanged.
 
 ## Use the workbench
 
@@ -24,7 +32,7 @@ The original workbook accompanies Martin et al., [ACS Nano 2023](https://doi.org
 
 This package includes derived analysis inputs, machine-readable outputs and an actual held-out/calibration example. The raw workbook can be retrieved from its original host. The derived data remove eight exact duplicate development rows, preserve source labels, define 12 predictors and retain source provenance. Source 87 high concentrations were verified against original mg/mL axes; mappings for sources 13 and 84 remain unresolved and are not silently corrected.
 
-## Reproduce the calculations
+## Reproduce the original baseline calculations
 
 Python 3.12 was used. Two environments preserve the versions actually executed: `requirements-data.txt` for workbook processing and `requirements-analysis.txt` for modeling, statistics and plots. Fresh environment installation has not been tested. The included processed CSV can be used directly for model reproduction; rebuilding it requires the data environment.
 
@@ -40,7 +48,7 @@ The original and extension protocols in `reports/` are scientific execution docu
 
 Run `python scripts/test_methods.py` in the analysis environment. Run `node scripts/test_research_tool.cjs`, then `python scripts/verify_tool_parity.py`. The browser sampler uses documented LCG32 state, sorted source IDs and input row order; the scientific pipeline uses NumPy. The three non-random calibration rules match the example outputs, while sampled row IDs are exported explicitly. Browser QA uses Playwright and Edge, with the tool served on port 8766.
 
-The executed revision passed 17 hand-computed/parser checks and 26 independent JavaScript/Python comparisons. Browser QA covered 28 rule/alpha combinations and upload, mapping, overlap, invalid-input, export and mobile flows. The original 157-fit benchmark was separately rerun locally. The revision recovered 11 primary fits to floating-point precision and added 20 reduced-source fits. These checks are computational verification, not independent scientific replication.
+The original executed extension passed 17 hand-computed/parser checks and 26 independent JavaScript/Python comparisons. Browser QA covered 28 rule/alpha combinations and upload, mapping, overlap, invalid-input, export and mobile flows. The original 157-fit benchmark was separately rerun locally. The revision recovered 11 primary fits to floating-point precision and added 20 reduced-source fits. These checks are computational verification, not independent scientific replication.
 
 ## Repository contents and citation
 

@@ -1,0 +1,19 @@
+Characteristic,Development,External
+Original observations,4124,905
+Exact duplicates removed,8,0
+Analyzed observations,4116,905
+Source groups,115,26
+"Cytotoxic labels, n (%)",1457 (35.4),225 (24.9)
+"Size <=100 nm, n (%)",3609 (87.7),757 (83.6)
+Primary size range (nm),"2.1-1,000","7-1,000"
+Concentration median (micrograms/mL),75,50
+Exposure duration range (h),1-240,0.0833-120
+"Size <100 nm, n (%)","3,554 (86.3%)",702 (77.6%)
+"Cell identifier, A549, n (%)",495 (12.0%),155 (17.1%)
+"Cell identifier, THP-1, n (%)",96 (2.3%),114 (12.6%)
+"Exposure medium, DMEM, n (%)","1,917 (46.6%)",291 (32.2%)
+"Exposure medium, DMEM high glucose, n (%)",155 (3.8%),179 (19.8%)
+"Serum, serum free, n (%)","1,918 (46.6%)",252 (27.8%)
+"Serum, 10% FBS, n (%)","1,509 (36.7%)",384 (42.4%)
+"Assay, MTT, n (%)","1,185 (28.8%)",97 (10.7%)
+"Assay, CCK-8/WST-8, n (%)",315 (7.7%),250 (27.6%)

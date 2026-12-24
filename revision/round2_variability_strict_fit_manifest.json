@@ -1,0 +1,3896 @@
+{
+  "fingerprint": "1155b72d3a23f0456ad7f490b7e53f2b69d923c53e64b9a3cdffab38ab8689b2",
+  "partitions": [
+    {
+      "repeat": 0,
+      "seed": 20261118,
+      "execution": "reused_primary_revision_predictions",
+      "partition_counts": {
+        "fit": {
+          "n": 2172,
+          "sources": 83,
+          "cytotoxic": 765,
+          "non_cytotoxic": 1407
+        },
+        "calibration": {
+          "n": 1382,
+          "sources": 28,
+          "cytotoxic": 509,
+          "non_cytotoxic": 873
+        },
+        "test": {
+          "n": 702,
+          "sources": 26,
+          "cytotoxic": 200,
+          "non_cytotoxic": 502
+        }
+      },
+      "binding": {
+        "record": {
+          "schema": 2,
+          "purpose": "strict_external_partition",
+          "alpha": 0.1,
+          "model_seed": 20261118,
+          "code_sha256": {
+            "driver": "582f23cfec534a140a71b6b580d5d83fef3e17c9929cf58d0b10a901a53f5ffd",
+            "reanalyse": "278e533447f794647153b2eb348c7fe1424bb8d9ade37e5c5265c8b2f1b941b0",
+            "splitter": "3d6467be8c36abb171af365f0a11c91444a1df52f4e6cffb525c8a444eba7183",
+            "calibration": "2f5814e8603965d73245936ed9f8e503c5e11d81c100a986eb86c18216aee0cc"
+          },
+          "inputs_sha256": {
+            "canonical": "4d82dcd72afe3752d38cb449725682760069c786ad2056a207e5a00394e1d0a3",
+            "primary_test": "3d3dedca1ad1bc8f9d2736f3bebd8ffb6e3cfdd2af6cac42821b16572ea373e3",
+            "primary_calibration": "d864325a14ab87a12dc63821d3d3d9fa071c78ec175b5ed41e122382ac52724d"
+          },
+          "software": {
+            "python": "3.12.10",
+            "numpy": "2.3.2",
+            "pandas": "2.2.2",
+            "scipy": "1.16.3",
+            "scikit-learn": "1.8.0",
+            "joblib": "1.5.3",
+            "threadpoolctl": "3.6.0"
+          },
+          "estimator": {
+            "class": "sklearn.pipeline.Pipeline",
+            "parameters": {
+              "memory": null,
+              "steps": [
+                [
+                  "columntransformer",
+                  {
+                    "class": "sklearn.compose._column_transformer.ColumnTransformer",
+                    "parameters": {
+                      "force_int_remainder_cols": "deprecated",
+                      "n_jobs": 1,
+                      "remainder": "drop",
+                      "sparse_threshold": 0.3,
+                      "transformer_weights": null,
+                      "transformers": [
+                        [
+                          "numeric",
+                          {
+                            "class": "sklearn.pipeline.Pipeline",
+                            "parameters": {
+                              "memory": null,
+                              "steps": [
+                                [
+                                  "simpleimputer",
+                                  {
+                                    "class": "sklearn.impute._base.SimpleImputer",
+                                    "parameters": {
+                                      "add_indicator": false,
+                                      "copy": true,
+                                      "fill_value": null,
+                                      "keep_empty_features": false,
+                                      "missing_values": {
+                                        "nonfinite_parameter": "NaN"
+                                      },
+                                      "strategy": "median"
+                                    }
+                                  }
+                                ],
+                                [
+                                  "functiontransformer",
+                                  {
+                                    "class": "sklearn.preprocessing._function_transformer.FunctionTransformer",
+                                    "parameters": {
+                                      "accept_sparse": false,
+                                      "check_inverse": true,
+                                      "feature_names_out": null,
+                                      "func": {
+                                        "callable": "numpy.log1p"
+                                      },
+                                      "inv_kw_args": null,
+                                      "inverse_func": null,
+                                      "kw_args": null,
+                                      "validate": false
+                                    }
+                                  }
+                                ],
+                                [
+                                  "standardscaler",
+                                  {
+                                    "class": "sklearn.preprocessing._data.StandardScaler",
+                                    "parameters": {
+                                      "copy": true,
+                                      "with_mean": true,
+                                      "with_std": true
+                                    }
+                                  }
+                                ]
+                              ],
+                              "transform_input": null,
+                              "verbose": false
+                            }
+                          },
+                          [
+                            "size_nm",
+                            "dose_ug_ml",
+                            "time_h"
+                          ]
+                        ],
+                        [
+                          "categorical",
+                          {
+                            "class": "sklearn.preprocessing._encoders.OneHotEncoder",
+                            "parameters": {
+                              "categories": "auto",
+                              "drop": null,
+                              "dtype": {
+                                "callable": "numpy.float64"
+                              },
+                              "feature_name_combiner": "concat",
+                              "handle_unknown": "ignore",
+                              "max_categories": null,
+                              "min_frequency": null,
+                              "sparse_output": false
+                            }
+                          },
+                          [
+                            "serum",
+                            "surface",
+                            "shape",
+                            "synthesis",
+                            "species",
+                            "cell",
+                            "disease",
+                            "medium",
+                            "assay"
+                          ]
+                        ]
+                      ],
+                      "verbose": false,
+                      "verbose_feature_names_out": true
+                    }
+                  }
+                ],
+                [
+                  "randomforestclassifier",
+                  {
+                    "class": "sklearn.ensemble._forest.RandomForestClassifier",
+                    "parameters": {
+                      "bootstrap": true,
+                      "ccp_alpha": 0.0,
+                      "class_weight": null,
+                      "criterion": "gini",
+                      "max_depth": null,
+                      "max_features": 1.0,
+                      "max_leaf_nodes": null,
+                      "max_samples": null,
+                      "min_impurity_decrease": 0.0,
+                      "min_samples_leaf": 3,
+                      "min_samples_split": 2,
+                      "min_weight_fraction_leaf": 0.0,
+                      "monotonic_cst": null,
+                      "n_estimators": 300,
+                      "n_jobs": 1,
+                      "oob_score": false,
+                      "random_state": 20261118,
+                      "verbose": 0,
+                      "warm_start": false
+                    }
+                  }
+                ]
+              ],
+              "transform_input": null,
+              "verbose": false
+            }
+          },
+          "roles": {
+            "fit": {
+              "n": 2172,
+              "sources": 83,
+              "ordered_row_ids_sha256": "3dbfb73b6673d12f1256549a29f9450a7a6750955230b8fc2705bb91e75004e4",
+              "ordered_metadata_sha256": "4223f0baba4fd99a3888113bafbf1dce7f6a59c3d8697fa6f099c86ee58fb691",
+              "source_ids": [
+                "doi:10.1002/jat.1382",
+                "doi:10.1002/jat.2953",
+                "doi:10.1002/jat.2962",
+                "doi:10.1002/smll.200800461",
+                "doi:10.1002/smll.201002287",
+                "doi:10.1007/s00204-010-0642-5",
+                "doi:10.1007/s11033-011-1287-z",
+                "doi:10.1007/s11051-008-9417-9",
+                "doi:10.1007/s11051-013-2229-6",
+                "doi:10.1007/s11051-016-3475-1",
+                "doi:10.1007/s13273-010-0045-y",
+                "doi:10.1016/j.biomaterials.2010.07.069",
+                "doi:10.1016/j.biomaterials.2011.07.078",
+                "doi:10.1016/j.biomaterials.2013.04.032",
+                "doi:10.1016/j.dental.2015.02.009",
+                "doi:10.1016/j.jhazmat.2014.01.028",
+                "doi:10.1016/j.jinorgbio.2008.12.017",
+                "doi:10.1016/j.mrgentox.2015.10.005",
+                "doi:10.1016/j.nano.2015.03.004",
+                "doi:10.1016/j.taap.2006.10.004",
+                "doi:10.1016/j.taap.2009.07.019",
+                "doi:10.1016/j.taap.2011.12.020",
+                "doi:10.1016/j.tiv.2009.04.009",
+                "doi:10.1016/j.tiv.2009.07.010",
+                "doi:10.1016/j.tiv.2010.01.001",
+                "doi:10.1016/j.tiv.2011.05.003",
+                "doi:10.1016/j.tiv.2011.05.019",
+                "doi:10.1016/j.tiv.2011.12.006",
+                "doi:10.1016/j.tiv.2012.09.002",
+                "doi:10.1016/j.tiv.2014.09.009",
+                "doi:10.1016/j.tiv.2014.10.023",
+                "doi:10.1016/j.tiv.2015.07.002",
+                "doi:10.1016/j.tox.2009.10.011",
+                "doi:10.1016/j.tox.2010.07.010",
+                "doi:10.1016/j.toxlet.2012.03.002",
+                "doi:10.1016/j.toxlet.2012.08.009",
+                "doi:10.1016/j.toxlet.2014.05.009",
+                "doi:10.1016/j.toxrep.2016.10.006",
+                "doi:10.1021/ja304907c",
+                "doi:10.1021/nn103530b",
+                "doi:10.1021/nn9018834",
+                "doi:10.1021/tx200361v",
+                "doi:10.1021/tx3002884",
+                "doi:10.1021/tx7001959",
+                "doi:10.1021/tx800289z",
+                "doi:10.1023/b:jmsm.0000021095.36878.1b",
+                "doi:10.1039/c6tx00236f",
+                "doi:10.1078/1438-4639-00300",
+                "doi:10.1080/17435390802513204",
+                "doi:10.1093/toxsci/kfn072",
+                "doi:10.1093/toxsci/kfs128",
+                "doi:10.1177/0960327112459206",
+                "doi:10.1186/1477-3155-9-29",
+                "doi:10.1186/1556-276x-6-464",
+                "doi:10.1186/1743-8977-7-1",
+                "doi:10.1186/1743-8977-7-22",
+                "doi:10.1186/1743-8977-8-6",
+                "doi:10.1248/jhs.56.632",
+                "doi:10.1371/journal.pone.0043442",
+                "doi:10.1371/journal.pone.0092634",
+                "doi:10.1371/journal.pone.0127174",
+                "doi:10.2147/ijn.s112030",
+                "doi:10.2147/ijn.s116492",
+                "doi:10.2147/ijn.s24005",
+                "doi:10.2147/ijn.s25071",
+                "doi:10.2147/ijn.s42242",
+                "doi:10.2147/ijn.s46732",
+                "doi:10.2147/ijn.s60661",
+                "doi:10.2147/ijn.s76114",
+                "doi:10.3109/08958378.2012.699984",
+                "doi:10.3109/15376516.2013.879505",
+                "doi:10.3109/17435390.2011.604441",
+                "doi:10.3109/17435390.2011.652206",
+                "doi:10.3109/17435390.2011.652207",
+                "doi:10.3109/17435390903276933",
+                "doi:10.3390/ijerph110908867",
+                "doi:10.3390/ijms161226171",
+                "doi:10.3762/bjnano.6.54",
+                "doi:10.4110/in.2012.12.3.104",
+                "doi:10.4110/in.2012.12.6.296",
+                "doi:10.5402/2012/454072",
+                "doi:10.5620/eht.2011.26.e2011013",
+                "source:108"
+              ]
+            },
+            "calibration": {
+              "n": 1382,
+              "sources": 28,
+              "ordered_row_ids_sha256": "652953928d503bbcfa264644b865058955d7557635ba9e631d2b910e936878ca",
+              "ordered_metadata_sha256": "de04ef2a430dd0847c71e17eac6059565fda8786780a195acea47204750abe44",
+              "source_ids": [
+                "doi:10.1002/jat.1710",
+                "doi:10.1007/s00204-012-0876-5",
+                "doi:10.1007/s12192-014-0502-y",
+                "doi:10.1016/j.ejpb.2012.10.011",
+                "doi:10.1016/j.etap.2009.12.002",
+                "doi:10.1016/j.mrgentox.2011.10.010",
+                "doi:10.1016/j.taap.2012.06.002",
+                "doi:10.1016/j.tiv.2011.06.012",
+                "doi:10.1016/j.tiv.2013.10.018",
+                "doi:10.1016/j.tox.2012.05.010",
+                "doi:10.1016/j.tox.2014.03.008",
+                "doi:10.1016/j.toxlet.2013.10.003",
+                "doi:10.1016/j.yexcr.2004.12.021",
+                "doi:10.1021/es062347t",
+                "doi:10.1021/la902050k",
+                "doi:10.1021/tx400231u",
+                "doi:10.1080/15287391003614042",
+                "doi:10.1093/toxsci/kfn250",
+                "doi:10.1177/0748233715572562",
+                "doi:10.1186/s12989-014-0068-y",
+                "doi:10.1371/journal.pone.0062087",
+                "doi:10.1691/ph.2010.9408",
+                "doi:10.2147/ijn.s52818",
+                "doi:10.2147/ijn.s57934",
+                "doi:10.2147/ijn.s57936",
+                "doi:10.2217/nnm.12.136",
+                "doi:10.3109/17435390.2010.501913",
+                "doi:10.3967/0895-3988.2011.06.011"
+              ]
+            },
+            "test": {
+              "n": 702,
+              "sources": 26,
+              "ordered_row_ids_sha256": "dffd8fec0bb5a812e882c146a14a55d6cf80603bc003df3513cded91565f5d05",
+              "ordered_metadata_sha256": "22a1ba17f81ce60553c6cf8927b543005bc2795c155f7c002e427185812df309",
+              "source_ids": [
+                "doi:10.1002/jat.3507",
+                "doi:10.1002/tox.23071",
+                "doi:10.1002/tox.23134",
+                "doi:10.1007/s11356-020-08191-8",
+                "doi:10.1016/j.cbi.2017.05.004",
+                "doi:10.1016/j.chemosphere.2020.126954",
+                "doi:10.1016/j.ecoenv.2022.113303",
+                "doi:10.1016/j.envpol.2019.113172",
+                "doi:10.1016/j.msec.2019.110528",
+                "doi:10.1016/j.snb.2022.132328",
+                "doi:10.1016/j.toxlet.2017.07.213",
+                "doi:10.1021/acs.chemrestox.9b00478",
+                "doi:10.1021/acschemneuro.8b00248",
+                "doi:10.1039/c8en00387d",
+                "doi:10.1039/c9nr03756j",
+                "doi:10.1039/d2en00116k",
+                "doi:10.1080/15548627.2020.1763019",
+                "doi:10.1186/s12951-019-0456-4",
+                "doi:10.1186/s12951-022-01326-8",
+                "doi:10.1186/s12989-020-00353-3",
+                "doi:10.2147/ijn.s158393",
+                "doi:10.2147/ijn.s224183",
+                "doi:10.2147/ijn.s372485",
+                "doi:10.2217/nnm-2017-0046",
+                "doi:10.3389/fimmu.2017.00379",
+                "source:116"
+              ]
+            }
+          }
+        },
+        "sha256": "be0cf00254410cedb7e6c19341ae5dd40e0f3509b4d331e07fc895a9385cc454"
+      },
+      "calibration_reconstruction": [
+        {
+          "method": "pooled",
+          "q0": 0.9376018518518521,
+          "q1": 0.9376018518518521,
+          "disagreements": 0
+        },
+        {
+          "method": "one_per_study",
+          "q0": 0.8895592833092831,
+          "q1": 0.8895592833092831,
+          "disagreements": 0
+        },
+        {
+          "method": "study_max",
+          "q0": 0.9966481481481482,
+          "q1": 0.9966481481481482,
+          "disagreements": 0
+        },
+        {
+          "method": "label_conditional",
+          "q0": 0.9348240740740743,
+          "q1": 0.9636640211640212,
+          "disagreements": 0
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "seed": 20261218,
+      "execution": "reused_round2_checkpoint",
+      "partition_counts": {
+        "fit": {
+          "n": 2973,
+          "sources": 84,
+          "cytotoxic": 1010,
+          "non_cytotoxic": 1963
+        },
+        "calibration": {
+          "n": 581,
+          "sources": 27,
+          "cytotoxic": 264,
+          "non_cytotoxic": 317
+        },
+        "test": {
+          "n": 702,
+          "sources": 26,
+          "cytotoxic": 200,
+          "non_cytotoxic": 502
+        }
+      },
+      "binding": {
+        "record": {
+          "schema": 2,
+          "purpose": "strict_external_partition",
+          "alpha": 0.1,
+          "model_seed": 20261218,
+          "code_sha256": {
+            "driver": "582f23cfec534a140a71b6b580d5d83fef3e17c9929cf58d0b10a901a53f5ffd",
+            "reanalyse": "278e533447f794647153b2eb348c7fe1424bb8d9ade37e5c5265c8b2f1b941b0",
+            "splitter": "3d6467be8c36abb171af365f0a11c91444a1df52f4e6cffb525c8a444eba7183",
+            "calibration": "2f5814e8603965d73245936ed9f8e503c5e11d81c100a986eb86c18216aee0cc"
+          },
+          "inputs_sha256": {
+            "canonical": "4d82dcd72afe3752d38cb449725682760069c786ad2056a207e5a00394e1d0a3",
+            "primary_test": "3d3dedca1ad1bc8f9d2736f3bebd8ffb6e3cfdd2af6cac42821b16572ea373e3",
+            "primary_calibration": "d864325a14ab87a12dc63821d3d3d9fa071c78ec175b5ed41e122382ac52724d"
+          },
+          "software": {
+            "python": "3.12.10",
+            "numpy": "2.3.2",
+            "pandas": "2.2.2",
+            "scipy": "1.16.3",
+            "scikit-learn": "1.8.0",
+            "joblib": "1.5.3",
+            "threadpoolctl": "3.6.0"
+          },
+          "estimator": {
+            "class": "sklearn.pipeline.Pipeline",
+            "parameters": {
+              "memory": null,
+              "steps": [
+                [
+                  "columntransformer",
+                  {
+                    "class": "sklearn.compose._column_transformer.ColumnTransformer",
+                    "parameters": {
+                      "force_int_remainder_cols": "deprecated",
+                      "n_jobs": 1,
+                      "remainder": "drop",
+                      "sparse_threshold": 0.3,
+                      "transformer_weights": null,
+                      "transformers": [
+                        [
+                          "numeric",
+                          {
+                            "class": "sklearn.pipeline.Pipeline",
+                            "parameters": {
+                              "memory": null,
+                              "steps": [
+                                [
+                                  "simpleimputer",
+                                  {
+                                    "class": "sklearn.impute._base.SimpleImputer",
+                                    "parameters": {
+                                      "add_indicator": false,
+                                      "copy": true,
+                                      "fill_value": null,
+                                      "keep_empty_features": false,
+                                      "missing_values": {
+                                        "nonfinite_parameter": "NaN"
+                                      },
+                                      "strategy": "median"
+                                    }
+                                  }
+                                ],
+                                [
+                                  "functiontransformer",
+                                  {
+                                    "class": "sklearn.preprocessing._function_transformer.FunctionTransformer",
+                                    "parameters": {
+                                      "accept_sparse": false,
+                                      "check_inverse": true,
+                                      "feature_names_out": null,
+                                      "func": {
+                                        "callable": "numpy.log1p"
+                                      },
+                                      "inv_kw_args": null,
+                                      "inverse_func": null,
+                                      "kw_args": null,
+                                      "validate": false
+                                    }
+                                  }
+                                ],
+                                [
+                                  "standardscaler",
+                                  {
+                                    "class": "sklearn.preprocessing._data.StandardScaler",
+                                    "parameters": {
+                                      "copy": true,
+                                      "with_mean": true,
+                                      "with_std": true
+                                    }
+                                  }
+                                ]
+                              ],
+                              "transform_input": null,
+                              "verbose": false
+                            }
+                          },
+                          [
+                            "size_nm",
+                            "dose_ug_ml",
+                            "time_h"
+                          ]
+                        ],
+                        [
+                          "categorical",
+                          {
+                            "class": "sklearn.preprocessing._encoders.OneHotEncoder",
+                            "parameters": {
+                              "categories": "auto",
+                              "drop": null,
+                              "dtype": {
+                                "callable": "numpy.float64"
+                              },
+                              "feature_name_combiner": "concat",
+                              "handle_unknown": "ignore",
+                              "max_categories": null,
+                              "min_frequency": null,
+                              "sparse_output": false
+                            }
+                          },
+                          [
+                            "serum",
+                            "surface",
+                            "shape",
+                            "synthesis",
+                            "species",
+                            "cell",
+                            "disease",
+                            "medium",
+                            "assay"
+                          ]
+                        ]
+                      ],
+                      "verbose": false,
+                      "verbose_feature_names_out": true
+                    }
+                  }
+                ],
+                [
+                  "randomforestclassifier",
+                  {
+                    "class": "sklearn.ensemble._forest.RandomForestClassifier",
+                    "parameters": {
+                      "bootstrap": true,
+                      "ccp_alpha": 0.0,
+                      "class_weight": null,
+                      "criterion": "gini",
+                      "max_depth": null,
+                      "max_features": 1.0,
+                      "max_leaf_nodes": null,
+                      "max_samples": null,
+                      "min_impurity_decrease": 0.0,
+                      "min_samples_leaf": 3,
+                      "min_samples_split": 2,
+                      "min_weight_fraction_leaf": 0.0,
+                      "monotonic_cst": null,
+                      "n_estimators": 300,
+                      "n_jobs": 1,
+                      "oob_score": false,
+                      "random_state": 20261218,
+                      "verbose": 0,
+                      "warm_start": false
+                    }
+                  }
+                ]
+              ],
+              "transform_input": null,
+              "verbose": false
+            }
+          },
+          "roles": {
+            "fit": {
+              "n": 2973,
+              "sources": 84,
+              "ordered_row_ids_sha256": "9d2b1c2af83b9ffd4a940e8195a1774c76562a9f4f050366b990735208e2e8cd",
+              "ordered_metadata_sha256": "0ab3d129a2c6d9dec384777be30059e8e11aa096678976609f4a7ca62a11d507",
+              "source_ids": [
+                "doi:10.1002/jat.1382",
+                "doi:10.1002/jat.2953",
+                "doi:10.1002/jat.2962",
+                "doi:10.1002/smll.201002287",
+                "doi:10.1007/s00204-010-0642-5",
+                "doi:10.1007/s00204-012-0876-5",
+                "doi:10.1007/s11051-008-9417-9",
+                "doi:10.1007/s11051-013-2229-6",
+                "doi:10.1007/s11051-016-3475-1",
+                "doi:10.1016/j.biomaterials.2010.07.069",
+                "doi:10.1016/j.biomaterials.2011.07.078",
+                "doi:10.1016/j.biomaterials.2013.04.032",
+                "doi:10.1016/j.ejpb.2012.10.011",
+                "doi:10.1016/j.etap.2009.12.002",
+                "doi:10.1016/j.jhazmat.2014.01.028",
+                "doi:10.1016/j.mrgentox.2011.10.010",
+                "doi:10.1016/j.nano.2015.03.004",
+                "doi:10.1016/j.taap.2006.10.004",
+                "doi:10.1016/j.taap.2009.07.019",
+                "doi:10.1016/j.taap.2012.06.002",
+                "doi:10.1016/j.tiv.2009.04.009",
+                "doi:10.1016/j.tiv.2009.07.010",
+                "doi:10.1016/j.tiv.2011.05.003",
+                "doi:10.1016/j.tiv.2011.05.019",
+                "doi:10.1016/j.tiv.2011.06.012",
+                "doi:10.1016/j.tiv.2011.12.006",
+                "doi:10.1016/j.tiv.2012.09.002",
+                "doi:10.1016/j.tiv.2013.10.018",
+                "doi:10.1016/j.tiv.2014.09.009",
+                "doi:10.1016/j.tiv.2014.10.023",
+                "doi:10.1016/j.tiv.2015.07.002",
+                "doi:10.1016/j.tox.2009.10.011",
+                "doi:10.1016/j.tox.2010.07.010",
+                "doi:10.1016/j.tox.2014.03.008",
+                "doi:10.1016/j.toxlet.2013.10.003",
+                "doi:10.1016/j.yexcr.2004.12.021",
+                "doi:10.1021/es062347t",
+                "doi:10.1021/ja304907c",
+                "doi:10.1021/la902050k",
+                "doi:10.1021/tx200361v",
+                "doi:10.1021/tx3002884",
+                "doi:10.1021/tx400231u",
+                "doi:10.1021/tx7001959",
+                "doi:10.1023/b:jmsm.0000021095.36878.1b",
+                "doi:10.1039/c6tx00236f",
+                "doi:10.1078/1438-4639-00300",
+                "doi:10.1080/15287391003614042",
+                "doi:10.1080/17435390802513204",
+                "doi:10.1093/toxsci/kfn072",
+                "doi:10.1093/toxsci/kfn250",
+                "doi:10.1093/toxsci/kfs128",
+                "doi:10.1177/0748233715572562",
+                "doi:10.1177/0960327112459206",
+                "doi:10.1186/1477-3155-9-29",
+                "doi:10.1186/1556-276x-6-464",
+                "doi:10.1186/1743-8977-7-1",
+                "doi:10.1186/1743-8977-8-6",
+                "doi:10.1186/s12989-014-0068-y",
+                "doi:10.1248/jhs.56.632",
+                "doi:10.1371/journal.pone.0043442",
+                "doi:10.1371/journal.pone.0062087",
+                "doi:10.1371/journal.pone.0127174",
+                "doi:10.2147/ijn.s112030",
+                "doi:10.2147/ijn.s116492",
+                "doi:10.2147/ijn.s24005",
+                "doi:10.2147/ijn.s42242",
+                "doi:10.2147/ijn.s46732",
+                "doi:10.2147/ijn.s57934",
+                "doi:10.2147/ijn.s57936",
+                "doi:10.2147/ijn.s76114",
+                "doi:10.2217/nnm.12.136",
+                "doi:10.3109/08958378.2012.699984",
+                "doi:10.3109/17435390.2010.501913",
+                "doi:10.3109/17435390.2011.652206",
+                "doi:10.3109/17435390.2011.652207",
+                "doi:10.3109/17435390903276933",
+                "doi:10.3390/ijerph110908867",
+                "doi:10.3390/ijms161226171",
+                "doi:10.3762/bjnano.6.54",
+                "doi:10.3967/0895-3988.2011.06.011",
+                "doi:10.4110/in.2012.12.3.104",
+                "doi:10.4110/in.2012.12.6.296",
+                "doi:10.5402/2012/454072",
+                "source:108"
+              ]
+            },
+            "calibration": {
+              "n": 581,
+              "sources": 27,
+              "ordered_row_ids_sha256": "a856cfc3a5ebdfedccc79bf53ff4a71bd061e5af86d90899bed6ff4c7fdc03e8",
+              "ordered_metadata_sha256": "ba736566538c019f5d8ed475374f870ba272b54a8f3587d8a677c6afc1f59033",
+              "source_ids": [
+                "doi:10.1002/jat.1710",
+                "doi:10.1002/smll.200800461",
+                "doi:10.1007/s11033-011-1287-z",
+                "doi:10.1007/s12192-014-0502-y",
+                "doi:10.1007/s13273-010-0045-y",
+                "doi:10.1016/j.dental.2015.02.009",
+                "doi:10.1016/j.jinorgbio.2008.12.017",
+                "doi:10.1016/j.mrgentox.2015.10.005",
+                "doi:10.1016/j.taap.2011.12.020",
+                "doi:10.1016/j.tiv.2010.01.001",
+                "doi:10.1016/j.tox.2012.05.010",
+                "doi:10.1016/j.toxlet.2012.03.002",
+                "doi:10.1016/j.toxlet.2012.08.009",
+                "doi:10.1016/j.toxlet.2014.05.009",
+                "doi:10.1016/j.toxrep.2016.10.006",
+                "doi:10.1021/nn103530b",
+                "doi:10.1021/nn9018834",
+                "doi:10.1021/tx800289z",
+                "doi:10.1186/1743-8977-7-22",
+                "doi:10.1371/journal.pone.0092634",
+                "doi:10.1691/ph.2010.9408",
+                "doi:10.2147/ijn.s25071",
+                "doi:10.2147/ijn.s52818",
+                "doi:10.2147/ijn.s60661",
+                "doi:10.3109/15376516.2013.879505",
+                "doi:10.3109/17435390.2011.604441",
+                "doi:10.5620/eht.2011.26.e2011013"
+              ]
+            },
+            "test": {
+              "n": 702,
+              "sources": 26,
+              "ordered_row_ids_sha256": "dffd8fec0bb5a812e882c146a14a55d6cf80603bc003df3513cded91565f5d05",
+              "ordered_metadata_sha256": "22a1ba17f81ce60553c6cf8927b543005bc2795c155f7c002e427185812df309",
+              "source_ids": [
+                "doi:10.1002/jat.3507",
+                "doi:10.1002/tox.23071",
+                "doi:10.1002/tox.23134",
+                "doi:10.1007/s11356-020-08191-8",
+                "doi:10.1016/j.cbi.2017.05.004",
+                "doi:10.1016/j.chemosphere.2020.126954",
+                "doi:10.1016/j.ecoenv.2022.113303",
+                "doi:10.1016/j.envpol.2019.113172",
+                "doi:10.1016/j.msec.2019.110528",
+                "doi:10.1016/j.snb.2022.132328",
+                "doi:10.1016/j.toxlet.2017.07.213",
+                "doi:10.1021/acs.chemrestox.9b00478",
+                "doi:10.1021/acschemneuro.8b00248",
+                "doi:10.1039/c8en00387d",
+                "doi:10.1039/c9nr03756j",
+                "doi:10.1039/d2en00116k",
+                "doi:10.1080/15548627.2020.1763019",
+                "doi:10.1186/s12951-019-0456-4",
+                "doi:10.1186/s12951-022-01326-8",
+                "doi:10.1186/s12989-020-00353-3",
+                "doi:10.2147/ijn.s158393",
+                "doi:10.2147/ijn.s224183",
+                "doi:10.2147/ijn.s372485",
+                "doi:10.2217/nnm-2017-0046",
+                "doi:10.3389/fimmu.2017.00379",
+                "source:116"
+              ]
+            }
+          }
+        },
+        "sha256": "d09bb171efb642048ae0186e48c631814a56321926112114be1393f5d4a2b2ee"
+      },
+      "calibration_reconstruction": [
+        {
+          "method": "pooled",
+          "q0": 0.8595882635882637,
+          "q1": 0.8595882635882637,
+          "disagreements": 0
+        },
+        {
+          "method": "one_per_study",
+          "q0": 0.8267566137566138,
+          "q1": 0.8267566137566138,
+          "disagreements": 0
+        },
+        {
+          "method": "study_max",
+          "q0": 0.9880648148148148,
+          "q1": 0.9880648148148148,
+          "disagreements": 0
+        },
+        {
+          "method": "label_conditional",
+          "q0": 0.8292284937284937,
+          "q1": 0.8710821308321308,
+          "disagreements": 0
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "seed": 20261318,
+      "execution": "reused_round2_checkpoint",
+      "partition_counts": {
+        "fit": {
+          "n": 2332,
+          "sources": 82,
+          "cytotoxic": 1012,
+          "non_cytotoxic": 1320
+        },
+        "calibration": {
+          "n": 1222,
+          "sources": 29,
+          "cytotoxic": 262,
+          "non_cytotoxic": 960
+        },
+        "test": {
+          "n": 702,
+          "sources": 26,
+          "cytotoxic": 200,
+          "non_cytotoxic": 502
+        }
+      },
+      "binding": {
+        "record": {
+          "schema": 2,
+          "purpose": "strict_external_partition",
+          "alpha": 0.1,
+          "model_seed": 20261318,
+          "code_sha256": {
+            "driver": "582f23cfec534a140a71b6b580d5d83fef3e17c9929cf58d0b10a901a53f5ffd",
+            "reanalyse": "278e533447f794647153b2eb348c7fe1424bb8d9ade37e5c5265c8b2f1b941b0",
+            "splitter": "3d6467be8c36abb171af365f0a11c91444a1df52f4e6cffb525c8a444eba7183",
+            "calibration": "2f5814e8603965d73245936ed9f8e503c5e11d81c100a986eb86c18216aee0cc"
+          },
+          "inputs_sha256": {
+            "canonical": "4d82dcd72afe3752d38cb449725682760069c786ad2056a207e5a00394e1d0a3",
+            "primary_test": "3d3dedca1ad1bc8f9d2736f3bebd8ffb6e3cfdd2af6cac42821b16572ea373e3",
+            "primary_calibration": "d864325a14ab87a12dc63821d3d3d9fa071c78ec175b5ed41e122382ac52724d"
+          },
+          "software": {
+            "python": "3.12.10",
+            "numpy": "2.3.2",
+            "pandas": "2.2.2",
+            "scipy": "1.16.3",
+            "scikit-learn": "1.8.0",
+            "joblib": "1.5.3",
+            "threadpoolctl": "3.6.0"
+          },
+          "estimator": {
+            "class": "sklearn.pipeline.Pipeline",
+            "parameters": {
+              "memory": null,
+              "steps": [
+                [
+                  "columntransformer",
+                  {
+                    "class": "sklearn.compose._column_transformer.ColumnTransformer",
+                    "parameters": {
+                      "force_int_remainder_cols": "deprecated",
+                      "n_jobs": 1,
+                      "remainder": "drop",
+                      "sparse_threshold": 0.3,
+                      "transformer_weights": null,
+                      "transformers": [
+                        [
+                          "numeric",
+                          {
+                            "class": "sklearn.pipeline.Pipeline",
+                            "parameters": {
+                              "memory": null,
+                              "steps": [
+                                [
+                                  "simpleimputer",
+                                  {
+                                    "class": "sklearn.impute._base.SimpleImputer",
+                                    "parameters": {
+                                      "add_indicator": false,
+                                      "copy": true,
+                                      "fill_value": null,
+                                      "keep_empty_features": false,
+                                      "missing_values": {
+                                        "nonfinite_parameter": "NaN"
+                                      },
+                                      "strategy": "median"
+                                    }
+                                  }
+                                ],
+                                [
+                                  "functiontransformer",
+                                  {
+                                    "class": "sklearn.preprocessing._function_transformer.FunctionTransformer",
+                                    "parameters": {
+                                      "accept_sparse": false,
+                                      "check_inverse": true,
+                                      "feature_names_out": null,
+                                      "func": {
+                                        "callable": "numpy.log1p"
+                                      },
+                                      "inv_kw_args": null,
+                                      "inverse_func": null,
+                                      "kw_args": null,
+                                      "validate": false
+                                    }
+                                  }
+                                ],
+                                [
+                                  "standardscaler",
+                                  {
+                                    "class": "sklearn.preprocessing._data.StandardScaler",
+                                    "parameters": {
+                                      "copy": true,
+                                      "with_mean": true,
+                                      "with_std": true
+                                    }
+                                  }
+                                ]
+                              ],
+                              "transform_input": null,
+                              "verbose": false
+                            }
+                          },
+                          [
+                            "size_nm",
+                            "dose_ug_ml",
+                            "time_h"
+                          ]
+                        ],
+                        [
+                          "categorical",
+                          {
+                            "class": "sklearn.preprocessing._encoders.OneHotEncoder",
+                            "parameters": {
+                              "categories": "auto",
+                              "drop": null,
+                              "dtype": {
+                                "callable": "numpy.float64"
+                              },
+                              "feature_name_combiner": "concat",
+                              "handle_unknown": "ignore",
+                              "max_categories": null,
+                              "min_frequency": null,
+                              "sparse_output": false
+                            }
+                          },
+                          [
+                            "serum",
+                            "surface",
+                            "shape",
+                            "synthesis",
+                            "species",
+                            "cell",
+                            "disease",
+                            "medium",
+                            "assay"
+                          ]
+                        ]
+                      ],
+                      "verbose": false,
+                      "verbose_feature_names_out": true
+                    }
+                  }
+                ],
+                [
+                  "randomforestclassifier",
+                  {
+                    "class": "sklearn.ensemble._forest.RandomForestClassifier",
+                    "parameters": {
+                      "bootstrap": true,
+                      "ccp_alpha": 0.0,
+                      "class_weight": null,
+                      "criterion": "gini",
+                      "max_depth": null,
+                      "max_features": 1.0,
+                      "max_leaf_nodes": null,
+                      "max_samples": null,
+                      "min_impurity_decrease": 0.0,
+                      "min_samples_leaf": 3,
+                      "min_samples_split": 2,
+                      "min_weight_fraction_leaf": 0.0,
+                      "monotonic_cst": null,
+                      "n_estimators": 300,
+                      "n_jobs": 1,
+                      "oob_score": false,
+                      "random_state": 20261318,
+                      "verbose": 0,
+                      "warm_start": false
+                    }
+                  }
+                ]
+              ],
+              "transform_input": null,
+              "verbose": false
+            }
+          },
+          "roles": {
+            "fit": {
+              "n": 2332,
+              "sources": 82,
+              "ordered_row_ids_sha256": "63e1123089b387ebd8b97d558dc8c25a75954d9f356aec4f13c1d8ea046cbc3e",
+              "ordered_metadata_sha256": "6f20b1e579a21f4ed877728790df8ae502c5197ddf3b24ccf37c989ff410c0f6",
+              "source_ids": [
+                "doi:10.1002/jat.1710",
+                "doi:10.1002/jat.2962",
+                "doi:10.1002/smll.200800461",
+                "doi:10.1002/smll.201002287",
+                "doi:10.1007/s00204-010-0642-5",
+                "doi:10.1007/s11051-008-9417-9",
+                "doi:10.1007/s11051-013-2229-6",
+                "doi:10.1007/s12192-014-0502-y",
+                "doi:10.1016/j.biomaterials.2010.07.069",
+                "doi:10.1016/j.biomaterials.2011.07.078",
+                "doi:10.1016/j.biomaterials.2013.04.032",
+                "doi:10.1016/j.dental.2015.02.009",
+                "doi:10.1016/j.ejpb.2012.10.011",
+                "doi:10.1016/j.etap.2009.12.002",
+                "doi:10.1016/j.jhazmat.2014.01.028",
+                "doi:10.1016/j.jinorgbio.2008.12.017",
+                "doi:10.1016/j.mrgentox.2011.10.010",
+                "doi:10.1016/j.mrgentox.2015.10.005",
+                "doi:10.1016/j.nano.2015.03.004",
+                "doi:10.1016/j.taap.2006.10.004",
+                "doi:10.1016/j.taap.2011.12.020",
+                "doi:10.1016/j.taap.2012.06.002",
+                "doi:10.1016/j.tiv.2009.04.009",
+                "doi:10.1016/j.tiv.2010.01.001",
+                "doi:10.1016/j.tiv.2011.05.019",
+                "doi:10.1016/j.tiv.2011.06.012",
+                "doi:10.1016/j.tiv.2012.09.002",
+                "doi:10.1016/j.tiv.2013.10.018",
+                "doi:10.1016/j.tiv.2014.09.009",
+                "doi:10.1016/j.tiv.2014.10.023",
+                "doi:10.1016/j.tiv.2015.07.002",
+                "doi:10.1016/j.tox.2009.10.011",
+                "doi:10.1016/j.tox.2010.07.010",
+                "doi:10.1016/j.tox.2012.05.010",
+                "doi:10.1016/j.tox.2014.03.008",
+                "doi:10.1016/j.toxlet.2012.08.009",
+                "doi:10.1016/j.toxlet.2013.10.003",
+                "doi:10.1016/j.toxlet.2014.05.009",
+                "doi:10.1016/j.toxrep.2016.10.006",
+                "doi:10.1016/j.yexcr.2004.12.021",
+                "doi:10.1021/la902050k",
+                "doi:10.1021/nn103530b",
+                "doi:10.1021/nn9018834",
+                "doi:10.1021/tx200361v",
+                "doi:10.1021/tx3002884",
+                "doi:10.1021/tx400231u",
+                "doi:10.1021/tx7001959",
+                "doi:10.1021/tx800289z",
+                "doi:10.1023/b:jmsm.0000021095.36878.1b",
+                "doi:10.1039/c6tx00236f",
+                "doi:10.1080/15287391003614042",
+                "doi:10.1080/17435390802513204",
+                "doi:10.1093/toxsci/kfn072",
+                "doi:10.1093/toxsci/kfn250",
+                "doi:10.1093/toxsci/kfs128",
+                "doi:10.1177/0960327112459206",
+                "doi:10.1186/1477-3155-9-29",
+                "doi:10.1186/1556-276x-6-464",
+                "doi:10.1186/1743-8977-7-1",
+                "doi:10.1186/1743-8977-8-6",
+                "doi:10.1186/s12989-014-0068-y",
+                "doi:10.1371/journal.pone.0062087",
+                "doi:10.1371/journal.pone.0092634",
+                "doi:10.1691/ph.2010.9408",
+                "doi:10.2147/ijn.s112030",
+                "doi:10.2147/ijn.s116492",
+                "doi:10.2147/ijn.s24005",
+                "doi:10.2147/ijn.s25071",
+                "doi:10.2147/ijn.s42242",
+                "doi:10.2147/ijn.s52818",
+                "doi:10.2147/ijn.s57934",
+                "doi:10.2147/ijn.s57936",
+                "doi:10.2147/ijn.s60661",
+                "doi:10.2217/nnm.12.136",
+                "doi:10.3109/17435390.2011.652206",
+                "doi:10.3109/17435390903276933",
+                "doi:10.3390/ijerph110908867",
+                "doi:10.3390/ijms161226171",
+                "doi:10.3967/0895-3988.2011.06.011",
+                "doi:10.4110/in.2012.12.6.296",
+                "doi:10.5402/2012/454072",
+                "source:108"
+              ]
+            },
+            "calibration": {
+              "n": 1222,
+              "sources": 29,
+              "ordered_row_ids_sha256": "587b9db394d692c6d44611ae1f8828e13806e01756f724b21f5e3d3157eba57a",
+              "ordered_metadata_sha256": "ab0b087f1a412bfbbd55eaf05b3c87663aa8c9c7a27fe63626f7c789d848fed7",
+              "source_ids": [
+                "doi:10.1002/jat.1382",
+                "doi:10.1002/jat.2953",
+                "doi:10.1007/s00204-012-0876-5",
+                "doi:10.1007/s11033-011-1287-z",
+                "doi:10.1007/s11051-016-3475-1",
+                "doi:10.1007/s13273-010-0045-y",
+                "doi:10.1016/j.taap.2009.07.019",
+                "doi:10.1016/j.tiv.2009.07.010",
+                "doi:10.1016/j.tiv.2011.05.003",
+                "doi:10.1016/j.tiv.2011.12.006",
+                "doi:10.1016/j.toxlet.2012.03.002",
+                "doi:10.1021/es062347t",
+                "doi:10.1021/ja304907c",
+                "doi:10.1078/1438-4639-00300",
+                "doi:10.1177/0748233715572562",
+                "doi:10.1186/1743-8977-7-22",
+                "doi:10.1248/jhs.56.632",
+                "doi:10.1371/journal.pone.0043442",
+                "doi:10.1371/journal.pone.0127174",
+                "doi:10.2147/ijn.s46732",
+                "doi:10.2147/ijn.s76114",
+                "doi:10.3109/08958378.2012.699984",
+                "doi:10.3109/15376516.2013.879505",
+                "doi:10.3109/17435390.2010.501913",
+                "doi:10.3109/17435390.2011.604441",
+                "doi:10.3109/17435390.2011.652207",
+                "doi:10.3762/bjnano.6.54",
+                "doi:10.4110/in.2012.12.3.104",
+                "doi:10.5620/eht.2011.26.e2011013"
+              ]
+            },
+            "test": {
+              "n": 702,
+              "sources": 26,
+              "ordered_row_ids_sha256": "dffd8fec0bb5a812e882c146a14a55d6cf80603bc003df3513cded91565f5d05",
+              "ordered_metadata_sha256": "22a1ba17f81ce60553c6cf8927b543005bc2795c155f7c002e427185812df309",
+              "source_ids": [
+                "doi:10.1002/jat.3507",
+                "doi:10.1002/tox.23071",
+                "doi:10.1002/tox.23134",
+                "doi:10.1007/s11356-020-08191-8",
+                "doi:10.1016/j.cbi.2017.05.004",
+                "doi:10.1016/j.chemosphere.2020.126954",
+                "doi:10.1016/j.ecoenv.2022.113303",
+                "doi:10.1016/j.envpol.2019.113172",
+                "doi:10.1016/j.msec.2019.110528",
+                "doi:10.1016/j.snb.2022.132328",
+                "doi:10.1016/j.toxlet.2017.07.213",
+                "doi:10.1021/acs.chemrestox.9b00478",
+                "doi:10.1021/acschemneuro.8b00248",
+                "doi:10.1039/c8en00387d",
+                "doi:10.1039/c9nr03756j",
+                "doi:10.1039/d2en00116k",
+                "doi:10.1080/15548627.2020.1763019",
+                "doi:10.1186/s12951-019-0456-4",
+                "doi:10.1186/s12951-022-01326-8",
+                "doi:10.1186/s12989-020-00353-3",
+                "doi:10.2147/ijn.s158393",
+                "doi:10.2147/ijn.s224183",
+                "doi:10.2147/ijn.s372485",
+                "doi:10.2217/nnm-2017-0046",
+                "doi:10.3389/fimmu.2017.00379",
+                "source:116"
+              ]
+            }
+          }
+        },
+        "sha256": "5c76fcd60ca80c680cbbdb5621fbec449850b7a96c66305d6c079cb046a9ba12"
+      },
+      "calibration_reconstruction": [
+        {
+          "method": "pooled",
+          "q0": 0.8938189033189033,
+          "q1": 0.8938189033189033,
+          "disagreements": 0
+        },
+        {
+          "method": "one_per_study",
+          "q0": 0.9161653439153439,
+          "q1": 0.9161653439153439,
+          "disagreements": 0
+        },
+        {
+          "method": "study_max",
+          "q0": 0.9873730158730158,
+          "q1": 0.9873730158730158,
+          "disagreements": 0
+        },
+        {
+          "method": "label_conditional",
+          "q0": 0.8016666666666666,
+          "q1": 0.9685,
+          "disagreements": 0
+        }
+      ]
+    },
+    {
+      "repeat": 3,
+      "seed": 20261418,
+      "execution": "reused_round2_checkpoint",
+      "partition_counts": {
+        "fit": {
+          "n": 3013,
+          "sources": 85,
+          "cytotoxic": 1031,
+          "non_cytotoxic": 1982
+        },
+        "calibration": {
+          "n": 541,
+          "sources": 26,
+          "cytotoxic": 243,
+          "non_cytotoxic": 298
+        },
+        "test": {
+          "n": 702,
+          "sources": 26,
+          "cytotoxic": 200,
+          "non_cytotoxic": 502
+        }
+      },
+      "binding": {
+        "record": {
+          "schema": 2,
+          "purpose": "strict_external_partition",
+          "alpha": 0.1,
+          "model_seed": 20261418,
+          "code_sha256": {
+            "driver": "582f23cfec534a140a71b6b580d5d83fef3e17c9929cf58d0b10a901a53f5ffd",
+            "reanalyse": "278e533447f794647153b2eb348c7fe1424bb8d9ade37e5c5265c8b2f1b941b0",
+            "splitter": "3d6467be8c36abb171af365f0a11c91444a1df52f4e6cffb525c8a444eba7183",
+            "calibration": "2f5814e8603965d73245936ed9f8e503c5e11d81c100a986eb86c18216aee0cc"
+          },
+          "inputs_sha256": {
+            "canonical": "4d82dcd72afe3752d38cb449725682760069c786ad2056a207e5a00394e1d0a3",
+            "primary_test": "3d3dedca1ad1bc8f9d2736f3bebd8ffb6e3cfdd2af6cac42821b16572ea373e3",
+            "primary_calibration": "d864325a14ab87a12dc63821d3d3d9fa071c78ec175b5ed41e122382ac52724d"
+          },
+          "software": {
+            "python": "3.12.10",
+            "numpy": "2.3.2",
+            "pandas": "2.2.2",
+            "scipy": "1.16.3",
+            "scikit-learn": "1.8.0",
+            "joblib": "1.5.3",
+            "threadpoolctl": "3.6.0"
+          },
+          "estimator": {
+            "class": "sklearn.pipeline.Pipeline",
+            "parameters": {
+              "memory": null,
+              "steps": [
+                [
+                  "columntransformer",
+                  {
+                    "class": "sklearn.compose._column_transformer.ColumnTransformer",
+                    "parameters": {
+                      "force_int_remainder_cols": "deprecated",
+                      "n_jobs": 1,
+                      "remainder": "drop",
+                      "sparse_threshold": 0.3,
+                      "transformer_weights": null,
+                      "transformers": [
+                        [
+                          "numeric",
+                          {
+                            "class": "sklearn.pipeline.Pipeline",
+                            "parameters": {
+                              "memory": null,
+                              "steps": [
+                                [
+                                  "simpleimputer",
+                                  {
+                                    "class": "sklearn.impute._base.SimpleImputer",
+                                    "parameters": {
+                                      "add_indicator": false,
+                                      "copy": true,
+                                      "fill_value": null,
+                                      "keep_empty_features": false,
+                                      "missing_values": {
+                                        "nonfinite_parameter": "NaN"
+                                      },
+                                      "strategy": "median"
+                                    }
+                                  }
+                                ],
+                                [
+                                  "functiontransformer",
+                                  {
+                                    "class": "sklearn.preprocessing._function_transformer.FunctionTransformer",
+                                    "parameters": {
+                                      "accept_sparse": false,
+                                      "check_inverse": true,
+                                      "feature_names_out": null,
+                                      "func": {
+                                        "callable": "numpy.log1p"
+                                      },
+                                      "inv_kw_args": null,
+                                      "inverse_func": null,
+                                      "kw_args": null,
+                                      "validate": false
+                                    }
+                                  }
+                                ],
+                                [
+                                  "standardscaler",
+                                  {
+                                    "class": "sklearn.preprocessing._data.StandardScaler",
+                                    "parameters": {
+                                      "copy": true,
+                                      "with_mean": true,
+                                      "with_std": true
+                                    }
+                                  }
+                                ]
+                              ],
+                              "transform_input": null,
+                              "verbose": false
+                            }
+                          },
+                          [
+                            "size_nm",
+                            "dose_ug_ml",
+                            "time_h"
+                          ]
+                        ],
+                        [
+                          "categorical",
+                          {
+                            "class": "sklearn.preprocessing._encoders.OneHotEncoder",
+                            "parameters": {
+                              "categories": "auto",
+                              "drop": null,
+                              "dtype": {
+                                "callable": "numpy.float64"
+                              },
+                              "feature_name_combiner": "concat",
+                              "handle_unknown": "ignore",
+                              "max_categories": null,
+                              "min_frequency": null,
+                              "sparse_output": false
+                            }
+                          },
+                          [
+                            "serum",
+                            "surface",
+                            "shape",
+                            "synthesis",
+                            "species",
+                            "cell",
+                            "disease",
+                            "medium",
+                            "assay"
+                          ]
+                        ]
+                      ],
+                      "verbose": false,
+                      "verbose_feature_names_out": true
+                    }
+                  }
+                ],
+                [
+                  "randomforestclassifier",
+                  {
+                    "class": "sklearn.ensemble._forest.RandomForestClassifier",
+                    "parameters": {
+                      "bootstrap": true,
+                      "ccp_alpha": 0.0,
+                      "class_weight": null,
+                      "criterion": "gini",
+                      "max_depth": null,
+                      "max_features": 1.0,
+                      "max_leaf_nodes": null,
+                      "max_samples": null,
+                      "min_impurity_decrease": 0.0,
+                      "min_samples_leaf": 3,
+                      "min_samples_split": 2,
+                      "min_weight_fraction_leaf": 0.0,
+                      "monotonic_cst": null,
+                      "n_estimators": 300,
+                      "n_jobs": 1,
+                      "oob_score": false,
+                      "random_state": 20261418,
+                      "verbose": 0,
+                      "warm_start": false
+                    }
+                  }
+                ]
+              ],
+              "transform_input": null,
+              "verbose": false
+            }
+          },
+          "roles": {
+            "fit": {
+              "n": 3013,
+              "sources": 85,
+              "ordered_row_ids_sha256": "322fc9ec8f261495a7966079c03b2717534fe541f95e2096d39234feca3c4f0e",
+              "ordered_metadata_sha256": "c48854abc65c894a920b47a77823b4017f30918331805cd16228ba7bd8ec0b24",
+              "source_ids": [
+                "doi:10.1002/jat.1710",
+                "doi:10.1002/jat.2953",
+                "doi:10.1002/smll.200800461",
+                "doi:10.1007/s00204-010-0642-5",
+                "doi:10.1007/s00204-012-0876-5",
+                "doi:10.1007/s11051-008-9417-9",
+                "doi:10.1007/s11051-013-2229-6",
+                "doi:10.1007/s11051-016-3475-1",
+                "doi:10.1007/s12192-014-0502-y",
+                "doi:10.1007/s13273-010-0045-y",
+                "doi:10.1016/j.biomaterials.2010.07.069",
+                "doi:10.1016/j.biomaterials.2011.07.078",
+                "doi:10.1016/j.biomaterials.2013.04.032",
+                "doi:10.1016/j.dental.2015.02.009",
+                "doi:10.1016/j.ejpb.2012.10.011",
+                "doi:10.1016/j.etap.2009.12.002",
+                "doi:10.1016/j.jhazmat.2014.01.028",
+                "doi:10.1016/j.mrgentox.2011.10.010",
+                "doi:10.1016/j.mrgentox.2015.10.005",
+                "doi:10.1016/j.taap.2006.10.004",
+                "doi:10.1016/j.taap.2009.07.019",
+                "doi:10.1016/j.taap.2012.06.002",
+                "doi:10.1016/j.tiv.2009.04.009",
+                "doi:10.1016/j.tiv.2009.07.010",
+                "doi:10.1016/j.tiv.2010.01.001",
+                "doi:10.1016/j.tiv.2011.05.003",
+                "doi:10.1016/j.tiv.2011.05.019",
+                "doi:10.1016/j.tiv.2011.06.012",
+                "doi:10.1016/j.tiv.2012.09.002",
+                "doi:10.1016/j.tiv.2013.10.018",
+                "doi:10.1016/j.tiv.2014.09.009",
+                "doi:10.1016/j.tiv.2014.10.023",
+                "doi:10.1016/j.tox.2010.07.010",
+                "doi:10.1016/j.tox.2012.05.010",
+                "doi:10.1016/j.tox.2014.03.008",
+                "doi:10.1016/j.toxlet.2012.03.002",
+                "doi:10.1016/j.toxlet.2012.08.009",
+                "doi:10.1016/j.toxlet.2013.10.003",
+                "doi:10.1016/j.toxlet.2014.05.009",
+                "doi:10.1016/j.yexcr.2004.12.021",
+                "doi:10.1021/es062347t",
+                "doi:10.1021/ja304907c",
+                "doi:10.1021/la902050k",
+                "doi:10.1021/nn103530b",
+                "doi:10.1021/nn9018834",
+                "doi:10.1021/tx3002884",
+                "doi:10.1021/tx7001959",
+                "doi:10.1021/tx800289z",
+                "doi:10.1023/b:jmsm.0000021095.36878.1b",
+                "doi:10.1078/1438-4639-00300",
+                "doi:10.1080/15287391003614042",
+                "doi:10.1080/17435390802513204",
+                "doi:10.1093/toxsci/kfn250",
+                "doi:10.1093/toxsci/kfs128",
+                "doi:10.1177/0748233715572562",
+                "doi:10.1177/0960327112459206",
+                "doi:10.1186/1477-3155-9-29",
+                "doi:10.1186/1556-276x-6-464",
+                "doi:10.1186/1743-8977-7-22",
+                "doi:10.1186/1743-8977-8-6",
+                "doi:10.1186/s12989-014-0068-y",
+                "doi:10.1248/jhs.56.632",
+                "doi:10.1371/journal.pone.0043442",
+                "doi:10.1371/journal.pone.0062087",
+                "doi:10.1371/journal.pone.0127174",
+                "doi:10.2147/ijn.s112030",
+                "doi:10.2147/ijn.s24005",
+                "doi:10.2147/ijn.s25071",
+                "doi:10.2147/ijn.s46732",
+                "doi:10.2147/ijn.s52818",
+                "doi:10.2147/ijn.s57934",
+                "doi:10.2147/ijn.s57936",
+                "doi:10.2147/ijn.s76114",
+                "doi:10.2217/nnm.12.136",
+                "doi:10.3109/08958378.2012.699984",
+                "doi:10.3109/15376516.2013.879505",
+                "doi:10.3109/17435390.2011.604441",
+                "doi:10.3109/17435390.2011.652207",
+                "doi:10.3109/17435390903276933",
+                "doi:10.3390/ijerph110908867",
+                "doi:10.3762/bjnano.6.54",
+                "doi:10.3967/0895-3988.2011.06.011",
+                "doi:10.4110/in.2012.12.3.104",
+                "doi:10.4110/in.2012.12.6.296",
+                "source:108"
+              ]
+            },
+            "calibration": {
+              "n": 541,
+              "sources": 26,
+              "ordered_row_ids_sha256": "41b96485031ddcbc4ac3b9cc1c128af2b9cc8b5f81f7f25f336c3eadee59af45",
+              "ordered_metadata_sha256": "3bad18ec4b040d854bd677917cf68b9ae7a1eac540dc1e9602739edd3029b75d",
+              "source_ids": [
+                "doi:10.1002/jat.1382",
+                "doi:10.1002/jat.2962",
+                "doi:10.1002/smll.201002287",
+                "doi:10.1007/s11033-011-1287-z",
+                "doi:10.1016/j.jinorgbio.2008.12.017",
+                "doi:10.1016/j.nano.2015.03.004",
+                "doi:10.1016/j.taap.2011.12.020",
+                "doi:10.1016/j.tiv.2011.12.006",
+                "doi:10.1016/j.tiv.2015.07.002",
+                "doi:10.1016/j.tox.2009.10.011",
+                "doi:10.1016/j.toxrep.2016.10.006",
+                "doi:10.1021/tx200361v",
+                "doi:10.1021/tx400231u",
+                "doi:10.1039/c6tx00236f",
+                "doi:10.1093/toxsci/kfn072",
+                "doi:10.1186/1743-8977-7-1",
+                "doi:10.1371/journal.pone.0092634",
+                "doi:10.1691/ph.2010.9408",
+                "doi:10.2147/ijn.s116492",
+                "doi:10.2147/ijn.s42242",
+                "doi:10.2147/ijn.s60661",
+                "doi:10.3109/17435390.2010.501913",
+                "doi:10.3109/17435390.2011.652206",
+                "doi:10.3390/ijms161226171",
+                "doi:10.5402/2012/454072",
+                "doi:10.5620/eht.2011.26.e2011013"
+              ]
+            },
+            "test": {
+              "n": 702,
+              "sources": 26,
+              "ordered_row_ids_sha256": "dffd8fec0bb5a812e882c146a14a55d6cf80603bc003df3513cded91565f5d05",
+              "ordered_metadata_sha256": "22a1ba17f81ce60553c6cf8927b543005bc2795c155f7c002e427185812df309",
+              "source_ids": [
+                "doi:10.1002/jat.3507",
+                "doi:10.1002/tox.23071",
+                "doi:10.1002/tox.23134",
+                "doi:10.1007/s11356-020-08191-8",
+                "doi:10.1016/j.cbi.2017.05.004",
+                "doi:10.1016/j.chemosphere.2020.126954",
+                "doi:10.1016/j.ecoenv.2022.113303",
+                "doi:10.1016/j.envpol.2019.113172",
+                "doi:10.1016/j.msec.2019.110528",
+                "doi:10.1016/j.snb.2022.132328",
+                "doi:10.1016/j.toxlet.2017.07.213",
+                "doi:10.1021/acs.chemrestox.9b00478",
+                "doi:10.1021/acschemneuro.8b00248",
+                "doi:10.1039/c8en00387d",
+                "doi:10.1039/c9nr03756j",
+                "doi:10.1039/d2en00116k",
+                "doi:10.1080/15548627.2020.1763019",
+                "doi:10.1186/s12951-019-0456-4",
+                "doi:10.1186/s12951-022-01326-8",
+                "doi:10.1186/s12989-020-00353-3",
+                "doi:10.2147/ijn.s158393",
+                "doi:10.2147/ijn.s224183",
+                "doi:10.2147/ijn.s372485",
+                "doi:10.2217/nnm-2017-0046",
+                "doi:10.3389/fimmu.2017.00379",
+                "source:116"
+              ]
+            }
+          }
+        },
+        "sha256": "3fa72806b876869535444c2cca70b6b6037d368ac7c2861faac2cf70ef5fe94d"
+      },
+      "calibration_reconstruction": [
+        {
+          "method": "pooled",
+          "q0": 0.709792809042809,
+          "q1": 0.709792809042809,
+          "disagreements": 0
+        },
+        {
+          "method": "one_per_study",
+          "q0": 0.880262987012987,
+          "q1": 0.880262987012987,
+          "disagreements": 0
+        },
+        {
+          "method": "study_max",
+          "q0": 0.9957936507936508,
+          "q1": 0.9957936507936508,
+          "disagreements": 0
+        },
+        {
+          "method": "label_conditional",
+          "q0": 0.6182613035113035,
+          "q1": 0.8159052216846334,
+          "disagreements": 0
+        }
+      ]
+    },
+    {
+      "repeat": 4,
+      "seed": 20261518,
+      "execution": "reused_round2_checkpoint",
+      "partition_counts": {
+        "fit": {
+          "n": 2355,
+          "sources": 84,
+          "cytotoxic": 709,
+          "non_cytotoxic": 1646
+        },
+        "calibration": {
+          "n": 1199,
+          "sources": 27,
+          "cytotoxic": 565,
+          "non_cytotoxic": 634
+        },
+        "test": {
+          "n": 702,
+          "sources": 26,
+          "cytotoxic": 200,
+          "non_cytotoxic": 502
+        }
+      },
+      "binding": {
+        "record": {
+          "schema": 2,
+          "purpose": "strict_external_partition",
+          "alpha": 0.1,
+          "model_seed": 20261518,
+          "code_sha256": {
+            "driver": "582f23cfec534a140a71b6b580d5d83fef3e17c9929cf58d0b10a901a53f5ffd",
+            "reanalyse": "278e533447f794647153b2eb348c7fe1424bb8d9ade37e5c5265c8b2f1b941b0",
+            "splitter": "3d6467be8c36abb171af365f0a11c91444a1df52f4e6cffb525c8a444eba7183",
+            "calibration": "2f5814e8603965d73245936ed9f8e503c5e11d81c100a986eb86c18216aee0cc"
+          },
+          "inputs_sha256": {
+            "canonical": "4d82dcd72afe3752d38cb449725682760069c786ad2056a207e5a00394e1d0a3",
+            "primary_test": "3d3dedca1ad1bc8f9d2736f3bebd8ffb6e3cfdd2af6cac42821b16572ea373e3",
+            "primary_calibration": "d864325a14ab87a12dc63821d3d3d9fa071c78ec175b5ed41e122382ac52724d"
+          },
+          "software": {
+            "python": "3.12.10",
+            "numpy": "2.3.2",
+            "pandas": "2.2.2",
+            "scipy": "1.16.3",
+            "scikit-learn": "1.8.0",
+            "joblib": "1.5.3",
+            "threadpoolctl": "3.6.0"
+          },
+          "estimator": {
+            "class": "sklearn.pipeline.Pipeline",
+            "parameters": {
+              "memory": null,
+              "steps": [
+                [
+                  "columntransformer",
+                  {
+                    "class": "sklearn.compose._column_transformer.ColumnTransformer",
+                    "parameters": {
+                      "force_int_remainder_cols": "deprecated",
+                      "n_jobs": 1,
+                      "remainder": "drop",
+                      "sparse_threshold": 0.3,
+                      "transformer_weights": null,
+                      "transformers": [
+                        [
+                          "numeric",
+                          {
+                            "class": "sklearn.pipeline.Pipeline",
+                            "parameters": {
+                              "memory": null,
+                              "steps": [
+                                [
+                                  "simpleimputer",
+                                  {
+                                    "class": "sklearn.impute._base.SimpleImputer",
+                                    "parameters": {
+                                      "add_indicator": false,
+                                      "copy": true,
+                                      "fill_value": null,
+                                      "keep_empty_features": false,
+                                      "missing_values": {
+                                        "nonfinite_parameter": "NaN"
+                                      },
+                                      "strategy": "median"
+                                    }
+                                  }
+                                ],
+                                [
+                                  "functiontransformer",
+                                  {
+                                    "class": "sklearn.preprocessing._function_transformer.FunctionTransformer",
+                                    "parameters": {
+                                      "accept_sparse": false,
+                                      "check_inverse": true,
+                                      "feature_names_out": null,
+                                      "func": {
+                                        "callable": "numpy.log1p"
+                                      },
+                                      "inv_kw_args": null,
+                                      "inverse_func": null,
+                                      "kw_args": null,
+                                      "validate": false
+                                    }
+                                  }
+                                ],
+                                [
+                                  "standardscaler",
+                                  {
+                                    "class": "sklearn.preprocessing._data.StandardScaler",
+                                    "parameters": {
+                                      "copy": true,
+                                      "with_mean": true,
+                                      "with_std": true
+                                    }
+                                  }
+                                ]
+                              ],
+                              "transform_input": null,
+                              "verbose": false
+                            }
+                          },
+                          [
+                            "size_nm",
+                            "dose_ug_ml",
+                            "time_h"
+                          ]
+                        ],
+                        [
+                          "categorical",
+                          {
+                            "class": "sklearn.preprocessing._encoders.OneHotEncoder",
+                            "parameters": {
+                              "categories": "auto",
+                              "drop": null,
+                              "dtype": {
+                                "callable": "numpy.float64"
+                              },
+                              "feature_name_combiner": "concat",
+                              "handle_unknown": "ignore",
+                              "max_categories": null,
+                              "min_frequency": null,
+                              "sparse_output": false
+                            }
+                          },
+                          [
+                            "serum",
+                            "surface",
+                            "shape",
+                            "synthesis",
+                            "species",
+                            "cell",
+                            "disease",
+                            "medium",
+                            "assay"
+                          ]
+                        ]
+                      ],
+                      "verbose": false,
+                      "verbose_feature_names_out": true
+                    }
+                  }
+                ],
+                [
+                  "randomforestclassifier",
+                  {
+                    "class": "sklearn.ensemble._forest.RandomForestClassifier",
+                    "parameters": {
+                      "bootstrap": true,
+                      "ccp_alpha": 0.0,
+                      "class_weight": null,
+                      "criterion": "gini",
+                      "max_depth": null,
+                      "max_features": 1.0,
+                      "max_leaf_nodes": null,
+                      "max_samples": null,
+                      "min_impurity_decrease": 0.0,
+                      "min_samples_leaf": 3,
+                      "min_samples_split": 2,
+                      "min_weight_fraction_leaf": 0.0,
+                      "monotonic_cst": null,
+                      "n_estimators": 300,
+                      "n_jobs": 1,
+                      "oob_score": false,
+                      "random_state": 20261518,
+                      "verbose": 0,
+                      "warm_start": false
+                    }
+                  }
+                ]
+              ],
+              "transform_input": null,
+              "verbose": false
+            }
+          },
+          "roles": {
+            "fit": {
+              "n": 2355,
+              "sources": 84,
+              "ordered_row_ids_sha256": "34d8f306bfb326ef4a3f3485cd2b60925d408413148824f831825f763d4f21d4",
+              "ordered_metadata_sha256": "7b01804c4e012d128e836e34183967ee205e5c14b9fb9cc06fcf69d2f2a882f6",
+              "source_ids": [
+                "doi:10.1002/jat.1382",
+                "doi:10.1002/jat.1710",
+                "doi:10.1002/jat.2953",
+                "doi:10.1002/smll.201002287",
+                "doi:10.1007/s00204-010-0642-5",
+                "doi:10.1007/s00204-012-0876-5",
+                "doi:10.1007/s11033-011-1287-z",
+                "doi:10.1007/s11051-008-9417-9",
+                "doi:10.1007/s11051-016-3475-1",
+                "doi:10.1007/s13273-010-0045-y",
+                "doi:10.1016/j.biomaterials.2010.07.069",
+                "doi:10.1016/j.biomaterials.2011.07.078",
+                "doi:10.1016/j.biomaterials.2013.04.032",
+                "doi:10.1016/j.dental.2015.02.009",
+                "doi:10.1016/j.jhazmat.2014.01.028",
+                "doi:10.1016/j.jinorgbio.2008.12.017",
+                "doi:10.1016/j.mrgentox.2011.10.010",
+                "doi:10.1016/j.mrgentox.2015.10.005",
+                "doi:10.1016/j.nano.2015.03.004",
+                "doi:10.1016/j.taap.2006.10.004",
+                "doi:10.1016/j.taap.2009.07.019",
+                "doi:10.1016/j.taap.2011.12.020",
+                "doi:10.1016/j.tiv.2009.07.010",
+                "doi:10.1016/j.tiv.2010.01.001",
+                "doi:10.1016/j.tiv.2011.05.003",
+                "doi:10.1016/j.tiv.2011.05.019",
+                "doi:10.1016/j.tiv.2011.06.012",
+                "doi:10.1016/j.tiv.2011.12.006",
+                "doi:10.1016/j.tiv.2012.09.002",
+                "doi:10.1016/j.tiv.2013.10.018",
+                "doi:10.1016/j.tiv.2014.09.009",
+                "doi:10.1016/j.tiv.2014.10.023",
+                "doi:10.1016/j.tiv.2015.07.002",
+                "doi:10.1016/j.tox.2009.10.011",
+                "doi:10.1016/j.tox.2010.07.010",
+                "doi:10.1016/j.tox.2012.05.010",
+                "doi:10.1016/j.tox.2014.03.008",
+                "doi:10.1016/j.toxlet.2012.03.002",
+                "doi:10.1016/j.toxlet.2012.08.009",
+                "doi:10.1016/j.toxlet.2013.10.003",
+                "doi:10.1016/j.toxrep.2016.10.006",
+                "doi:10.1016/j.yexcr.2004.12.021",
+                "doi:10.1021/es062347t",
+                "doi:10.1021/ja304907c",
+                "doi:10.1021/la902050k",
+                "doi:10.1021/nn9018834",
+                "doi:10.1021/tx200361v",
+                "doi:10.1021/tx3002884",
+                "doi:10.1021/tx400231u",
+                "doi:10.1021/tx7001959",
+                "doi:10.1021/tx800289z",
+                "doi:10.1039/c6tx00236f",
+                "doi:10.1078/1438-4639-00300",
+                "doi:10.1093/toxsci/kfn072",
+                "doi:10.1093/toxsci/kfs128",
+                "doi:10.1177/0748233715572562",
+                "doi:10.1186/1477-3155-9-29",
+                "doi:10.1186/1556-276x-6-464",
+                "doi:10.1186/1743-8977-7-22",
+                "doi:10.1248/jhs.56.632",
+                "doi:10.1371/journal.pone.0062087",
+                "doi:10.1371/journal.pone.0092634",
+                "doi:10.1371/journal.pone.0127174",
+                "doi:10.2147/ijn.s112030",
+                "doi:10.2147/ijn.s116492",
+                "doi:10.2147/ijn.s24005",
+                "doi:10.2147/ijn.s25071",
+                "doi:10.2147/ijn.s46732",
+                "doi:10.2147/ijn.s52818",
+                "doi:10.2147/ijn.s57934",
+                "doi:10.2147/ijn.s60661",
+                "doi:10.3109/15376516.2013.879505",
+                "doi:10.3109/17435390.2011.604441",
+                "doi:10.3109/17435390.2011.652206",
+                "doi:10.3109/17435390.2011.652207",
+                "doi:10.3109/17435390903276933",
+                "doi:10.3390/ijerph110908867",
+                "doi:10.3390/ijms161226171",
+                "doi:10.3967/0895-3988.2011.06.011",
+                "doi:10.4110/in.2012.12.3.104",
+                "doi:10.4110/in.2012.12.6.296",
+                "doi:10.5402/2012/454072",
+                "doi:10.5620/eht.2011.26.e2011013",
+                "source:108"
+              ]
+            },
+            "calibration": {
+              "n": 1199,
+              "sources": 27,
+              "ordered_row_ids_sha256": "a2afb73ece59fdfac3f3fb3a64097a68280ca48963244ee32fc66c56525a0cdc",
+              "ordered_metadata_sha256": "2b8e945c276fb4cd6b70a1af90c5396b18f9af26f0bb2cadb36bee235df84daa",
+              "source_ids": [
+                "doi:10.1002/jat.2962",
+                "doi:10.1002/smll.200800461",
+                "doi:10.1007/s11051-013-2229-6",
+                "doi:10.1007/s12192-014-0502-y",
+                "doi:10.1016/j.ejpb.2012.10.011",
+                "doi:10.1016/j.etap.2009.12.002",
+                "doi:10.1016/j.taap.2012.06.002",
+                "doi:10.1016/j.tiv.2009.04.009",
+                "doi:10.1016/j.toxlet.2014.05.009",
+                "doi:10.1021/nn103530b",
+                "doi:10.1023/b:jmsm.0000021095.36878.1b",
+                "doi:10.1080/15287391003614042",
+                "doi:10.1080/17435390802513204",
+                "doi:10.1093/toxsci/kfn250",
+                "doi:10.1177/0960327112459206",
+                "doi:10.1186/1743-8977-7-1",
+                "doi:10.1186/1743-8977-8-6",
+                "doi:10.1186/s12989-014-0068-y",
+                "doi:10.1371/journal.pone.0043442",
+                "doi:10.1691/ph.2010.9408",
+                "doi:10.2147/ijn.s42242",
+                "doi:10.2147/ijn.s57936",
+                "doi:10.2147/ijn.s76114",
+                "doi:10.2217/nnm.12.136",
+                "doi:10.3109/08958378.2012.699984",
+                "doi:10.3109/17435390.2010.501913",
+                "doi:10.3762/bjnano.6.54"
+              ]
+            },
+            "test": {
+              "n": 702,
+              "sources": 26,
+              "ordered_row_ids_sha256": "dffd8fec0bb5a812e882c146a14a55d6cf80603bc003df3513cded91565f5d05",
+              "ordered_metadata_sha256": "22a1ba17f81ce60553c6cf8927b543005bc2795c155f7c002e427185812df309",
+              "source_ids": [
+                "doi:10.1002/jat.3507",
+                "doi:10.1002/tox.23071",
+                "doi:10.1002/tox.23134",
+                "doi:10.1007/s11356-020-08191-8",
+                "doi:10.1016/j.cbi.2017.05.004",
+                "doi:10.1016/j.chemosphere.2020.126954",
+                "doi:10.1016/j.ecoenv.2022.113303",
+                "doi:10.1016/j.envpol.2019.113172",
+                "doi:10.1016/j.msec.2019.110528",
+                "doi:10.1016/j.snb.2022.132328",
+                "doi:10.1016/j.toxlet.2017.07.213",
+                "doi:10.1021/acs.chemrestox.9b00478",
+                "doi:10.1021/acschemneuro.8b00248",
+                "doi:10.1039/c8en00387d",
+                "doi:10.1039/c9nr03756j",
+                "doi:10.1039/d2en00116k",
+                "doi:10.1080/15548627.2020.1763019",
+                "doi:10.1186/s12951-019-0456-4",
+                "doi:10.1186/s12951-022-01326-8",
+                "doi:10.1186/s12989-020-00353-3",
+                "doi:10.2147/ijn.s158393",
+                "doi:10.2147/ijn.s224183",
+                "doi:10.2147/ijn.s372485",
+                "doi:10.2217/nnm-2017-0046",
+                "doi:10.3389/fimmu.2017.00379",
+                "source:116"
+              ]
+            }
+          }
+        },
+        "sha256": "cce2af4fc1b48fb96d8cde53dbe0429ee12e7732c78cdfe6546c17dc6c74eb06"
+      },
+      "calibration_reconstruction": [
+        {
+          "method": "pooled",
+          "q0": 0.8491124338624338,
+          "q1": 0.8491124338624338,
+          "disagreements": 0
+        },
+        {
+          "method": "one_per_study",
+          "q0": 0.8919837662337662,
+          "q1": 0.8919837662337662,
+          "disagreements": 0
+        },
+        {
+          "method": "study_max",
+          "q0": 0.9976388888888889,
+          "q1": 0.9976388888888889,
+          "disagreements": 0
+        },
+        {
+          "method": "label_conditional",
+          "q0": 0.73597607022607,
+          "q1": 0.9553624338624339,
+          "disagreements": 0
+        }
+      ]
+    },
+    {
+      "repeat": 5,
+      "seed": 20261618,
+      "execution": "reused_round2_checkpoint",
+      "partition_counts": {
+        "fit": {
+          "n": 1721,
+          "sources": 83,
+          "cytotoxic": 646,
+          "non_cytotoxic": 1075
+        },
+        "calibration": {
+          "n": 1833,
+          "sources": 28,
+          "cytotoxic": 628,
+          "non_cytotoxic": 1205
+        },
+        "test": {
+          "n": 702,
+          "sources": 26,
+          "cytotoxic": 200,
+          "non_cytotoxic": 502
+        }
+      },
+      "binding": {
+        "record": {
+          "schema": 2,
+          "purpose": "strict_external_partition",
+          "alpha": 0.1,
+          "model_seed": 20261618,
+          "code_sha256": {
+            "driver": "582f23cfec534a140a71b6b580d5d83fef3e17c9929cf58d0b10a901a53f5ffd",
+            "reanalyse": "278e533447f794647153b2eb348c7fe1424bb8d9ade37e5c5265c8b2f1b941b0",
+            "splitter": "3d6467be8c36abb171af365f0a11c91444a1df52f4e6cffb525c8a444eba7183",
+            "calibration": "2f5814e8603965d73245936ed9f8e503c5e11d81c100a986eb86c18216aee0cc"
+          },
+          "inputs_sha256": {
+            "canonical": "4d82dcd72afe3752d38cb449725682760069c786ad2056a207e5a00394e1d0a3",
+            "primary_test": "3d3dedca1ad1bc8f9d2736f3bebd8ffb6e3cfdd2af6cac42821b16572ea373e3",
+            "primary_calibration": "d864325a14ab87a12dc63821d3d3d9fa071c78ec175b5ed41e122382ac52724d"
+          },
+          "software": {
+            "python": "3.12.10",
+            "numpy": "2.3.2",
+            "pandas": "2.2.2",
+            "scipy": "1.16.3",
+            "scikit-learn": "1.8.0",
+            "joblib": "1.5.3",
+            "threadpoolctl": "3.6.0"
+          },
+          "estimator": {
+            "class": "sklearn.pipeline.Pipeline",
+            "parameters": {
+              "memory": null,
+              "steps": [
+                [
+                  "columntransformer",
+                  {
+                    "class": "sklearn.compose._column_transformer.ColumnTransformer",
+                    "parameters": {
+                      "force_int_remainder_cols": "deprecated",
+                      "n_jobs": 1,
+                      "remainder": "drop",
+                      "sparse_threshold": 0.3,
+                      "transformer_weights": null,
+                      "transformers": [
+                        [
+                          "numeric",
+                          {
+                            "class": "sklearn.pipeline.Pipeline",
+                            "parameters": {
+                              "memory": null,
+                              "steps": [
+                                [
+                                  "simpleimputer",
+                                  {
+                                    "class": "sklearn.impute._base.SimpleImputer",
+                                    "parameters": {
+                                      "add_indicator": false,
+                                      "copy": true,
+                                      "fill_value": null,
+                                      "keep_empty_features": false,
+                                      "missing_values": {
+                                        "nonfinite_parameter": "NaN"
+                                      },
+                                      "strategy": "median"
+                                    }
+                                  }
+                                ],
+                                [
+                                  "functiontransformer",
+                                  {
+                                    "class": "sklearn.preprocessing._function_transformer.FunctionTransformer",
+                                    "parameters": {
+                                      "accept_sparse": false,
+                                      "check_inverse": true,
+                                      "feature_names_out": null,
+                                      "func": {
+                                        "callable": "numpy.log1p"
+                                      },
+                                      "inv_kw_args": null,
+                                      "inverse_func": null,
+                                      "kw_args": null,
+                                      "validate": false
+                                    }
+                                  }
+                                ],
+                                [
+                                  "standardscaler",
+                                  {
+                                    "class": "sklearn.preprocessing._data.StandardScaler",
+                                    "parameters": {
+                                      "copy": true,
+                                      "with_mean": true,
+                                      "with_std": true
+                                    }
+                                  }
+                                ]
+                              ],
+                              "transform_input": null,
+                              "verbose": false
+                            }
+                          },
+                          [
+                            "size_nm",
+                            "dose_ug_ml",
+                            "time_h"
+                          ]
+                        ],
+                        [
+                          "categorical",
+                          {
+                            "class": "sklearn.preprocessing._encoders.OneHotEncoder",
+                            "parameters": {
+                              "categories": "auto",
+                              "drop": null,
+                              "dtype": {
+                                "callable": "numpy.float64"
+                              },
+                              "feature_name_combiner": "concat",
+                              "handle_unknown": "ignore",
+                              "max_categories": null,
+                              "min_frequency": null,
+                              "sparse_output": false
+                            }
+                          },
+                          [
+                            "serum",
+                            "surface",
+                            "shape",
+                            "synthesis",
+                            "species",
+                            "cell",
+                            "disease",
+                            "medium",
+                            "assay"
+                          ]
+                        ]
+                      ],
+                      "verbose": false,
+                      "verbose_feature_names_out": true
+                    }
+                  }
+                ],
+                [
+                  "randomforestclassifier",
+                  {
+                    "class": "sklearn.ensemble._forest.RandomForestClassifier",
+                    "parameters": {
+                      "bootstrap": true,
+                      "ccp_alpha": 0.0,
+                      "class_weight": null,
+                      "criterion": "gini",
+                      "max_depth": null,
+                      "max_features": 1.0,
+                      "max_leaf_nodes": null,
+                      "max_samples": null,
+                      "min_impurity_decrease": 0.0,
+                      "min_samples_leaf": 3,
+                      "min_samples_split": 2,
+                      "min_weight_fraction_leaf": 0.0,
+                      "monotonic_cst": null,
+                      "n_estimators": 300,
+                      "n_jobs": 1,
+                      "oob_score": false,
+                      "random_state": 20261618,
+                      "verbose": 0,
+                      "warm_start": false
+                    }
+                  }
+                ]
+              ],
+              "transform_input": null,
+              "verbose": false
+            }
+          },
+          "roles": {
+            "fit": {
+              "n": 1721,
+              "sources": 83,
+              "ordered_row_ids_sha256": "bea944ec93c04d59a4b33c64474176171a33458c220a5a57c7e088c7aef50299",
+              "ordered_metadata_sha256": "3cbc4d1246f5b64303aa9a512c2c085f20383d3314a17c22f4881facae5f6b50",
+              "source_ids": [
+                "doi:10.1002/smll.200800461",
+                "doi:10.1002/smll.201002287",
+                "doi:10.1007/s00204-010-0642-5",
+                "doi:10.1007/s00204-012-0876-5",
+                "doi:10.1007/s11051-008-9417-9",
+                "doi:10.1007/s11051-013-2229-6",
+                "doi:10.1007/s11051-016-3475-1",
+                "doi:10.1016/j.biomaterials.2010.07.069",
+                "doi:10.1016/j.biomaterials.2011.07.078",
+                "doi:10.1016/j.biomaterials.2013.04.032",
+                "doi:10.1016/j.dental.2015.02.009",
+                "doi:10.1016/j.ejpb.2012.10.011",
+                "doi:10.1016/j.jinorgbio.2008.12.017",
+                "doi:10.1016/j.mrgentox.2011.10.010",
+                "doi:10.1016/j.mrgentox.2015.10.005",
+                "doi:10.1016/j.taap.2011.12.020",
+                "doi:10.1016/j.taap.2012.06.002",
+                "doi:10.1016/j.tiv.2009.04.009",
+                "doi:10.1016/j.tiv.2009.07.010",
+                "doi:10.1016/j.tiv.2010.01.001",
+                "doi:10.1016/j.tiv.2011.05.003",
+                "doi:10.1016/j.tiv.2011.05.019",
+                "doi:10.1016/j.tiv.2011.12.006",
+                "doi:10.1016/j.tiv.2012.09.002",
+                "doi:10.1016/j.tiv.2013.10.018",
+                "doi:10.1016/j.tiv.2014.09.009",
+                "doi:10.1016/j.tiv.2014.10.023",
+                "doi:10.1016/j.tiv.2015.07.002",
+                "doi:10.1016/j.tox.2009.10.011",
+                "doi:10.1016/j.tox.2010.07.010",
+                "doi:10.1016/j.tox.2012.05.010",
+                "doi:10.1016/j.tox.2014.03.008",
+                "doi:10.1016/j.toxlet.2012.03.002",
+                "doi:10.1016/j.toxlet.2013.10.003",
+                "doi:10.1016/j.toxlet.2014.05.009",
+                "doi:10.1016/j.toxrep.2016.10.006",
+                "doi:10.1021/ja304907c",
+                "doi:10.1021/la902050k",
+                "doi:10.1021/nn103530b",
+                "doi:10.1021/nn9018834",
+                "doi:10.1021/tx3002884",
+                "doi:10.1023/b:jmsm.0000021095.36878.1b",
+                "doi:10.1039/c6tx00236f",
+                "doi:10.1078/1438-4639-00300",
+                "doi:10.1080/15287391003614042",
+                "doi:10.1080/17435390802513204",
+                "doi:10.1093/toxsci/kfn072",
+                "doi:10.1093/toxsci/kfn250",
+                "doi:10.1093/toxsci/kfs128",
+                "doi:10.1177/0748233715572562",
+                "doi:10.1177/0960327112459206",
+                "doi:10.1186/1556-276x-6-464",
+                "doi:10.1186/1743-8977-7-1",
+                "doi:10.1186/1743-8977-7-22",
+                "doi:10.1186/1743-8977-8-6",
+                "doi:10.1186/s12989-014-0068-y",
+                "doi:10.1248/jhs.56.632",
+                "doi:10.1371/journal.pone.0043442",
+                "doi:10.1371/journal.pone.0062087",
+                "doi:10.1371/journal.pone.0092634",
+                "doi:10.1691/ph.2010.9408",
+                "doi:10.2147/ijn.s112030",
+                "doi:10.2147/ijn.s116492",
+                "doi:10.2147/ijn.s25071",
+                "doi:10.2147/ijn.s46732",
+                "doi:10.2147/ijn.s57934",
+                "doi:10.2147/ijn.s57936",
+                "doi:10.2147/ijn.s60661",
+                "doi:10.3109/08958378.2012.699984",
+                "doi:10.3109/15376516.2013.879505",
+                "doi:10.3109/17435390.2010.501913",
+                "doi:10.3109/17435390.2011.604441",
+                "doi:10.3109/17435390.2011.652207",
+                "doi:10.3109/17435390903276933",
+                "doi:10.3390/ijerph110908867",
+                "doi:10.3390/ijms161226171",
+                "doi:10.3762/bjnano.6.54",
+                "doi:10.3967/0895-3988.2011.06.011",
+                "doi:10.4110/in.2012.12.3.104",
+                "doi:10.4110/in.2012.12.6.296",
+                "doi:10.5402/2012/454072",
+                "doi:10.5620/eht.2011.26.e2011013",
+                "source:108"
+              ]
+            },
+            "calibration": {
+              "n": 1833,
+              "sources": 28,
+              "ordered_row_ids_sha256": "e114574185ca0970836cc51fed379848c03ba6baace3d7734b224e9e32cebd2a",
+              "ordered_metadata_sha256": "e39d8c6975db5fd5fb92bfd0517cabfebabdf8f3da9d4133131df9e2f59c39d7",
+              "source_ids": [
+                "doi:10.1002/jat.1382",
+                "doi:10.1002/jat.1710",
+                "doi:10.1002/jat.2953",
+                "doi:10.1002/jat.2962",
+                "doi:10.1007/s11033-011-1287-z",
+                "doi:10.1007/s12192-014-0502-y",
+                "doi:10.1007/s13273-010-0045-y",
+                "doi:10.1016/j.etap.2009.12.002",
+                "doi:10.1016/j.jhazmat.2014.01.028",
+                "doi:10.1016/j.nano.2015.03.004",
+                "doi:10.1016/j.taap.2006.10.004",
+                "doi:10.1016/j.taap.2009.07.019",
+                "doi:10.1016/j.tiv.2011.06.012",
+                "doi:10.1016/j.toxlet.2012.08.009",
+                "doi:10.1016/j.yexcr.2004.12.021",
+                "doi:10.1021/es062347t",
+                "doi:10.1021/tx200361v",
+                "doi:10.1021/tx400231u",
+                "doi:10.1021/tx7001959",
+                "doi:10.1021/tx800289z",
+                "doi:10.1186/1477-3155-9-29",
+                "doi:10.1371/journal.pone.0127174",
+                "doi:10.2147/ijn.s24005",
+                "doi:10.2147/ijn.s42242",
+                "doi:10.2147/ijn.s52818",
+                "doi:10.2147/ijn.s76114",
+                "doi:10.2217/nnm.12.136",
+                "doi:10.3109/17435390.2011.652206"
+              ]
+            },
+            "test": {
+              "n": 702,
+              "sources": 26,
+              "ordered_row_ids_sha256": "dffd8fec0bb5a812e882c146a14a55d6cf80603bc003df3513cded91565f5d05",
+              "ordered_metadata_sha256": "22a1ba17f81ce60553c6cf8927b543005bc2795c155f7c002e427185812df309",
+              "source_ids": [
+                "doi:10.1002/jat.3507",
+                "doi:10.1002/tox.23071",
+                "doi:10.1002/tox.23134",
+                "doi:10.1007/s11356-020-08191-8",
+                "doi:10.1016/j.cbi.2017.05.004",
+                "doi:10.1016/j.chemosphere.2020.126954",
+                "doi:10.1016/j.ecoenv.2022.113303",
+                "doi:10.1016/j.envpol.2019.113172",
+                "doi:10.1016/j.msec.2019.110528",
+                "doi:10.1016/j.snb.2022.132328",
+                "doi:10.1016/j.toxlet.2017.07.213",
+                "doi:10.1021/acs.chemrestox.9b00478",
+                "doi:10.1021/acschemneuro.8b00248",
+                "doi:10.1039/c8en00387d",
+                "doi:10.1039/c9nr03756j",
+                "doi:10.1039/d2en00116k",
+                "doi:10.1080/15548627.2020.1763019",
+                "doi:10.1186/s12951-019-0456-4",
+                "doi:10.1186/s12951-022-01326-8",
+                "doi:10.1186/s12989-020-00353-3",
+                "doi:10.2147/ijn.s158393",
+                "doi:10.2147/ijn.s224183",
+                "doi:10.2147/ijn.s372485",
+                "doi:10.2217/nnm-2017-0046",
+                "doi:10.3389/fimmu.2017.00379",
+                "source:116"
+              ]
+            }
+          }
+        },
+        "sha256": "7ac413497155a6ff6fe605700fd226543fb4e3f849d85278bf4add6dd4fc0612"
+      },
+      "calibration_reconstruction": [
+        {
+          "method": "pooled",
+          "q0": 0.9090634920634921,
+          "q1": 0.9090634920634921,
+          "disagreements": 0
+        },
+        {
+          "method": "one_per_study",
+          "q0": 0.9267685185185185,
+          "q1": 0.9267685185185185,
+          "disagreements": 0
+        },
+        {
+          "method": "study_max",
+          "q0": 1.0,
+          "q1": 1.0,
+          "disagreements": 0
+        },
+        {
+          "method": "label_conditional",
+          "q0": 0.8797222222222221,
+          "q1": 0.927404761904762,
+          "disagreements": 0
+        }
+      ]
+    },
+    {
+      "repeat": 6,
+      "seed": 20261718,
+      "execution": "reused_round2_checkpoint",
+      "partition_counts": {
+        "fit": {
+          "n": 2471,
+          "sources": 85,
+          "cytotoxic": 798,
+          "non_cytotoxic": 1673
+        },
+        "calibration": {
+          "n": 1083,
+          "sources": 26,
+          "cytotoxic": 476,
+          "non_cytotoxic": 607
+        },
+        "test": {
+          "n": 702,
+          "sources": 26,
+          "cytotoxic": 200,
+          "non_cytotoxic": 502
+        }
+      },
+      "binding": {
+        "record": {
+          "schema": 2,
+          "purpose": "strict_external_partition",
+          "alpha": 0.1,
+          "model_seed": 20261718,
+          "code_sha256": {
+            "driver": "582f23cfec534a140a71b6b580d5d83fef3e17c9929cf58d0b10a901a53f5ffd",
+            "reanalyse": "278e533447f794647153b2eb348c7fe1424bb8d9ade37e5c5265c8b2f1b941b0",
+            "splitter": "3d6467be8c36abb171af365f0a11c91444a1df52f4e6cffb525c8a444eba7183",
+            "calibration": "2f5814e8603965d73245936ed9f8e503c5e11d81c100a986eb86c18216aee0cc"
+          },
+          "inputs_sha256": {
+            "canonical": "4d82dcd72afe3752d38cb449725682760069c786ad2056a207e5a00394e1d0a3",
+            "primary_test": "3d3dedca1ad1bc8f9d2736f3bebd8ffb6e3cfdd2af6cac42821b16572ea373e3",
+            "primary_calibration": "d864325a14ab87a12dc63821d3d3d9fa071c78ec175b5ed41e122382ac52724d"
+          },
+          "software": {
+            "python": "3.12.10",
+            "numpy": "2.3.2",
+            "pandas": "2.2.2",
+            "scipy": "1.16.3",
+            "scikit-learn": "1.8.0",
+            "joblib": "1.5.3",
+            "threadpoolctl": "3.6.0"
+          },
+          "estimator": {
+            "class": "sklearn.pipeline.Pipeline",
+            "parameters": {
+              "memory": null,
+              "steps": [
+                [
+                  "columntransformer",
+                  {
+                    "class": "sklearn.compose._column_transformer.ColumnTransformer",
+                    "parameters": {
+                      "force_int_remainder_cols": "deprecated",
+                      "n_jobs": 1,
+                      "remainder": "drop",
+                      "sparse_threshold": 0.3,
+                      "transformer_weights": null,
+                      "transformers": [
+                        [
+                          "numeric",
+                          {
+                            "class": "sklearn.pipeline.Pipeline",
+                            "parameters": {
+                              "memory": null,
+                              "steps": [
+                                [
+                                  "simpleimputer",
+                                  {
+                                    "class": "sklearn.impute._base.SimpleImputer",
+                                    "parameters": {
+                                      "add_indicator": false,
+                                      "copy": true,
+                                      "fill_value": null,
+                                      "keep_empty_features": false,
+                                      "missing_values": {
+                                        "nonfinite_parameter": "NaN"
+                                      },
+                                      "strategy": "median"
+                                    }
+                                  }
+                                ],
+                                [
+                                  "functiontransformer",
+                                  {
+                                    "class": "sklearn.preprocessing._function_transformer.FunctionTransformer",
+                                    "parameters": {
+                                      "accept_sparse": false,
+                                      "check_inverse": true,
+                                      "feature_names_out": null,
+                                      "func": {
+                                        "callable": "numpy.log1p"
+                                      },
+                                      "inv_kw_args": null,
+                                      "inverse_func": null,
+                                      "kw_args": null,
+                                      "validate": false
+                                    }
+                                  }
+                                ],
+                                [
+                                  "standardscaler",
+                                  {
+                                    "class": "sklearn.preprocessing._data.StandardScaler",
+                                    "parameters": {
+                                      "copy": true,
+                                      "with_mean": true,
+                                      "with_std": true
+                                    }
+                                  }
+                                ]
+                              ],
+                              "transform_input": null,
+                              "verbose": false
+                            }
+                          },
+                          [
+                            "size_nm",
+                            "dose_ug_ml",
+                            "time_h"
+                          ]
+                        ],
+                        [
+                          "categorical",
+                          {
+                            "class": "sklearn.preprocessing._encoders.OneHotEncoder",
+                            "parameters": {
+                              "categories": "auto",
+                              "drop": null,
+                              "dtype": {
+                                "callable": "numpy.float64"
+                              },
+                              "feature_name_combiner": "concat",
+                              "handle_unknown": "ignore",
+                              "max_categories": null,
+                              "min_frequency": null,
+                              "sparse_output": false
+                            }
+                          },
+                          [
+                            "serum",
+                            "surface",
+                            "shape",
+                            "synthesis",
+                            "species",
+                            "cell",
+                            "disease",
+                            "medium",
+                            "assay"
+                          ]
+                        ]
+                      ],
+                      "verbose": false,
+                      "verbose_feature_names_out": true
+                    }
+                  }
+                ],
+                [
+                  "randomforestclassifier",
+                  {
+                    "class": "sklearn.ensemble._forest.RandomForestClassifier",
+                    "parameters": {
+                      "bootstrap": true,
+                      "ccp_alpha": 0.0,
+                      "class_weight": null,
+                      "criterion": "gini",
+                      "max_depth": null,
+                      "max_features": 1.0,
+                      "max_leaf_nodes": null,
+                      "max_samples": null,
+                      "min_impurity_decrease": 0.0,
+                      "min_samples_leaf": 3,
+                      "min_samples_split": 2,
+                      "min_weight_fraction_leaf": 0.0,
+                      "monotonic_cst": null,
+                      "n_estimators": 300,
+                      "n_jobs": 1,
+                      "oob_score": false,
+                      "random_state": 20261718,
+                      "verbose": 0,
+                      "warm_start": false
+                    }
+                  }
+                ]
+              ],
+              "transform_input": null,
+              "verbose": false
+            }
+          },
+          "roles": {
+            "fit": {
+              "n": 2471,
+              "sources": 85,
+              "ordered_row_ids_sha256": "530907726731e33e32e6ba0be2360b2b97e0497cfdbbb4755b39d9bd7a7e09b8",
+              "ordered_metadata_sha256": "fc73bf8c74ba8548584dfdce705ac8803aacea73421694ee7fc4a02060d290ae",
+              "source_ids": [
+                "doi:10.1002/jat.1382",
+                "doi:10.1002/jat.1710",
+                "doi:10.1002/jat.2953",
+                "doi:10.1002/jat.2962",
+                "doi:10.1002/smll.200800461",
+                "doi:10.1002/smll.201002287",
+                "doi:10.1007/s00204-010-0642-5",
+                "doi:10.1007/s00204-012-0876-5",
+                "doi:10.1007/s11033-011-1287-z",
+                "doi:10.1007/s11051-016-3475-1",
+                "doi:10.1007/s12192-014-0502-y",
+                "doi:10.1007/s13273-010-0045-y",
+                "doi:10.1016/j.biomaterials.2010.07.069",
+                "doi:10.1016/j.biomaterials.2011.07.078",
+                "doi:10.1016/j.biomaterials.2013.04.032",
+                "doi:10.1016/j.dental.2015.02.009",
+                "doi:10.1016/j.ejpb.2012.10.011",
+                "doi:10.1016/j.etap.2009.12.002",
+                "doi:10.1016/j.jhazmat.2014.01.028",
+                "doi:10.1016/j.jinorgbio.2008.12.017",
+                "doi:10.1016/j.mrgentox.2011.10.010",
+                "doi:10.1016/j.mrgentox.2015.10.005",
+                "doi:10.1016/j.taap.2006.10.004",
+                "doi:10.1016/j.taap.2011.12.020",
+                "doi:10.1016/j.tiv.2009.07.010",
+                "doi:10.1016/j.tiv.2010.01.001",
+                "doi:10.1016/j.tiv.2011.05.003",
+                "doi:10.1016/j.tiv.2011.06.012",
+                "doi:10.1016/j.tiv.2011.12.006",
+                "doi:10.1016/j.tiv.2012.09.002",
+                "doi:10.1016/j.tiv.2014.09.009",
+                "doi:10.1016/j.tiv.2014.10.023",
+                "doi:10.1016/j.tiv.2015.07.002",
+                "doi:10.1016/j.tox.2012.05.010",
+                "doi:10.1016/j.tox.2014.03.008",
+                "doi:10.1016/j.toxlet.2012.03.002",
+                "doi:10.1016/j.toxlet.2012.08.009",
+                "doi:10.1016/j.toxlet.2013.10.003",
+                "doi:10.1016/j.toxlet.2014.05.009",
+                "doi:10.1016/j.toxrep.2016.10.006",
+                "doi:10.1021/es062347t",
+                "doi:10.1021/ja304907c",
+                "doi:10.1021/la902050k",
+                "doi:10.1021/nn103530b",
+                "doi:10.1021/nn9018834",
+                "doi:10.1021/tx200361v",
+                "doi:10.1021/tx3002884",
+                "doi:10.1021/tx400231u",
+                "doi:10.1021/tx7001959",
+                "doi:10.1021/tx800289z",
+                "doi:10.1023/b:jmsm.0000021095.36878.1b",
+                "doi:10.1039/c6tx00236f",
+                "doi:10.1078/1438-4639-00300",
+                "doi:10.1080/15287391003614042",
+                "doi:10.1093/toxsci/kfn072",
+                "doi:10.1093/toxsci/kfn250",
+                "doi:10.1093/toxsci/kfs128",
+                "doi:10.1177/0748233715572562",
+                "doi:10.1186/1477-3155-9-29",
+                "doi:10.1186/1743-8977-7-1",
+                "doi:10.1186/1743-8977-7-22",
+                "doi:10.1186/1743-8977-8-6",
+                "doi:10.1186/s12989-014-0068-y",
+                "doi:10.1248/jhs.56.632",
+                "doi:10.1371/journal.pone.0043442",
+                "doi:10.1371/journal.pone.0062087",
+                "doi:10.1371/journal.pone.0092634",
+                "doi:10.1371/journal.pone.0127174",
+                "doi:10.2147/ijn.s112030",
+                "doi:10.2147/ijn.s116492",
+                "doi:10.2147/ijn.s42242",
+                "doi:10.2147/ijn.s57934",
+                "doi:10.2147/ijn.s57936",
+                "doi:10.2147/ijn.s60661",
+                "doi:10.3109/08958378.2012.699984",
+                "doi:10.3109/15376516.2013.879505",
+                "doi:10.3109/17435390.2010.501913",
+                "doi:10.3109/17435390.2011.604441",
+                "doi:10.3109/17435390.2011.652206",
+                "doi:10.3390/ijerph110908867",
+                "doi:10.3762/bjnano.6.54",
+                "doi:10.4110/in.2012.12.3.104",
+                "doi:10.4110/in.2012.12.6.296",
+                "doi:10.5620/eht.2011.26.e2011013",
+                "source:108"
+              ]
+            },
+            "calibration": {
+              "n": 1083,
+              "sources": 26,
+              "ordered_row_ids_sha256": "cb8fdb0ff668fa0f83c3c5bb800e42fed9cf234ff2e1a7dd89f128e52473ae11",
+              "ordered_metadata_sha256": "3cf5ed9ffc305365a433c7a408a0e795d8f33c46db7b062b729c82d38df8429a",
+              "source_ids": [
+                "doi:10.1007/s11051-008-9417-9",
+                "doi:10.1007/s11051-013-2229-6",
+                "doi:10.1016/j.nano.2015.03.004",
+                "doi:10.1016/j.taap.2009.07.019",
+                "doi:10.1016/j.taap.2012.06.002",
+                "doi:10.1016/j.tiv.2009.04.009",
+                "doi:10.1016/j.tiv.2011.05.019",
+                "doi:10.1016/j.tiv.2013.10.018",
+                "doi:10.1016/j.tox.2009.10.011",
+                "doi:10.1016/j.tox.2010.07.010",
+                "doi:10.1016/j.yexcr.2004.12.021",
+                "doi:10.1080/17435390802513204",
+                "doi:10.1177/0960327112459206",
+                "doi:10.1186/1556-276x-6-464",
+                "doi:10.1691/ph.2010.9408",
+                "doi:10.2147/ijn.s24005",
+                "doi:10.2147/ijn.s25071",
+                "doi:10.2147/ijn.s46732",
+                "doi:10.2147/ijn.s52818",
+                "doi:10.2147/ijn.s76114",
+                "doi:10.2217/nnm.12.136",
+                "doi:10.3109/17435390.2011.652207",
+                "doi:10.3109/17435390903276933",
+                "doi:10.3390/ijms161226171",
+                "doi:10.3967/0895-3988.2011.06.011",
+                "doi:10.5402/2012/454072"
+              ]
+            },
+            "test": {
+              "n": 702,
+              "sources": 26,
+              "ordered_row_ids_sha256": "dffd8fec0bb5a812e882c146a14a55d6cf80603bc003df3513cded91565f5d05",
+              "ordered_metadata_sha256": "22a1ba17f81ce60553c6cf8927b543005bc2795c155f7c002e427185812df309",
+              "source_ids": [
+                "doi:10.1002/jat.3507",
+                "doi:10.1002/tox.23071",
+                "doi:10.1002/tox.23134",
+                "doi:10.1007/s11356-020-08191-8",
+                "doi:10.1016/j.cbi.2017.05.004",
+                "doi:10.1016/j.chemosphere.2020.126954",
+                "doi:10.1016/j.ecoenv.2022.113303",
+                "doi:10.1016/j.envpol.2019.113172",
+                "doi:10.1016/j.msec.2019.110528",
+                "doi:10.1016/j.snb.2022.132328",
+                "doi:10.1016/j.toxlet.2017.07.213",
+                "doi:10.1021/acs.chemrestox.9b00478",
+                "doi:10.1021/acschemneuro.8b00248",
+                "doi:10.1039/c8en00387d",
+                "doi:10.1039/c9nr03756j",
+                "doi:10.1039/d2en00116k",
+                "doi:10.1080/15548627.2020.1763019",
+                "doi:10.1186/s12951-019-0456-4",
+                "doi:10.1186/s12951-022-01326-8",
+                "doi:10.1186/s12989-020-00353-3",
+                "doi:10.2147/ijn.s158393",
+                "doi:10.2147/ijn.s224183",
+                "doi:10.2147/ijn.s372485",
+                "doi:10.2217/nnm-2017-0046",
+                "doi:10.3389/fimmu.2017.00379",
+                "source:116"
+              ]
+            }
+          }
+        },
+        "sha256": "6dadf272bc8d4f647ccc76ba66d5a80b4b6015c55d30ecbaf9c9ca2dda911d1e"
+      },
+      "calibration_reconstruction": [
+        {
+          "method": "pooled",
+          "q0": 0.8448813131313131,
+          "q1": 0.8448813131313131,
+          "disagreements": 0
+        },
+        {
+          "method": "one_per_study",
+          "q0": 0.8524101731601732,
+          "q1": 0.8524101731601732,
+          "disagreements": 0
+        },
+        {
+          "method": "study_max",
+          "q0": 1.0,
+          "q1": 1.0,
+          "disagreements": 0
+        },
+        {
+          "method": "label_conditional",
+          "q0": 0.5331931216931218,
+          "q1": 0.9511851851851852,
+          "disagreements": 0
+        }
+      ]
+    },
+    {
+      "repeat": 7,
+      "seed": 20261818,
+      "execution": "reused_round2_checkpoint",
+      "partition_counts": {
+        "fit": {
+          "n": 2525,
+          "sources": 84,
+          "cytotoxic": 903,
+          "non_cytotoxic": 1622
+        },
+        "calibration": {
+          "n": 1029,
+          "sources": 27,
+          "cytotoxic": 371,
+          "non_cytotoxic": 658
+        },
+        "test": {
+          "n": 702,
+          "sources": 26,
+          "cytotoxic": 200,
+          "non_cytotoxic": 502
+        }
+      },
+      "binding": {
+        "record": {
+          "schema": 2,
+          "purpose": "strict_external_partition",
+          "alpha": 0.1,
+          "model_seed": 20261818,
+          "code_sha256": {
+            "driver": "582f23cfec534a140a71b6b580d5d83fef3e17c9929cf58d0b10a901a53f5ffd",
+            "reanalyse": "278e533447f794647153b2eb348c7fe1424bb8d9ade37e5c5265c8b2f1b941b0",
+            "splitter": "3d6467be8c36abb171af365f0a11c91444a1df52f4e6cffb525c8a444eba7183",
+            "calibration": "2f5814e8603965d73245936ed9f8e503c5e11d81c100a986eb86c18216aee0cc"
+          },
+          "inputs_sha256": {
+            "canonical": "4d82dcd72afe3752d38cb449725682760069c786ad2056a207e5a00394e1d0a3",
+            "primary_test": "3d3dedca1ad1bc8f9d2736f3bebd8ffb6e3cfdd2af6cac42821b16572ea373e3",
+            "primary_calibration": "d864325a14ab87a12dc63821d3d3d9fa071c78ec175b5ed41e122382ac52724d"
+          },
+          "software": {
+            "python": "3.12.10",
+            "numpy": "2.3.2",
+            "pandas": "2.2.2",
+            "scipy": "1.16.3",
+            "scikit-learn": "1.8.0",
+            "joblib": "1.5.3",
+            "threadpoolctl": "3.6.0"
+          },
+          "estimator": {
+            "class": "sklearn.pipeline.Pipeline",
+            "parameters": {
+              "memory": null,
+              "steps": [
+                [
+                  "columntransformer",
+                  {
+                    "class": "sklearn.compose._column_transformer.ColumnTransformer",
+                    "parameters": {
+                      "force_int_remainder_cols": "deprecated",
+                      "n_jobs": 1,
+                      "remainder": "drop",
+                      "sparse_threshold": 0.3,
+                      "transformer_weights": null,
+                      "transformers": [
+                        [
+                          "numeric",
+                          {
+                            "class": "sklearn.pipeline.Pipeline",
+                            "parameters": {
+                              "memory": null,
+                              "steps": [
+                                [
+                                  "simpleimputer",
+                                  {
+                                    "class": "sklearn.impute._base.SimpleImputer",
+                                    "parameters": {
+                                      "add_indicator": false,
+                                      "copy": true,
+                                      "fill_value": null,
+                                      "keep_empty_features": false,
+                                      "missing_values": {
+                                        "nonfinite_parameter": "NaN"
+                                      },
+                                      "strategy": "median"
+                                    }
+                                  }
+                                ],
+                                [
+                                  "functiontransformer",
+                                  {
+                                    "class": "sklearn.preprocessing._function_transformer.FunctionTransformer",
+                                    "parameters": {
+                                      "accept_sparse": false,
+                                      "check_inverse": true,
+                                      "feature_names_out": null,
+                                      "func": {
+                                        "callable": "numpy.log1p"
+                                      },
+                                      "inv_kw_args": null,
+                                      "inverse_func": null,
+                                      "kw_args": null,
+                                      "validate": false
+                                    }
+                                  }
+                                ],
+                                [
+                                  "standardscaler",
+                                  {
+                                    "class": "sklearn.preprocessing._data.StandardScaler",
+                                    "parameters": {
+                                      "copy": true,
+                                      "with_mean": true,
+                                      "with_std": true
+                                    }
+                                  }
+                                ]
+                              ],
+                              "transform_input": null,
+                              "verbose": false
+                            }
+                          },
+                          [
+                            "size_nm",
+                            "dose_ug_ml",
+                            "time_h"
+                          ]
+                        ],
+                        [
+                          "categorical",
+                          {
+                            "class": "sklearn.preprocessing._encoders.OneHotEncoder",
+                            "parameters": {
+                              "categories": "auto",
+                              "drop": null,
+                              "dtype": {
+                                "callable": "numpy.float64"
+                              },
+                              "feature_name_combiner": "concat",
+                              "handle_unknown": "ignore",
+                              "max_categories": null,
+                              "min_frequency": null,
+                              "sparse_output": false
+                            }
+                          },
+                          [
+                            "serum",
+                            "surface",
+                            "shape",
+                            "synthesis",
+                            "species",
+                            "cell",
+                            "disease",
+                            "medium",
+                            "assay"
+                          ]
+                        ]
+                      ],
+                      "verbose": false,
+                      "verbose_feature_names_out": true
+                    }
+                  }
+                ],
+                [
+                  "randomforestclassifier",
+                  {
+                    "class": "sklearn.ensemble._forest.RandomForestClassifier",
+                    "parameters": {
+                      "bootstrap": true,
+                      "ccp_alpha": 0.0,
+                      "class_weight": null,
+                      "criterion": "gini",
+                      "max_depth": null,
+                      "max_features": 1.0,
+                      "max_leaf_nodes": null,
+                      "max_samples": null,
+                      "min_impurity_decrease": 0.0,
+                      "min_samples_leaf": 3,
+                      "min_samples_split": 2,
+                      "min_weight_fraction_leaf": 0.0,
+                      "monotonic_cst": null,
+                      "n_estimators": 300,
+                      "n_jobs": 1,
+                      "oob_score": false,
+                      "random_state": 20261818,
+                      "verbose": 0,
+                      "warm_start": false
+                    }
+                  }
+                ]
+              ],
+              "transform_input": null,
+              "verbose": false
+            }
+          },
+          "roles": {
+            "fit": {
+              "n": 2525,
+              "sources": 84,
+              "ordered_row_ids_sha256": "e785df42fcd67aff55a45baae48061803df4a838c686b9299c0e436e8850e1c8",
+              "ordered_metadata_sha256": "777ded71041dc90a889c946fe151f65f34b235e9b70e5ea41cc426d748016a90",
+              "source_ids": [
+                "doi:10.1002/jat.1710",
+                "doi:10.1002/jat.2953",
+                "doi:10.1002/jat.2962",
+                "doi:10.1002/smll.201002287",
+                "doi:10.1007/s00204-010-0642-5",
+                "doi:10.1007/s00204-012-0876-5",
+                "doi:10.1007/s11033-011-1287-z",
+                "doi:10.1007/s11051-013-2229-6",
+                "doi:10.1007/s12192-014-0502-y",
+                "doi:10.1007/s13273-010-0045-y",
+                "doi:10.1016/j.biomaterials.2010.07.069",
+                "doi:10.1016/j.biomaterials.2011.07.078",
+                "doi:10.1016/j.biomaterials.2013.04.032",
+                "doi:10.1016/j.dental.2015.02.009",
+                "doi:10.1016/j.ejpb.2012.10.011",
+                "doi:10.1016/j.etap.2009.12.002",
+                "doi:10.1016/j.jhazmat.2014.01.028",
+                "doi:10.1016/j.jinorgbio.2008.12.017",
+                "doi:10.1016/j.mrgentox.2015.10.005",
+                "doi:10.1016/j.taap.2006.10.004",
+                "doi:10.1016/j.taap.2009.07.019",
+                "doi:10.1016/j.taap.2011.12.020",
+                "doi:10.1016/j.taap.2012.06.002",
+                "doi:10.1016/j.tiv.2009.04.009",
+                "doi:10.1016/j.tiv.2009.07.010",
+                "doi:10.1016/j.tiv.2011.05.003",
+                "doi:10.1016/j.tiv.2011.05.019",
+                "doi:10.1016/j.tiv.2011.06.012",
+                "doi:10.1016/j.tiv.2012.09.002",
+                "doi:10.1016/j.tiv.2013.10.018",
+                "doi:10.1016/j.tiv.2014.09.009",
+                "doi:10.1016/j.tox.2009.10.011",
+                "doi:10.1016/j.tox.2010.07.010",
+                "doi:10.1016/j.tox.2012.05.010",
+                "doi:10.1016/j.tox.2014.03.008",
+                "doi:10.1016/j.toxlet.2012.03.002",
+                "doi:10.1016/j.toxlet.2012.08.009",
+                "doi:10.1016/j.toxlet.2013.10.003",
+                "doi:10.1016/j.toxlet.2014.05.009",
+                "doi:10.1016/j.yexcr.2004.12.021",
+                "doi:10.1021/ja304907c",
+                "doi:10.1021/nn9018834",
+                "doi:10.1021/tx200361v",
+                "doi:10.1021/tx3002884",
+                "doi:10.1021/tx400231u",
+                "doi:10.1039/c6tx00236f",
+                "doi:10.1078/1438-4639-00300",
+                "doi:10.1080/15287391003614042",
+                "doi:10.1080/17435390802513204",
+                "doi:10.1093/toxsci/kfn072",
+                "doi:10.1093/toxsci/kfn250",
+                "doi:10.1093/toxsci/kfs128",
+                "doi:10.1177/0748233715572562",
+                "doi:10.1186/1477-3155-9-29",
+                "doi:10.1186/1556-276x-6-464",
+                "doi:10.1186/1743-8977-7-1",
+                "doi:10.1186/1743-8977-7-22",
+                "doi:10.1186/s12989-014-0068-y",
+                "doi:10.1371/journal.pone.0043442",
+                "doi:10.1371/journal.pone.0062087",
+                "doi:10.1371/journal.pone.0127174",
+                "doi:10.1691/ph.2010.9408",
+                "doi:10.2147/ijn.s116492",
+                "doi:10.2147/ijn.s24005",
+                "doi:10.2147/ijn.s25071",
+                "doi:10.2147/ijn.s57934",
+                "doi:10.2147/ijn.s57936",
+                "doi:10.2147/ijn.s60661",
+                "doi:10.2147/ijn.s76114",
+                "doi:10.2217/nnm.12.136",
+                "doi:10.3109/15376516.2013.879505",
+                "doi:10.3109/17435390.2010.501913",
+                "doi:10.3109/17435390.2011.604441",
+                "doi:10.3109/17435390.2011.652206",
+                "doi:10.3109/17435390.2011.652207",
+                "doi:10.3109/17435390903276933",
+                "doi:10.3390/ijerph110908867",
+                "doi:10.3390/ijms161226171",
+                "doi:10.3762/bjnano.6.54",
+                "doi:10.3967/0895-3988.2011.06.011",
+                "doi:10.4110/in.2012.12.3.104",
+                "doi:10.4110/in.2012.12.6.296",
+                "doi:10.5620/eht.2011.26.e2011013",
+                "source:108"
+              ]
+            },
+            "calibration": {
+              "n": 1029,
+              "sources": 27,
+              "ordered_row_ids_sha256": "5b715c5f1bc967d16f8fd085801372af34b868dcfcd507fe163104b6779a1248",
+              "ordered_metadata_sha256": "d87463a60a696d8d48f334e8804d1b11d3385aa7a3ad9b0bd7a967e73955d63e",
+              "source_ids": [
+                "doi:10.1002/jat.1382",
+                "doi:10.1002/smll.200800461",
+                "doi:10.1007/s11051-008-9417-9",
+                "doi:10.1007/s11051-016-3475-1",
+                "doi:10.1016/j.mrgentox.2011.10.010",
+                "doi:10.1016/j.nano.2015.03.004",
+                "doi:10.1016/j.tiv.2010.01.001",
+                "doi:10.1016/j.tiv.2011.12.006",
+                "doi:10.1016/j.tiv.2014.10.023",
+                "doi:10.1016/j.tiv.2015.07.002",
+                "doi:10.1016/j.toxrep.2016.10.006",
+                "doi:10.1021/es062347t",
+                "doi:10.1021/la902050k",
+                "doi:10.1021/nn103530b",
+                "doi:10.1021/tx7001959",
+                "doi:10.1021/tx800289z",
+                "doi:10.1023/b:jmsm.0000021095.36878.1b",
+                "doi:10.1177/0960327112459206",
+                "doi:10.1186/1743-8977-8-6",
+                "doi:10.1248/jhs.56.632",
+                "doi:10.1371/journal.pone.0092634",
+                "doi:10.2147/ijn.s112030",
+                "doi:10.2147/ijn.s42242",
+                "doi:10.2147/ijn.s46732",
+                "doi:10.2147/ijn.s52818",
+                "doi:10.3109/08958378.2012.699984",
+                "doi:10.5402/2012/454072"
+              ]
+            },
+            "test": {
+              "n": 702,
+              "sources": 26,
+              "ordered_row_ids_sha256": "dffd8fec0bb5a812e882c146a14a55d6cf80603bc003df3513cded91565f5d05",
+              "ordered_metadata_sha256": "22a1ba17f81ce60553c6cf8927b543005bc2795c155f7c002e427185812df309",
+              "source_ids": [
+                "doi:10.1002/jat.3507",
+                "doi:10.1002/tox.23071",
+                "doi:10.1002/tox.23134",
+                "doi:10.1007/s11356-020-08191-8",
+                "doi:10.1016/j.cbi.2017.05.004",
+                "doi:10.1016/j.chemosphere.2020.126954",
+                "doi:10.1016/j.ecoenv.2022.113303",
+                "doi:10.1016/j.envpol.2019.113172",
+                "doi:10.1016/j.msec.2019.110528",
+                "doi:10.1016/j.snb.2022.132328",
+                "doi:10.1016/j.toxlet.2017.07.213",
+                "doi:10.1021/acs.chemrestox.9b00478",
+                "doi:10.1021/acschemneuro.8b00248",
+                "doi:10.1039/c8en00387d",
+                "doi:10.1039/c9nr03756j",
+                "doi:10.1039/d2en00116k",
+                "doi:10.1080/15548627.2020.1763019",
+                "doi:10.1186/s12951-019-0456-4",
+                "doi:10.1186/s12951-022-01326-8",
+                "doi:10.1186/s12989-020-00353-3",
+                "doi:10.2147/ijn.s158393",
+                "doi:10.2147/ijn.s224183",
+                "doi:10.2147/ijn.s372485",
+                "doi:10.2217/nnm-2017-0046",
+                "doi:10.3389/fimmu.2017.00379",
+                "source:116"
+              ]
+            }
+          }
+        },
+        "sha256": "c8f8794dba4006da49876354b9de7e293a9a052aba5d008295ddd86a18b2f72f"
+      },
+      "calibration_reconstruction": [
+        {
+          "method": "pooled",
+          "q0": 0.9061981721981722,
+          "q1": 0.9061981721981722,
+          "disagreements": 0
+        },
+        {
+          "method": "one_per_study",
+          "q0": 0.8575317460317461,
+          "q1": 0.8575317460317461,
+          "disagreements": 0
+        },
+        {
+          "method": "study_max",
+          "q0": 0.9985,
+          "q1": 0.9985,
+          "disagreements": 0
+        },
+        {
+          "method": "label_conditional",
+          "q0": 0.9088611111111112,
+          "q1": 0.8436772486772487,
+          "disagreements": 0
+        }
+      ]
+    },
+    {
+      "repeat": 8,
+      "seed": 20261918,
+      "execution": "reused_round2_checkpoint",
+      "partition_counts": {
+        "fit": {
+          "n": 2761,
+          "sources": 82,
+          "cytotoxic": 959,
+          "non_cytotoxic": 1802
+        },
+        "calibration": {
+          "n": 793,
+          "sources": 29,
+          "cytotoxic": 315,
+          "non_cytotoxic": 478
+        },
+        "test": {
+          "n": 702,
+          "sources": 26,
+          "cytotoxic": 200,
+          "non_cytotoxic": 502
+        }
+      },
+      "binding": {
+        "record": {
+          "schema": 2,
+          "purpose": "strict_external_partition",
+          "alpha": 0.1,
+          "model_seed": 20261918,
+          "code_sha256": {
+            "driver": "582f23cfec534a140a71b6b580d5d83fef3e17c9929cf58d0b10a901a53f5ffd",
+            "reanalyse": "278e533447f794647153b2eb348c7fe1424bb8d9ade37e5c5265c8b2f1b941b0",
+            "splitter": "3d6467be8c36abb171af365f0a11c91444a1df52f4e6cffb525c8a444eba7183",
+            "calibration": "2f5814e8603965d73245936ed9f8e503c5e11d81c100a986eb86c18216aee0cc"
+          },
+          "inputs_sha256": {
+            "canonical": "4d82dcd72afe3752d38cb449725682760069c786ad2056a207e5a00394e1d0a3",
+            "primary_test": "3d3dedca1ad1bc8f9d2736f3bebd8ffb6e3cfdd2af6cac42821b16572ea373e3",
+            "primary_calibration": "d864325a14ab87a12dc63821d3d3d9fa071c78ec175b5ed41e122382ac52724d"
+          },
+          "software": {
+            "python": "3.12.10",
+            "numpy": "2.3.2",
+            "pandas": "2.2.2",
+            "scipy": "1.16.3",
+            "scikit-learn": "1.8.0",
+            "joblib": "1.5.3",
+            "threadpoolctl": "3.6.0"
+          },
+          "estimator": {
+            "class": "sklearn.pipeline.Pipeline",
+            "parameters": {
+              "memory": null,
+              "steps": [
+                [
+                  "columntransformer",
+                  {
+                    "class": "sklearn.compose._column_transformer.ColumnTransformer",
+                    "parameters": {
+                      "force_int_remainder_cols": "deprecated",
+                      "n_jobs": 1,
+                      "remainder": "drop",
+                      "sparse_threshold": 0.3,
+                      "transformer_weights": null,
+                      "transformers": [
+                        [
+                          "numeric",
+                          {
+                            "class": "sklearn.pipeline.Pipeline",
+                            "parameters": {
+                              "memory": null,
+                              "steps": [
+                                [
+                                  "simpleimputer",
+                                  {
+                                    "class": "sklearn.impute._base.SimpleImputer",
+                                    "parameters": {
+                                      "add_indicator": false,
+                                      "copy": true,
+                                      "fill_value": null,
+                                      "keep_empty_features": false,
+                                      "missing_values": {
+                                        "nonfinite_parameter": "NaN"
+                                      },
+                                      "strategy": "median"
+                                    }
+                                  }
+                                ],
+                                [
+                                  "functiontransformer",
+                                  {
+                                    "class": "sklearn.preprocessing._function_transformer.FunctionTransformer",
+                                    "parameters": {
+                                      "accept_sparse": false,
+                                      "check_inverse": true,
+                                      "feature_names_out": null,
+                                      "func": {
+                                        "callable": "numpy.log1p"
+                                      },
+                                      "inv_kw_args": null,
+                                      "inverse_func": null,
+                                      "kw_args": null,
+                                      "validate": false
+                                    }
+                                  }
+                                ],
+                                [
+                                  "standardscaler",
+                                  {
+                                    "class": "sklearn.preprocessing._data.StandardScaler",
+                                    "parameters": {
+                                      "copy": true,
+                                      "with_mean": true,
+                                      "with_std": true
+                                    }
+                                  }
+                                ]
+                              ],
+                              "transform_input": null,
+                              "verbose": false
+                            }
+                          },
+                          [
+                            "size_nm",
+                            "dose_ug_ml",
+                            "time_h"
+                          ]
+                        ],
+                        [
+                          "categorical",
+                          {
+                            "class": "sklearn.preprocessing._encoders.OneHotEncoder",
+                            "parameters": {
+                              "categories": "auto",
+                              "drop": null,
+                              "dtype": {
+                                "callable": "numpy.float64"
+                              },
+                              "feature_name_combiner": "concat",
+                              "handle_unknown": "ignore",
+                              "max_categories": null,
+                              "min_frequency": null,
+                              "sparse_output": false
+                            }
+                          },
+                          [
+                            "serum",
+                            "surface",
+                            "shape",
+                            "synthesis",
+                            "species",
+                            "cell",
+                            "disease",
+                            "medium",
+                            "assay"
+                          ]
+                        ]
+                      ],
+                      "verbose": false,
+                      "verbose_feature_names_out": true
+                    }
+                  }
+                ],
+                [
+                  "randomforestclassifier",
+                  {
+                    "class": "sklearn.ensemble._forest.RandomForestClassifier",
+                    "parameters": {
+                      "bootstrap": true,
+                      "ccp_alpha": 0.0,
+                      "class_weight": null,
+                      "criterion": "gini",
+                      "max_depth": null,
+                      "max_features": 1.0,
+                      "max_leaf_nodes": null,
+                      "max_samples": null,
+                      "min_impurity_decrease": 0.0,
+                      "min_samples_leaf": 3,
+                      "min_samples_split": 2,
+                      "min_weight_fraction_leaf": 0.0,
+                      "monotonic_cst": null,
+                      "n_estimators": 300,
+                      "n_jobs": 1,
+                      "oob_score": false,
+                      "random_state": 20261918,
+                      "verbose": 0,
+                      "warm_start": false
+                    }
+                  }
+                ]
+              ],
+              "transform_input": null,
+              "verbose": false
+            }
+          },
+          "roles": {
+            "fit": {
+              "n": 2761,
+              "sources": 82,
+              "ordered_row_ids_sha256": "95a4e9b9d02073e3b966d4b9b62d78ece12fb07faa9375f442b5d05c67ad541d",
+              "ordered_metadata_sha256": "a78309244c3f6a39021e966f8eb0edea151573037ee65e5b2b6d87ce56c273ff",
+              "source_ids": [
+                "doi:10.1002/jat.1710",
+                "doi:10.1002/jat.2962",
+                "doi:10.1002/smll.201002287",
+                "doi:10.1007/s00204-012-0876-5",
+                "doi:10.1007/s11033-011-1287-z",
+                "doi:10.1007/s11051-008-9417-9",
+                "doi:10.1007/s11051-013-2229-6",
+                "doi:10.1007/s11051-016-3475-1",
+                "doi:10.1007/s12192-014-0502-y",
+                "doi:10.1016/j.biomaterials.2010.07.069",
+                "doi:10.1016/j.biomaterials.2011.07.078",
+                "doi:10.1016/j.biomaterials.2013.04.032",
+                "doi:10.1016/j.dental.2015.02.009",
+                "doi:10.1016/j.jhazmat.2014.01.028",
+                "doi:10.1016/j.jinorgbio.2008.12.017",
+                "doi:10.1016/j.mrgentox.2015.10.005",
+                "doi:10.1016/j.nano.2015.03.004",
+                "doi:10.1016/j.taap.2006.10.004",
+                "doi:10.1016/j.taap.2011.12.020",
+                "doi:10.1016/j.tiv.2009.04.009",
+                "doi:10.1016/j.tiv.2009.07.010",
+                "doi:10.1016/j.tiv.2011.05.003",
+                "doi:10.1016/j.tiv.2011.12.006",
+                "doi:10.1016/j.tiv.2013.10.018",
+                "doi:10.1016/j.tiv.2015.07.002",
+                "doi:10.1016/j.tox.2009.10.011",
+                "doi:10.1016/j.tox.2010.07.010",
+                "doi:10.1016/j.tox.2014.03.008",
+                "doi:10.1016/j.toxlet.2012.03.002",
+                "doi:10.1016/j.toxlet.2012.08.009",
+                "doi:10.1016/j.toxlet.2013.10.003",
+                "doi:10.1016/j.toxrep.2016.10.006",
+                "doi:10.1016/j.yexcr.2004.12.021",
+                "doi:10.1021/es062347t",
+                "doi:10.1021/ja304907c",
+                "doi:10.1021/la902050k",
+                "doi:10.1021/nn103530b",
+                "doi:10.1021/tx200361v",
+                "doi:10.1039/c6tx00236f",
+                "doi:10.1078/1438-4639-00300",
+                "doi:10.1080/15287391003614042",
+                "doi:10.1080/17435390802513204",
+                "doi:10.1093/toxsci/kfn072",
+                "doi:10.1093/toxsci/kfn250",
+                "doi:10.1093/toxsci/kfs128",
+                "doi:10.1177/0960327112459206",
+                "doi:10.1186/1477-3155-9-29",
+                "doi:10.1186/1743-8977-7-1",
+                "doi:10.1186/1743-8977-7-22",
+                "doi:10.1186/1743-8977-8-6",
+                "doi:10.1248/jhs.56.632",
+                "doi:10.1371/journal.pone.0043442",
+                "doi:10.1371/journal.pone.0062087",
+                "doi:10.1371/journal.pone.0092634",
+                "doi:10.1371/journal.pone.0127174",
+                "doi:10.1691/ph.2010.9408",
+                "doi:10.2147/ijn.s112030",
+                "doi:10.2147/ijn.s116492",
+                "doi:10.2147/ijn.s24005",
+                "doi:10.2147/ijn.s25071",
+                "doi:10.2147/ijn.s42242",
+                "doi:10.2147/ijn.s46732",
+                "doi:10.2147/ijn.s52818",
+                "doi:10.2147/ijn.s57934",
+                "doi:10.2147/ijn.s57936",
+                "doi:10.2147/ijn.s60661",
+                "doi:10.2147/ijn.s76114",
+                "doi:10.2217/nnm.12.136",
+                "doi:10.3109/08958378.2012.699984",
+                "doi:10.3109/15376516.2013.879505",
+                "doi:10.3109/17435390.2010.501913",
+                "doi:10.3109/17435390.2011.604441",
+                "doi:10.3109/17435390.2011.652206",
+                "doi:10.3109/17435390.2011.652207",
+                "doi:10.3109/17435390903276933",
+                "doi:10.3390/ijerph110908867",
+                "doi:10.3390/ijms161226171",
+                "doi:10.3967/0895-3988.2011.06.011",
+                "doi:10.4110/in.2012.12.3.104",
+                "doi:10.4110/in.2012.12.6.296",
+                "doi:10.5402/2012/454072",
+                "source:108"
+              ]
+            },
+            "calibration": {
+              "n": 793,
+              "sources": 29,
+              "ordered_row_ids_sha256": "bea667aa4f761dadd56a62efcfd9902711873cf033d74eae2b199ccb2c4f912e",
+              "ordered_metadata_sha256": "309f2ce153fb8c75b8a7314c1b8ed0a250d06c269885680e1fe78b468b4fc420",
+              "source_ids": [
+                "doi:10.1002/jat.1382",
+                "doi:10.1002/jat.2953",
+                "doi:10.1002/smll.200800461",
+                "doi:10.1007/s00204-010-0642-5",
+                "doi:10.1007/s13273-010-0045-y",
+                "doi:10.1016/j.ejpb.2012.10.011",
+                "doi:10.1016/j.etap.2009.12.002",
+                "doi:10.1016/j.mrgentox.2011.10.010",
+                "doi:10.1016/j.taap.2009.07.019",
+                "doi:10.1016/j.taap.2012.06.002",
+                "doi:10.1016/j.tiv.2010.01.001",
+                "doi:10.1016/j.tiv.2011.05.019",
+                "doi:10.1016/j.tiv.2011.06.012",
+                "doi:10.1016/j.tiv.2012.09.002",
+                "doi:10.1016/j.tiv.2014.09.009",
+                "doi:10.1016/j.tiv.2014.10.023",
+                "doi:10.1016/j.tox.2012.05.010",
+                "doi:10.1016/j.toxlet.2014.05.009",
+                "doi:10.1021/nn9018834",
+                "doi:10.1021/tx3002884",
+                "doi:10.1021/tx400231u",
+                "doi:10.1021/tx7001959",
+                "doi:10.1021/tx800289z",
+                "doi:10.1023/b:jmsm.0000021095.36878.1b",
+                "doi:10.1177/0748233715572562",
+                "doi:10.1186/1556-276x-6-464",
+                "doi:10.1186/s12989-014-0068-y",
+                "doi:10.3762/bjnano.6.54",
+                "doi:10.5620/eht.2011.26.e2011013"
+              ]
+            },
+            "test": {
+              "n": 702,
+              "sources": 26,
+              "ordered_row_ids_sha256": "dffd8fec0bb5a812e882c146a14a55d6cf80603bc003df3513cded91565f5d05",
+              "ordered_metadata_sha256": "22a1ba17f81ce60553c6cf8927b543005bc2795c155f7c002e427185812df309",
+              "source_ids": [
+                "doi:10.1002/jat.3507",
+                "doi:10.1002/tox.23071",
+                "doi:10.1002/tox.23134",
+                "doi:10.1007/s11356-020-08191-8",
+                "doi:10.1016/j.cbi.2017.05.004",
+                "doi:10.1016/j.chemosphere.2020.126954",
+                "doi:10.1016/j.ecoenv.2022.113303",
+                "doi:10.1016/j.envpol.2019.113172",
+                "doi:10.1016/j.msec.2019.110528",
+                "doi:10.1016/j.snb.2022.132328",
+                "doi:10.1016/j.toxlet.2017.07.213",
+                "doi:10.1021/acs.chemrestox.9b00478",
+                "doi:10.1021/acschemneuro.8b00248",
+                "doi:10.1039/c8en00387d",
+                "doi:10.1039/c9nr03756j",
+                "doi:10.1039/d2en00116k",
+                "doi:10.1080/15548627.2020.1763019",
+                "doi:10.1186/s12951-019-0456-4",
+                "doi:10.1186/s12951-022-01326-8",
+                "doi:10.1186/s12989-020-00353-3",
+                "doi:10.2147/ijn.s158393",
+                "doi:10.2147/ijn.s224183",
+                "doi:10.2147/ijn.s372485",
+                "doi:10.2217/nnm-2017-0046",
+                "doi:10.3389/fimmu.2017.00379",
+                "source:116"
+              ]
+            }
+          }
+        },
+        "sha256": "52f7e76e39c487dc6b04bd32cab89e7538e4fdaf15b42a8eb80205b50455fb06"
+      },
+      "calibration_reconstruction": [
+        {
+          "method": "pooled",
+          "q0": 0.8353477633477633,
+          "q1": 0.8353477633477633,
+          "disagreements": 0
+        },
+        {
+          "method": "one_per_study",
+          "q0": 0.9420092592592593,
+          "q1": 0.9420092592592593,
+          "disagreements": 0
+        },
+        {
+          "method": "study_max",
+          "q0": 0.9786428571428571,
+          "q1": 0.9786428571428571,
+          "disagreements": 0
+        },
+        {
+          "method": "label_conditional",
+          "q0": 0.8468174603174604,
+          "q1": 0.8301263643763643,
+          "disagreements": 0
+        }
+      ]
+    },
+    {
+      "repeat": 9,
+      "seed": 20262018,
+      "execution": "reused_round2_checkpoint",
+      "partition_counts": {
+        "fit": {
+          "n": 2667,
+          "sources": 82,
+          "cytotoxic": 977,
+          "non_cytotoxic": 1690
+        },
+        "calibration": {
+          "n": 887,
+          "sources": 29,
+          "cytotoxic": 297,
+          "non_cytotoxic": 590
+        },
+        "test": {
+          "n": 702,
+          "sources": 26,
+          "cytotoxic": 200,
+          "non_cytotoxic": 502
+        }
+      },
+      "binding": {
+        "record": {
+          "schema": 2,
+          "purpose": "strict_external_partition",
+          "alpha": 0.1,
+          "model_seed": 20262018,
+          "code_sha256": {
+            "driver": "582f23cfec534a140a71b6b580d5d83fef3e17c9929cf58d0b10a901a53f5ffd",
+            "reanalyse": "278e533447f794647153b2eb348c7fe1424bb8d9ade37e5c5265c8b2f1b941b0",
+            "splitter": "3d6467be8c36abb171af365f0a11c91444a1df52f4e6cffb525c8a444eba7183",
+            "calibration": "2f5814e8603965d73245936ed9f8e503c5e11d81c100a986eb86c18216aee0cc"
+          },
+          "inputs_sha256": {
+            "canonical": "4d82dcd72afe3752d38cb449725682760069c786ad2056a207e5a00394e1d0a3",
+            "primary_test": "3d3dedca1ad1bc8f9d2736f3bebd8ffb6e3cfdd2af6cac42821b16572ea373e3",
+            "primary_calibration": "d864325a14ab87a12dc63821d3d3d9fa071c78ec175b5ed41e122382ac52724d"
+          },
+          "software": {
+            "python": "3.12.10",
+            "numpy": "2.3.2",
+            "pandas": "2.2.2",
+            "scipy": "1.16.3",
+            "scikit-learn": "1.8.0",
+            "joblib": "1.5.3",
+            "threadpoolctl": "3.6.0"
+          },
+          "estimator": {
+            "class": "sklearn.pipeline.Pipeline",
+            "parameters": {
+              "memory": null,
+              "steps": [
+                [
+                  "columntransformer",
+                  {
+                    "class": "sklearn.compose._column_transformer.ColumnTransformer",
+                    "parameters": {
+                      "force_int_remainder_cols": "deprecated",
+                      "n_jobs": 1,
+                      "remainder": "drop",
+                      "sparse_threshold": 0.3,
+                      "transformer_weights": null,
+                      "transformers": [
+                        [
+                          "numeric",
+                          {
+                            "class": "sklearn.pipeline.Pipeline",
+                            "parameters": {
+                              "memory": null,
+                              "steps": [
+                                [
+                                  "simpleimputer",
+                                  {
+                                    "class": "sklearn.impute._base.SimpleImputer",
+                                    "parameters": {
+                                      "add_indicator": false,
+                                      "copy": true,
+                                      "fill_value": null,
+                                      "keep_empty_features": false,
+                                      "missing_values": {
+                                        "nonfinite_parameter": "NaN"
+                                      },
+                                      "strategy": "median"
+                                    }
+                                  }
+                                ],
+                                [
+                                  "functiontransformer",
+                                  {
+                                    "class": "sklearn.preprocessing._function_transformer.FunctionTransformer",
+                                    "parameters": {
+                                      "accept_sparse": false,
+                                      "check_inverse": true,
+                                      "feature_names_out": null,
+                                      "func": {
+                                        "callable": "numpy.log1p"
+                                      },
+                                      "inv_kw_args": null,
+                                      "inverse_func": null,
+                                      "kw_args": null,
+                                      "validate": false
+                                    }
+                                  }
+                                ],
+                                [
+                                  "standardscaler",
+                                  {
+                                    "class": "sklearn.preprocessing._data.StandardScaler",
+                                    "parameters": {
+                                      "copy": true,
+                                      "with_mean": true,
+                                      "with_std": true
+                                    }
+                                  }
+                                ]
+                              ],
+                              "transform_input": null,
+                              "verbose": false
+                            }
+                          },
+                          [
+                            "size_nm",
+                            "dose_ug_ml",
+                            "time_h"
+                          ]
+                        ],
+                        [
+                          "categorical",
+                          {
+                            "class": "sklearn.preprocessing._encoders.OneHotEncoder",
+                            "parameters": {
+                              "categories": "auto",
+                              "drop": null,
+                              "dtype": {
+                                "callable": "numpy.float64"
+                              },
+                              "feature_name_combiner": "concat",
+                              "handle_unknown": "ignore",
+                              "max_categories": null,
+                              "min_frequency": null,
+                              "sparse_output": false
+                            }
+                          },
+                          [
+                            "serum",
+                            "surface",
+                            "shape",
+                            "synthesis",
+                            "species",
+                            "cell",
+                            "disease",
+                            "medium",
+                            "assay"
+                          ]
+                        ]
+                      ],
+                      "verbose": false,
+                      "verbose_feature_names_out": true
+                    }
+                  }
+                ],
+                [
+                  "randomforestclassifier",
+                  {
+                    "class": "sklearn.ensemble._forest.RandomForestClassifier",
+                    "parameters": {
+                      "bootstrap": true,
+                      "ccp_alpha": 0.0,
+                      "class_weight": null,
+                      "criterion": "gini",
+                      "max_depth": null,
+                      "max_features": 1.0,
+                      "max_leaf_nodes": null,
+                      "max_samples": null,
+                      "min_impurity_decrease": 0.0,
+                      "min_samples_leaf": 3,
+                      "min_samples_split": 2,
+                      "min_weight_fraction_leaf": 0.0,
+                      "monotonic_cst": null,
+                      "n_estimators": 300,
+                      "n_jobs": 1,
+                      "oob_score": false,
+                      "random_state": 20262018,
+                      "verbose": 0,
+                      "warm_start": false
+                    }
+                  }
+                ]
+              ],
+              "transform_input": null,
+              "verbose": false
+            }
+          },
+          "roles": {
+            "fit": {
+              "n": 2667,
+              "sources": 82,
+              "ordered_row_ids_sha256": "674b13fff7f939fee7121e26b91dbd7352c456113466c253abedc636d535d191",
+              "ordered_metadata_sha256": "6359521d5e82baba20cf05a25be7f27134240b2f647d52a5727e521e6805bec8",
+              "source_ids": [
+                "doi:10.1002/jat.1382",
+                "doi:10.1002/jat.2953",
+                "doi:10.1002/jat.2962",
+                "doi:10.1002/smll.200800461",
+                "doi:10.1002/smll.201002287",
+                "doi:10.1007/s00204-010-0642-5",
+                "doi:10.1007/s11033-011-1287-z",
+                "doi:10.1007/s11051-008-9417-9",
+                "doi:10.1007/s11051-013-2229-6",
+                "doi:10.1007/s13273-010-0045-y",
+                "doi:10.1016/j.ejpb.2012.10.011",
+                "doi:10.1016/j.etap.2009.12.002",
+                "doi:10.1016/j.jhazmat.2014.01.028",
+                "doi:10.1016/j.jinorgbio.2008.12.017",
+                "doi:10.1016/j.mrgentox.2011.10.010",
+                "doi:10.1016/j.mrgentox.2015.10.005",
+                "doi:10.1016/j.nano.2015.03.004",
+                "doi:10.1016/j.taap.2006.10.004",
+                "doi:10.1016/j.taap.2009.07.019",
+                "doi:10.1016/j.taap.2011.12.020",
+                "doi:10.1016/j.taap.2012.06.002",
+                "doi:10.1016/j.tiv.2009.04.009",
+                "doi:10.1016/j.tiv.2009.07.010",
+                "doi:10.1016/j.tiv.2011.06.012",
+                "doi:10.1016/j.tiv.2011.12.006",
+                "doi:10.1016/j.tiv.2012.09.002",
+                "doi:10.1016/j.tiv.2013.10.018",
+                "doi:10.1016/j.tiv.2014.09.009",
+                "doi:10.1016/j.tox.2009.10.011",
+                "doi:10.1016/j.tox.2012.05.010",
+                "doi:10.1016/j.tox.2014.03.008",
+                "doi:10.1016/j.toxlet.2012.03.002",
+                "doi:10.1016/j.toxlet.2014.05.009",
+                "doi:10.1016/j.yexcr.2004.12.021",
+                "doi:10.1021/es062347t",
+                "doi:10.1021/ja304907c",
+                "doi:10.1021/la902050k",
+                "doi:10.1021/nn103530b",
+                "doi:10.1021/tx3002884",
+                "doi:10.1021/tx400231u",
+                "doi:10.1021/tx7001959",
+                "doi:10.1021/tx800289z",
+                "doi:10.1023/b:jmsm.0000021095.36878.1b",
+                "doi:10.1039/c6tx00236f",
+                "doi:10.1078/1438-4639-00300",
+                "doi:10.1080/15287391003614042",
+                "doi:10.1093/toxsci/kfn072",
+                "doi:10.1093/toxsci/kfn250",
+                "doi:10.1177/0748233715572562",
+                "doi:10.1177/0960327112459206",
+                "doi:10.1186/1556-276x-6-464",
+                "doi:10.1186/1743-8977-7-1",
+                "doi:10.1186/1743-8977-8-6",
+                "doi:10.1186/s12989-014-0068-y",
+                "doi:10.1248/jhs.56.632",
+                "doi:10.1371/journal.pone.0043442",
+                "doi:10.1371/journal.pone.0062087",
+                "doi:10.1371/journal.pone.0092634",
+                "doi:10.2147/ijn.s116492",
+                "doi:10.2147/ijn.s24005",
+                "doi:10.2147/ijn.s25071",
+                "doi:10.2147/ijn.s42242",
+                "doi:10.2147/ijn.s46732",
+                "doi:10.2147/ijn.s52818",
+                "doi:10.2147/ijn.s57934",
+                "doi:10.2147/ijn.s57936",
+                "doi:10.2147/ijn.s60661",
+                "doi:10.2147/ijn.s76114",
+                "doi:10.2217/nnm.12.136",
+                "doi:10.3109/08958378.2012.699984",
+                "doi:10.3109/17435390.2010.501913",
+                "doi:10.3109/17435390.2011.604441",
+                "doi:10.3109/17435390.2011.652206",
+                "doi:10.3109/17435390.2011.652207",
+                "doi:10.3390/ijerph110908867",
+                "doi:10.3390/ijms161226171",
+                "doi:10.3762/bjnano.6.54",
+                "doi:10.3967/0895-3988.2011.06.011",
+                "doi:10.4110/in.2012.12.3.104",
+                "doi:10.4110/in.2012.12.6.296",
+                "doi:10.5402/2012/454072",
+                "doi:10.5620/eht.2011.26.e2011013"
+              ]
+            },
+            "calibration": {
+              "n": 887,
+              "sources": 29,
+              "ordered_row_ids_sha256": "83ba4e79f253af5eb276cc8476479e4f8d20d55f2f7458042debccc26c38a325",
+              "ordered_metadata_sha256": "9e6e19d0957079f2cf88059866160108a39aaa9af1614db775157412feaa48d1",
+              "source_ids": [
+                "doi:10.1002/jat.1710",
+                "doi:10.1007/s00204-012-0876-5",
+                "doi:10.1007/s11051-016-3475-1",
+                "doi:10.1007/s12192-014-0502-y",
+                "doi:10.1016/j.biomaterials.2010.07.069",
+                "doi:10.1016/j.biomaterials.2011.07.078",
+                "doi:10.1016/j.biomaterials.2013.04.032",
+                "doi:10.1016/j.dental.2015.02.009",
+                "doi:10.1016/j.tiv.2010.01.001",
+                "doi:10.1016/j.tiv.2011.05.003",
+                "doi:10.1016/j.tiv.2011.05.019",
+                "doi:10.1016/j.tiv.2014.10.023",
+                "doi:10.1016/j.tiv.2015.07.002",
+                "doi:10.1016/j.tox.2010.07.010",
+                "doi:10.1016/j.toxlet.2012.08.009",
+                "doi:10.1016/j.toxlet.2013.10.003",
+                "doi:10.1016/j.toxrep.2016.10.006",
+                "doi:10.1021/nn9018834",
+                "doi:10.1021/tx200361v",
+                "doi:10.1080/17435390802513204",
+                "doi:10.1093/toxsci/kfs128",
+                "doi:10.1186/1477-3155-9-29",
+                "doi:10.1186/1743-8977-7-22",
+                "doi:10.1371/journal.pone.0127174",
+                "doi:10.1691/ph.2010.9408",
+                "doi:10.2147/ijn.s112030",
+                "doi:10.3109/15376516.2013.879505",
+                "doi:10.3109/17435390903276933",
+                "source:108"
+              ]
+            },
+            "test": {
+              "n": 702,
+              "sources": 26,
+              "ordered_row_ids_sha256": "dffd8fec0bb5a812e882c146a14a55d6cf80603bc003df3513cded91565f5d05",
+              "ordered_metadata_sha256": "22a1ba17f81ce60553c6cf8927b543005bc2795c155f7c002e427185812df309",
+              "source_ids": [
+                "doi:10.1002/jat.3507",
+                "doi:10.1002/tox.23071",
+                "doi:10.1002/tox.23134",
+                "doi:10.1007/s11356-020-08191-8",
+                "doi:10.1016/j.cbi.2017.05.004",
+                "doi:10.1016/j.chemosphere.2020.126954",
+                "doi:10.1016/j.ecoenv.2022.113303",
+                "doi:10.1016/j.envpol.2019.113172",
+                "doi:10.1016/j.msec.2019.110528",
+                "doi:10.1016/j.snb.2022.132328",
+                "doi:10.1016/j.toxlet.2017.07.213",
+                "doi:10.1021/acs.chemrestox.9b00478",
+                "doi:10.1021/acschemneuro.8b00248",
+                "doi:10.1039/c8en00387d",
+                "doi:10.1039/c9nr03756j",
+                "doi:10.1039/d2en00116k",
+                "doi:10.1080/15548627.2020.1763019",
+                "doi:10.1186/s12951-019-0456-4",
+                "doi:10.1186/s12951-022-01326-8",
+                "doi:10.1186/s12989-020-00353-3",
+                "doi:10.2147/ijn.s158393",
+                "doi:10.2147/ijn.s224183",
+                "doi:10.2147/ijn.s372485",
+                "doi:10.2217/nnm-2017-0046",
+                "doi:10.3389/fimmu.2017.00379",
+                "source:116"
+              ]
+            }
+          }
+        },
+        "sha256": "d573e51fc8e6b54ace2c689230b665a24b24af59fe437705dd8cad686bb36938"
+      },
+      "calibration_reconstruction": [
+        {
+          "method": "pooled",
+          "q0": 0.857478354978355,
+          "q1": 0.857478354978355,
+          "disagreements": 0
+        },
+        {
+          "method": "one_per_study",
+          "q0": 0.8837050264550266,
+          "q1": 0.8837050264550266,
+          "disagreements": 0
+        },
+        {
+          "method": "study_max",
+          "q0": 0.9986904761904762,
+          "q1": 0.9986904761904762,
+          "disagreements": 0
+        },
+        {
+          "method": "label_conditional",
+          "q0": 0.635236531986532,
+          "q1": 0.9546759259259259,
+          "disagreements": 0
+        }
+      ]
+    }
+  ],
+  "design": "Original full-range source roles, then restriction of each role to primary size <100 nm. Existing estimator and original external seeds."
+}

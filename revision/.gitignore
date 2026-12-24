@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+nn2c11968_si_003.xlsx
+generated_figures/
+verification_run/
+*_checkpoint_*.csv
+*_checkpoint_*.json

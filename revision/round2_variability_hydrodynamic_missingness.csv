@@ -1,0 +1,13 @@
+domain,cohort,field,n,blank_n,not_determined_n,missing_n,missing_fraction,reported_n,raw_sheet_rows,exact_duplicates_removed
+full_range,development,Hydrodynamic_size_water_nm,4116,0,1635,1635,0.39723032069970843,2481,4124,8
+full_range,development,Hydrodynamic_size_culture_nm,4116,0,2984,2984,0.7249757045675413,1132,4124,8
+full_range,development,Hydrodynamic_size_serum_nm,4116,0,3654,3654,0.8877551020408163,462,4124,8
+strict_lt100nm,development,Hydrodynamic_size_water_nm,3554,0,1416,1416,0.3984243106359032,2138,4124,8
+strict_lt100nm,development,Hydrodynamic_size_culture_nm,3554,0,2587,2587,0.7279122115925718,967,4124,8
+strict_lt100nm,development,Hydrodynamic_size_serum_nm,3554,0,3154,3154,0.887450759707372,400,4124,8
+full_range,external,Hydrodynamic_size_water_nm,905,0,251,251,0.2773480662983425,654,905,0
+full_range,external,Hydrodynamic_size_culture_nm,905,0,397,397,0.43867403314917125,508,905,0
+full_range,external,Hydrodynamic_size_serum_nm,905,0,784,784,0.8662983425414365,121,905,0
+strict_lt100nm,external,Hydrodynamic_size_water_nm,702,0,160,160,0.22792022792022792,542,905,0
+strict_lt100nm,external,Hydrodynamic_size_culture_nm,702,0,343,343,0.4886039886039886,359,905,0
+strict_lt100nm,external,Hydrodynamic_size_serum_nm,702,0,581,581,0.8276353276353277,121,905,0

@@ -1,0 +1,6 @@
+Objective,Measured quantity,Interpretation boundary
+Validation unit,"AUROC, Brier and per-source error",Interpolation and new-source transfer are distinct tasks
+Class protection,Coverage within recorded labels 0 and 1,Class conditioning does not ensure source exchangeability
+Abstention cost,Singleton fraction and singleton error,Coverage is not a bound on accepted-decision error
+Context and learning,"Error detection, subgroup error, source-count curves",Descriptive novelty is not a validated exclusion boundary
+Practical audit,"Input checks, reproducible sets and exports",Audits frozen predictions; does not certify safety

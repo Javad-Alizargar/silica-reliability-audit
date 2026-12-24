@@ -1,0 +1,13 @@
+regime,rule,confidence_comparator_accepted_rows,confidence_comparator_error_rows,confidence_comparator_false_negative_rows,boundary_confidence,rows_tied_at_boundary,rows_accepted_from_boundary_tie,comparator_error_rows_range_across_possible_boundary_tie_choices,rows,sources,cytotoxic_rows,non_cytotoxic_rows,covered_cytotoxic_rows,covered_non_cytotoxic_rows,singleton_rows,singleton_error_rows,false_negative_singleton_rows,empty_set_rows,two_label_rows,whole_sources_covered
+row,pooled,3818,418,238,0.5615056517556519,1,1,"[418, 418]",4116,115,1457,2659,1209,2479,3818,428,248,0,298,21
+row,one_per_study,3643,356,211,0.6055045695045695,1,1,"[356, 356]",4116,115,1457,2659,1242,2511,3643,363,215,0,473,23
+row,study_max,2378,70,53,0.8477016594516594,1,1,"[70, 70]",4116,115,1457,2659,1407,2640,2378,69,50,0,1738,79
+row,label_conditional,3675,366,213,0.5974960317460318,1,1,"[366, 366]",4116,115,1457,2659,1318,2396,3675,402,139,0,441,25
+study,pooled,2628,767,458,0.7650575998075997,1,1,"[767, 767]",4116,115,1457,2659,987,2342,2628,787,470,0,1488,50
+study,one_per_study,2935,884,544,0.7132355699855699,1,1,"[884, 884]",4116,115,1457,2659,893,2304,2935,919,564,0,1181,47
+study,study_max,623,106,79,0.9827857142857143,1,1,"[106, 106]",4116,115,1457,2659,1387,2634,623,95,70,0,3493,102
+study,label_conditional,2462,710,419,0.7887405002405002,1,1,"[710, 710]",4116,115,1457,2659,1219,2114,2462,783,238,0,1654,44
+external,pooled,216,6,6,0.9448915343915345,1,1,"[6, 6]",905,26,225,680,219,680,216,6,6,0,689,24
+external,one_per_study,241,7,7,0.9382287342287342,1,1,"[7, 7]",905,26,225,680,218,680,241,7,7,0,664,24
+external,study_max,45,0,0,0.996,4,4,"[0, 0]",905,26,225,680,225,680,45,0,0,0,860,26
+external,label_conditional,175,2,2,0.9667380952380953,1,1,"[2, 2]",905,26,225,680,223,680,175,2,2,0,730,25

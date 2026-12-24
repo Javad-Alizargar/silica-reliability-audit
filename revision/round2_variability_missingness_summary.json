@@ -1,0 +1,176 @@
+{
+  "workbook_sha256": "cb637a97a24166d13492a22102c913e45a3e868fab52a56f9fb97202552dfd87",
+  "cohorts": [
+    {
+      "cohort": "development",
+      "raw_rows": 4124,
+      "retained_rows": 4116,
+      "duplicates_removed": 8
+    },
+    {
+      "cohort": "external",
+      "raw_rows": 905,
+      "retained_rows": 905,
+      "duplicates_removed": 0
+    }
+  ],
+  "definition": "Missing = blank/NaN or case-insensitive not_determined after trimming. Binned reported values remain categories, not reconstructed continuous measurements.",
+  "rows": [
+    {
+      "domain": "full_range",
+      "cohort": "development",
+      "field": "Hydrodynamic_size_water_nm",
+      "n": 4116,
+      "blank_n": 0,
+      "not_determined_n": 1635,
+      "missing_n": 1635,
+      "missing_fraction": 0.39723032069970843,
+      "reported_n": 2481,
+      "raw_sheet_rows": 4124,
+      "exact_duplicates_removed": 8
+    },
+    {
+      "domain": "full_range",
+      "cohort": "development",
+      "field": "Hydrodynamic_size_culture_nm",
+      "n": 4116,
+      "blank_n": 0,
+      "not_determined_n": 2984,
+      "missing_n": 2984,
+      "missing_fraction": 0.7249757045675413,
+      "reported_n": 1132,
+      "raw_sheet_rows": 4124,
+      "exact_duplicates_removed": 8
+    },
+    {
+      "domain": "full_range",
+      "cohort": "development",
+      "field": "Hydrodynamic_size_serum_nm",
+      "n": 4116,
+      "blank_n": 0,
+      "not_determined_n": 3654,
+      "missing_n": 3654,
+      "missing_fraction": 0.8877551020408163,
+      "reported_n": 462,
+      "raw_sheet_rows": 4124,
+      "exact_duplicates_removed": 8
+    },
+    {
+      "domain": "strict_lt100nm",
+      "cohort": "development",
+      "field": "Hydrodynamic_size_water_nm",
+      "n": 3554,
+      "blank_n": 0,
+      "not_determined_n": 1416,
+      "missing_n": 1416,
+      "missing_fraction": 0.3984243106359032,
+      "reported_n": 2138,
+      "raw_sheet_rows": 4124,
+      "exact_duplicates_removed": 8
+    },
+    {
+      "domain": "strict_lt100nm",
+      "cohort": "development",
+      "field": "Hydrodynamic_size_culture_nm",
+      "n": 3554,
+      "blank_n": 0,
+      "not_determined_n": 2587,
+      "missing_n": 2587,
+      "missing_fraction": 0.7279122115925718,
+      "reported_n": 967,
+      "raw_sheet_rows": 4124,
+      "exact_duplicates_removed": 8
+    },
+    {
+      "domain": "strict_lt100nm",
+      "cohort": "development",
+      "field": "Hydrodynamic_size_serum_nm",
+      "n": 3554,
+      "blank_n": 0,
+      "not_determined_n": 3154,
+      "missing_n": 3154,
+      "missing_fraction": 0.887450759707372,
+      "reported_n": 400,
+      "raw_sheet_rows": 4124,
+      "exact_duplicates_removed": 8
+    },
+    {
+      "domain": "full_range",
+      "cohort": "external",
+      "field": "Hydrodynamic_size_water_nm",
+      "n": 905,
+      "blank_n": 0,
+      "not_determined_n": 251,
+      "missing_n": 251,
+      "missing_fraction": 0.2773480662983425,
+      "reported_n": 654,
+      "raw_sheet_rows": 905,
+      "exact_duplicates_removed": 0
+    },
+    {
+      "domain": "full_range",
+      "cohort": "external",
+      "field": "Hydrodynamic_size_culture_nm",
+      "n": 905,
+      "blank_n": 0,
+      "not_determined_n": 397,
+      "missing_n": 397,
+      "missing_fraction": 0.43867403314917125,
+      "reported_n": 508,
+      "raw_sheet_rows": 905,
+      "exact_duplicates_removed": 0
+    },
+    {
+      "domain": "full_range",
+      "cohort": "external",
+      "field": "Hydrodynamic_size_serum_nm",
+      "n": 905,
+      "blank_n": 0,
+      "not_determined_n": 784,
+      "missing_n": 784,
+      "missing_fraction": 0.8662983425414365,
+      "reported_n": 121,
+      "raw_sheet_rows": 905,
+      "exact_duplicates_removed": 0
+    },
+    {
+      "domain": "strict_lt100nm",
+      "cohort": "external",
+      "field": "Hydrodynamic_size_water_nm",
+      "n": 702,
+      "blank_n": 0,
+      "not_determined_n": 160,
+      "missing_n": 160,
+      "missing_fraction": 0.22792022792022792,
+      "reported_n": 542,
+      "raw_sheet_rows": 905,
+      "exact_duplicates_removed": 0
+    },
+    {
+      "domain": "strict_lt100nm",
+      "cohort": "external",
+      "field": "Hydrodynamic_size_culture_nm",
+      "n": 702,
+      "blank_n": 0,
+      "not_determined_n": 343,
+      "missing_n": 343,
+      "missing_fraction": 0.4886039886039886,
+      "reported_n": 359,
+      "raw_sheet_rows": 905,
+      "exact_duplicates_removed": 0
+    },
+    {
+      "domain": "strict_lt100nm",
+      "cohort": "external",
+      "field": "Hydrodynamic_size_serum_nm",
+      "n": 702,
+      "blank_n": 0,
+      "not_determined_n": 581,
+      "missing_n": 581,
+      "missing_fraction": 0.8276353276353277,
+      "reported_n": 121,
+      "raw_sheet_rows": 905,
+      "exact_duplicates_removed": 0
+    }
+  ]
+}

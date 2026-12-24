@@ -1,0 +1,5487 @@
+{
+  "analysis": "retrospective round-2 metrics; fixed primary predictions",
+  "archive_commit": "ad5068d5391d03af0ee7616bff775555be210584",
+  "script_sha256": "ff2345201a5811c1f9d29cb7932e1cf6fdee16a197b2e48e7f93a94d803fe7f4",
+  "input_sha256": {
+    "predictions": "3d3dedca1ad1bc8f9d2736f3bebd8ffb6e3cfdd2af6cac42821b16572ea373e3",
+    "calibration_predictions": "d864325a14ab87a12dc63821d3d3d9fa071c78ec175b5ed41e122382ac52724d",
+    "canonical": "4d82dcd72afe3752d38cb449725682760069c786ad2056a207e5a00394e1d0a3",
+    "core_results": "85a30ae3fe04f55cebf6646b7070cd0c3140a14d95f33d705f43a59d100ce0b4",
+    "split_membership": "fea0c695f632f4801e373f06177af03c44bcff64cbd8f76f83b0c843710d215e",
+    "pinned_rf_predictions": "ffb0754cb9c3ba108dcc7f869c148449f159e9fe387fd92c511b874c5d672c5c",
+    "pinned_rf_calibration": "d067a70e8967fef8248c58e24536efc0e2675673276c5a548a225c7112f21900",
+    "pinned_models": "75b9e281c4d1ce58f398be19fe83c6eab4e006f3466b040c3f3856a959eb20a7",
+    "pinned_rf_points": "80763825e7a5cb987d077c5ef040d73c3c9a20aaf4c4eba27394fad21fb1b92c",
+    "pinned_rf_calibration_metrics": "1ec68a1166f83775509af14ea293edd6f632d05cc8c4c867a0ffca5937db82d7",
+    "pinned_rf_thresholds": "c506cc46a033e99d6f6369a8565a7bcbfc81a193a629560c3be10616d0533c6f",
+    "upstream_fit_code": "278e533447f794647153b2eb348c7fe1424bb8d9ade37e5c5265c8b2f1b941b0",
+    "archive_estimator_code": "3d6467be8c36abb171af365f0a11c91444a1df52f4e6cffb525c8a444eba7183",
+    "archive_v2_code": "f6248bdff300e9d7800cf177678d9ffd119debd4d39e616c0385e63fba717869",
+    "archive_calibration_code": "2f5814e8603965d73245936ed9f8e503c5e11d81c100a986eb86c18216aee0cc",
+    "archive_execution": "ed67a0f208df2b695418a8cb4c28bbcc8abb63621dd5e2307704ae956c04a6bc",
+    "archive_v2_execution": "b86aa927304dffe5ace62492d67d2c36328c012d2a078c8013d4880d25feae0d"
+  },
+  "software": {
+    "python": "3.12.10",
+    "numpy": "2.3.2",
+    "pandas": "2.2.2",
+    "scipy": "1.16.3",
+    "scikit_learn": "1.8.0"
+  },
+  "alpha": 0.1,
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 20261118,
+  "required_roster_checks": [
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "test_n": 4116,
+      "test_sources": 115,
+      "folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "complete_canonical_test_roster": true,
+      "exact_ordered_pinned_fold_test_and_calibration_rosters": true,
+      "fit_calibration_test_eligibility_and_all_pairwise_separations": true
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "test_n": 905,
+      "test_sources": 26,
+      "folds": [
+        0
+      ],
+      "complete_canonical_test_roster": true,
+      "exact_ordered_pinned_fold_test_and_calibration_rosters": true,
+      "fit_calibration_test_eligibility_and_all_pairwise_separations": true
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "test_n": 3554,
+      "test_sources": 111,
+      "folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "complete_canonical_test_roster": true,
+      "exact_ordered_pinned_fold_test_and_calibration_rosters": true,
+      "fit_calibration_test_eligibility_and_all_pairwise_separations": true
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "test_n": 702,
+      "test_sources": 26,
+      "folds": [
+        0
+      ],
+      "complete_canonical_test_roster": true,
+      "exact_ordered_pinned_fold_test_and_calibration_rosters": true,
+      "fit_calibration_test_eligibility_and_all_pairwise_separations": true
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "test_n": 4116,
+      "test_sources": 115,
+      "folds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "complete_canonical_test_roster": true,
+      "exact_ordered_pinned_fold_test_and_calibration_rosters": true,
+      "fit_calibration_test_eligibility_and_all_pairwise_separations": true
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "test_n": 905,
+      "test_sources": 26,
+      "folds": [
+        0
+      ],
+      "complete_canonical_test_roster": true,
+      "exact_ordered_pinned_fold_test_and_calibration_rosters": true,
+      "fit_calibration_test_eligibility_and_all_pairwise_separations": true
+    }
+  ],
+  "scalar_checks": [
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "check": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "check": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "source_balanced_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "whole_source_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "class0_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "class1_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "singleton_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "singleton_errors",
+      "abs_difference": 0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "false_negative_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "source_balanced_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "whole_source_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "class0_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "class1_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "singleton_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "singleton_errors",
+      "abs_difference": 0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "false_negative_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "source_balanced_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "whole_source_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "class0_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "class1_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "singleton_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "singleton_errors",
+      "abs_difference": 0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "false_negative_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "source_balanced_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "whole_source_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "class0_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "class1_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "singleton_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "singleton_errors",
+      "abs_difference": 0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "false_negative_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "check": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "check": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "source_balanced_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "whole_source_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "class0_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "class1_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "singleton_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "singleton_errors",
+      "abs_difference": 0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "false_negative_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "source_balanced_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "whole_source_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "class0_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "class1_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "singleton_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "singleton_errors",
+      "abs_difference": 0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "false_negative_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "source_balanced_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "whole_source_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "class0_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "class1_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "singleton_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "singleton_errors",
+      "abs_difference": 0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "false_negative_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "source_balanced_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "whole_source_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "class0_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "class1_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "singleton_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "singleton_errors",
+      "abs_difference": 0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "false_negative_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "check": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "check": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "source_balanced_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "whole_source_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "class0_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "class1_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "singleton_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "singleton_errors",
+      "abs_difference": 0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "false_negative_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "source_balanced_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "whole_source_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "class0_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "class1_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "singleton_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "singleton_errors",
+      "abs_difference": 0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "false_negative_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "source_balanced_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "whole_source_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "class0_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "class1_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "singleton_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "singleton_errors",
+      "abs_difference": 0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "false_negative_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "source_balanced_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "whole_source_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "class0_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "class1_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "singleton_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "singleton_errors",
+      "abs_difference": 0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "false_negative_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "check": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "check": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "source_balanced_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "whole_source_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "class0_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "class1_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "singleton_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "singleton_errors",
+      "abs_difference": 0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "pooled",
+      "check": "false_negative_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "source_balanced_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "whole_source_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "class0_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "class1_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "singleton_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "singleton_errors",
+      "abs_difference": 0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "label_conditional",
+      "check": "false_negative_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "source_balanced_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "whole_source_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "class0_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "class1_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "singleton_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "singleton_errors",
+      "abs_difference": 0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "study_max",
+      "check": "false_negative_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "source_balanced_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "whole_source_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "class0_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "class1_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "singleton_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "singleton_errors",
+      "abs_difference": 0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "method": "one_per_study",
+      "check": "false_negative_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "check": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "check": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "pooled",
+      "check": "row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "pooled",
+      "check": "source_balanced_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "pooled",
+      "check": "whole_source_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "pooled",
+      "check": "class0_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "pooled",
+      "check": "class1_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "pooled",
+      "check": "singleton_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "pooled",
+      "check": "singleton_errors",
+      "abs_difference": 0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "pooled",
+      "check": "false_negative_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "label_conditional",
+      "check": "row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "label_conditional",
+      "check": "source_balanced_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "label_conditional",
+      "check": "whole_source_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "label_conditional",
+      "check": "class0_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "label_conditional",
+      "check": "class1_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "label_conditional",
+      "check": "singleton_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "label_conditional",
+      "check": "singleton_errors",
+      "abs_difference": 0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "label_conditional",
+      "check": "false_negative_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "study_max",
+      "check": "row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "study_max",
+      "check": "source_balanced_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "study_max",
+      "check": "whole_source_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "study_max",
+      "check": "class0_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "study_max",
+      "check": "class1_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "study_max",
+      "check": "singleton_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "study_max",
+      "check": "singleton_errors",
+      "abs_difference": 0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "study_max",
+      "check": "false_negative_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "one_per_study",
+      "check": "row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "one_per_study",
+      "check": "source_balanced_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "one_per_study",
+      "check": "whole_source_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "one_per_study",
+      "check": "class0_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "one_per_study",
+      "check": "class1_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "one_per_study",
+      "check": "singleton_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "one_per_study",
+      "check": "singleton_errors",
+      "abs_difference": 0
+    },
+    {
+      "variant": "logistic",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "one_per_study",
+      "check": "false_negative_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "check": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "check": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "pooled",
+      "check": "row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "pooled",
+      "check": "source_balanced_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "pooled",
+      "check": "whole_source_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "pooled",
+      "check": "class0_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "pooled",
+      "check": "class1_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "pooled",
+      "check": "singleton_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "pooled",
+      "check": "singleton_errors",
+      "abs_difference": 0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "pooled",
+      "check": "false_negative_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "label_conditional",
+      "check": "row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "label_conditional",
+      "check": "source_balanced_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "label_conditional",
+      "check": "whole_source_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "label_conditional",
+      "check": "class0_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "label_conditional",
+      "check": "class1_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "label_conditional",
+      "check": "singleton_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "label_conditional",
+      "check": "singleton_errors",
+      "abs_difference": 0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "label_conditional",
+      "check": "false_negative_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "study_max",
+      "check": "row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "study_max",
+      "check": "source_balanced_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "study_max",
+      "check": "whole_source_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "study_max",
+      "check": "class0_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "study_max",
+      "check": "class1_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "study_max",
+      "check": "singleton_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "study_max",
+      "check": "singleton_errors",
+      "abs_difference": 0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "study_max",
+      "check": "false_negative_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "one_per_study",
+      "check": "row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "one_per_study",
+      "check": "source_balanced_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "one_per_study",
+      "check": "whole_source_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "one_per_study",
+      "check": "class0_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "one_per_study",
+      "check": "class1_row_coverage",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "one_per_study",
+      "check": "singleton_n",
+      "abs_difference": 0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "one_per_study",
+      "check": "singleton_errors",
+      "abs_difference": 0
+    },
+    {
+      "variant": "logistic",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "logistic",
+      "method": "one_per_study",
+      "check": "false_negative_n",
+      "abs_difference": 0
+    }
+  ],
+  "prediction_provenance": [
+    {
+      "regime": "study",
+      "model": "random_forest",
+      "max_abs_probability_difference_from_pinned": 2.220446049250313e-16,
+      "result_probability_source": "pinned_v2_archive",
+      "max_abs_calibration_probability_difference_from_pinned": 2.220446049250313e-16,
+      "calibration_probability_source": "pinned_v2_archive"
+    },
+    {
+      "regime": "study",
+      "model": "logistic",
+      "max_abs_probability_difference_from_pinned": 1.1102230246251565e-16,
+      "result_probability_source": "regenerated_revision_predictions"
+    },
+    {
+      "regime": "external",
+      "model": "random_forest",
+      "max_abs_probability_difference_from_pinned": 2.220446049250313e-16,
+      "result_probability_source": "pinned_v2_archive",
+      "max_abs_calibration_probability_difference_from_pinned": 2.220446049250313e-16,
+      "calibration_probability_source": "pinned_v2_archive"
+    },
+    {
+      "regime": "external",
+      "model": "logistic",
+      "max_abs_probability_difference_from_pinned": 1.1102230246251565e-16,
+      "result_probability_source": "regenerated_revision_predictions"
+    }
+  ],
+  "upstream_binding_sha256": "522c2da7805a7fe073a16bfbf7fb1f696071f0276a7d16504ce39255e0ba54b7",
+  "archive_grid_thresholds_checked": 704,
+  "archive_grid_sets_checked": 292384,
+  "archive_grid_set_disagreements": 0,
+  "explicit_row_bootstrap_oracle_checks": [
+    {
+      "regime": "study",
+      "draw": 0,
+      "auroc_abs_difference": 1.1102230246251565e-16,
+      "brier_abs_difference": 8.673617379884035e-19
+    },
+    {
+      "regime": "study",
+      "draw": 105,
+      "auroc_abs_difference": 0.0,
+      "brier_abs_difference": 3.469446951953614e-18
+    },
+    {
+      "regime": "study",
+      "draw": 210,
+      "auroc_abs_difference": 0.0,
+      "brier_abs_difference": 3.8163916471489756e-17
+    },
+    {
+      "regime": "study",
+      "draw": 315,
+      "auroc_abs_difference": 0.0,
+      "brier_abs_difference": 5.551115123125783e-17
+    },
+    {
+      "regime": "study",
+      "draw": 420,
+      "auroc_abs_difference": 1.1102230246251565e-16,
+      "brier_abs_difference": 3.122502256758253e-17
+    },
+    {
+      "regime": "study",
+      "draw": 526,
+      "auroc_abs_difference": 1.1102230246251565e-16,
+      "brier_abs_difference": 4.5102810375396984e-17
+    },
+    {
+      "regime": "study",
+      "draw": 631,
+      "auroc_abs_difference": 0.0,
+      "brier_abs_difference": 2.6020852139652106e-18
+    },
+    {
+      "regime": "study",
+      "draw": 736,
+      "auroc_abs_difference": 2.220446049250313e-16,
+      "brier_abs_difference": 2.6020852139652106e-17
+    },
+    {
+      "regime": "study",
+      "draw": 841,
+      "auroc_abs_difference": 0.0,
+      "brier_abs_difference": 1.9081958235744878e-17
+    },
+    {
+      "regime": "study",
+      "draw": 946,
+      "auroc_abs_difference": 0.0,
+      "brier_abs_difference": 1.474514954580286e-17
+    },
+    {
+      "regime": "study",
+      "draw": 1052,
+      "auroc_abs_difference": 0.0,
+      "brier_abs_difference": 1.734723475976807e-17
+    },
+    {
+      "regime": "study",
+      "draw": 1157,
+      "auroc_abs_difference": 1.1102230246251565e-16,
+      "brier_abs_difference": 3.469446951953614e-18
+    },
+    {
+      "regime": "study",
+      "draw": 1262,
+      "auroc_abs_difference": 0.0,
+      "brier_abs_difference": 5.204170427930421e-18
+    },
+    {
+      "regime": "study",
+      "draw": 1367,
+      "auroc_abs_difference": 1.1102230246251565e-16,
+      "brier_abs_difference": 1.734723475976807e-18
+    },
+    {
+      "regime": "study",
+      "draw": 1472,
+      "auroc_abs_difference": 0.0,
+      "brier_abs_difference": 4.85722573273506e-17
+    },
+    {
+      "regime": "study",
+      "draw": 1578,
+      "auroc_abs_difference": 0.0,
+      "brier_abs_difference": 2.2551405187698492e-17
+    },
+    {
+      "regime": "study",
+      "draw": 1683,
+      "auroc_abs_difference": 0.0,
+      "brier_abs_difference": 4.163336342344337e-17
+    },
+    {
+      "regime": "study",
+      "draw": 1788,
+      "auroc_abs_difference": 2.220446049250313e-16,
+      "brier_abs_difference": 4.255493527005605e-18
+    },
+    {
+      "regime": "study",
+      "draw": 1893,
+      "auroc_abs_difference": 0.0,
+      "brier_abs_difference": 3.469446951953614e-17
+    },
+    {
+      "regime": "study",
+      "draw": 1999,
+      "auroc_abs_difference": 0.0,
+      "brier_abs_difference": 6.938893903907228e-18
+    },
+    {
+      "regime": "external",
+      "draw": 0,
+      "auroc_abs_difference": 1.1102230246251565e-16,
+      "brier_abs_difference": 3.469446951953614e-18
+    },
+    {
+      "regime": "external",
+      "draw": 105,
+      "auroc_abs_difference": 0.0,
+      "brier_abs_difference": 1.734723475976807e-18
+    },
+    {
+      "regime": "external",
+      "draw": 210,
+      "auroc_abs_difference": 1.1102230246251565e-16,
+      "brier_abs_difference": 1.951563910473908e-18
+    },
+    {
+      "regime": "external",
+      "draw": 315,
+      "auroc_abs_difference": 0.0,
+      "brier_abs_difference": 3.469446951953614e-18
+    },
+    {
+      "regime": "external",
+      "draw": 420,
+      "auroc_abs_difference": 1.1102230246251565e-16,
+      "brier_abs_difference": 6.938893903907228e-18
+    },
+    {
+      "regime": "external",
+      "draw": 526,
+      "auroc_abs_difference": 1.1102230246251565e-16,
+      "brier_abs_difference": 6.938893903907228e-18
+    },
+    {
+      "regime": "external",
+      "draw": 631,
+      "auroc_abs_difference": 1.1102230246251565e-16,
+      "brier_abs_difference": 3.469446951953614e-18
+    },
+    {
+      "regime": "external",
+      "draw": 736,
+      "auroc_abs_difference": 1.1102230246251565e-16,
+      "brier_abs_difference": 5.204170427930421e-18
+    },
+    {
+      "regime": "external",
+      "draw": 841,
+      "auroc_abs_difference": 1.1102230246251565e-16,
+      "brier_abs_difference": 0.0
+    },
+    {
+      "regime": "external",
+      "draw": 946,
+      "auroc_abs_difference": 0.0,
+      "brier_abs_difference": 7.15573433840433e-18
+    },
+    {
+      "regime": "external",
+      "draw": 1052,
+      "auroc_abs_difference": 2.220446049250313e-16,
+      "brier_abs_difference": 3.469446951953614e-18
+    },
+    {
+      "regime": "external",
+      "draw": 1157,
+      "auroc_abs_difference": 1.1102230246251565e-16,
+      "brier_abs_difference": 8.673617379884035e-19
+    },
+    {
+      "regime": "external",
+      "draw": 1262,
+      "auroc_abs_difference": 0.0,
+      "brier_abs_difference": 3.469446951953614e-18
+    },
+    {
+      "regime": "external",
+      "draw": 1367,
+      "auroc_abs_difference": 1.1102230246251565e-16,
+      "brier_abs_difference": 4.336808689942018e-18
+    },
+    {
+      "regime": "external",
+      "draw": 1472,
+      "auroc_abs_difference": 1.1102230246251565e-16,
+      "brier_abs_difference": 0.0
+    },
+    {
+      "regime": "external",
+      "draw": 1578,
+      "auroc_abs_difference": 1.1102230246251565e-16,
+      "brier_abs_difference": 1.734723475976807e-18
+    },
+    {
+      "regime": "external",
+      "draw": 1683,
+      "auroc_abs_difference": 0.0,
+      "brier_abs_difference": 3.469446951953614e-18
+    },
+    {
+      "regime": "external",
+      "draw": 1788,
+      "auroc_abs_difference": 0.0,
+      "brier_abs_difference": 6.938893903907228e-18
+    },
+    {
+      "regime": "external",
+      "draw": 1893,
+      "auroc_abs_difference": 1.1102230246251565e-16,
+      "brier_abs_difference": 1.734723475976807e-18
+    },
+    {
+      "regime": "external",
+      "draw": 1999,
+      "auroc_abs_difference": 1.1102230246251565e-16,
+      "brier_abs_difference": 4.7704895589362195e-18
+    }
+  ],
+  "point_metric_explicit_row_oracle_checks": [
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 0,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 0,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 0,
+      "metric": "brier",
+      "abs_difference": 5.551115123125783e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 105,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 105,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 105,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 210,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 210,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 210,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 315,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 315,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 315,
+      "metric": "brier",
+      "abs_difference": 5.551115123125783e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 420,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 420,
+      "metric": "average_precision",
+      "abs_difference": 5.551115123125783e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 420,
+      "metric": "brier",
+      "abs_difference": 2.7755575615628914e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 526,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 526,
+      "metric": "average_precision",
+      "abs_difference": 5.551115123125783e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 526,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 631,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 631,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 631,
+      "metric": "brier",
+      "abs_difference": 2.7755575615628914e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 736,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 736,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 736,
+      "metric": "brier",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 841,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 841,
+      "metric": "average_precision",
+      "abs_difference": 5.551115123125783e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 841,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 946,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 946,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 946,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1052,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1052,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1052,
+      "metric": "brier",
+      "abs_difference": 5.551115123125783e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1157,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1157,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1157,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1262,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1262,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1262,
+      "metric": "brier",
+      "abs_difference": 8.326672684688674e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1367,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1367,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1367,
+      "metric": "brier",
+      "abs_difference": 5.551115123125783e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1472,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1472,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1472,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1578,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1578,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1578,
+      "metric": "brier",
+      "abs_difference": 5.551115123125783e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1683,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1683,
+      "metric": "average_precision",
+      "abs_difference": 5.551115123125783e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1683,
+      "metric": "brier",
+      "abs_difference": 5.551115123125783e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1788,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1788,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1788,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1893,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1893,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1893,
+      "metric": "brier",
+      "abs_difference": 5.551115123125783e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1999,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1999,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "study",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1999,
+      "metric": "brier",
+      "abs_difference": 2.7755575615628914e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 0,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 0,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 0,
+      "metric": "brier",
+      "abs_difference": 1.3877787807814457e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 105,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 105,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 105,
+      "metric": "brier",
+      "abs_difference": 2.7755575615628914e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 210,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 210,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 210,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 315,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 315,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 315,
+      "metric": "brier",
+      "abs_difference": 2.7755575615628914e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 420,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 420,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 420,
+      "metric": "brier",
+      "abs_difference": 2.7755575615628914e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 526,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 526,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 526,
+      "metric": "brier",
+      "abs_difference": 2.7755575615628914e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 631,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 631,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 631,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 736,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 736,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 736,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 841,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 841,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 841,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 946,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 946,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 946,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1052,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1052,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1052,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1157,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1157,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1157,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1262,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1262,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1262,
+      "metric": "brier",
+      "abs_difference": 2.7755575615628914e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1367,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1367,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1367,
+      "metric": "brier",
+      "abs_difference": 2.7755575615628914e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1472,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1472,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1472,
+      "metric": "brier",
+      "abs_difference": 1.3877787807814457e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1578,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1578,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1578,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1683,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1683,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1683,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1788,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1788,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1788,
+      "metric": "brier",
+      "abs_difference": 2.7755575615628914e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1893,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1893,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1893,
+      "metric": "brier",
+      "abs_difference": 2.7755575615628914e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1999,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1999,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "external",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1999,
+      "metric": "brier",
+      "abs_difference": 2.7755575615628914e-17
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 0,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 0,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 0,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 105,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 105,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 105,
+      "metric": "brier",
+      "abs_difference": 2.7755575615628914e-17
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 210,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 210,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 210,
+      "metric": "brier",
+      "abs_difference": 5.551115123125783e-17
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 315,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 315,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 315,
+      "metric": "brier",
+      "abs_difference": 2.7755575615628914e-17
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 420,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 420,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 420,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 526,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 526,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 526,
+      "metric": "brier",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 631,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 631,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 631,
+      "metric": "brier",
+      "abs_difference": 5.551115123125783e-17
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 736,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 736,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 736,
+      "metric": "brier",
+      "abs_difference": 5.551115123125783e-17
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 841,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 841,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 841,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 946,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 946,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 946,
+      "metric": "brier",
+      "abs_difference": 2.7755575615628914e-17
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1052,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1052,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1052,
+      "metric": "brier",
+      "abs_difference": 2.7755575615628914e-17
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1157,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1157,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1157,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1262,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1262,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1262,
+      "metric": "brier",
+      "abs_difference": 5.551115123125783e-17
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1367,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1367,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1367,
+      "metric": "brier",
+      "abs_difference": 5.551115123125783e-17
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1472,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1472,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1472,
+      "metric": "brier",
+      "abs_difference": 2.7755575615628914e-17
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1578,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1578,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1578,
+      "metric": "brier",
+      "abs_difference": 8.326672684688674e-17
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1683,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1683,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1683,
+      "metric": "brier",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1788,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1788,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1788,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1893,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1893,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1893,
+      "metric": "brier",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1999,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1999,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "study",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1999,
+      "metric": "brier",
+      "abs_difference": 2.7755575615628914e-17
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 0,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 0,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 0,
+      "metric": "brier",
+      "abs_difference": 1.3877787807814457e-17
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 105,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 105,
+      "metric": "average_precision",
+      "abs_difference": 2.220446049250313e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 105,
+      "metric": "brier",
+      "abs_difference": 2.7755575615628914e-17
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 210,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 210,
+      "metric": "average_precision",
+      "abs_difference": 2.220446049250313e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 210,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 315,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 315,
+      "metric": "average_precision",
+      "abs_difference": 2.220446049250313e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 315,
+      "metric": "brier",
+      "abs_difference": 2.7755575615628914e-17
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 420,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 420,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 420,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 526,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 526,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 526,
+      "metric": "brier",
+      "abs_difference": 2.7755575615628914e-17
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 631,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 631,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 631,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 736,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 736,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 736,
+      "metric": "brier",
+      "abs_difference": 5.551115123125783e-17
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 841,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 841,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 841,
+      "metric": "brier",
+      "abs_difference": 2.7755575615628914e-17
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 946,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 946,
+      "metric": "average_precision",
+      "abs_difference": 3.3306690738754696e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 946,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1052,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1052,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1052,
+      "metric": "brier",
+      "abs_difference": 2.7755575615628914e-17
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1157,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1157,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1157,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1262,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1262,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1262,
+      "metric": "brier",
+      "abs_difference": 2.7755575615628914e-17
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1367,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1367,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1367,
+      "metric": "brier",
+      "abs_difference": 2.7755575615628914e-17
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1472,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1472,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1472,
+      "metric": "brier",
+      "abs_difference": 1.3877787807814457e-17
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1578,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1578,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1578,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1683,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1683,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1683,
+      "metric": "brier",
+      "abs_difference": 1.3877787807814457e-17
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1788,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1788,
+      "metric": "average_precision",
+      "abs_difference": 2.220446049250313e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1788,
+      "metric": "brier",
+      "abs_difference": 2.7755575615628914e-17
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1893,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1893,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1893,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1999,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1999,
+      "metric": "average_precision",
+      "abs_difference": 2.220446049250313e-16
+    },
+    {
+      "variant": "nano_context",
+      "regime": "external",
+      "fit_domain": "strict_lt100nm",
+      "evaluation_domain": "strict_lt100nm",
+      "model": "random_forest",
+      "draw": 1999,
+      "metric": "brier",
+      "abs_difference": 2.7755575615628914e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 0,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 0,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 0,
+      "metric": "brier",
+      "abs_difference": 1.3877787807814457e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 105,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 105,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 105,
+      "metric": "brier",
+      "abs_difference": 1.3877787807814457e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 210,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 210,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 210,
+      "metric": "brier",
+      "abs_difference": 1.3877787807814457e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 315,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 315,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 315,
+      "metric": "brier",
+      "abs_difference": 1.3877787807814457e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 420,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 420,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 420,
+      "metric": "brier",
+      "abs_difference": 1.3877787807814457e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 526,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 526,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 526,
+      "metric": "brier",
+      "abs_difference": 1.3877787807814457e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 631,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 631,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 631,
+      "metric": "brier",
+      "abs_difference": 1.3877787807814457e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 736,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 736,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 736,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 841,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 841,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 841,
+      "metric": "brier",
+      "abs_difference": 1.3877787807814457e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 946,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 946,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 946,
+      "metric": "brier",
+      "abs_difference": 1.3877787807814457e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1052,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1052,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1052,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1157,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1157,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1157,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1262,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1262,
+      "metric": "average_precision",
+      "abs_difference": 2.220446049250313e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1262,
+      "metric": "brier",
+      "abs_difference": 2.7755575615628914e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1367,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1367,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1367,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1472,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1472,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1472,
+      "metric": "brier",
+      "abs_difference": 1.3877787807814457e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1578,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1578,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1578,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1683,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1683,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1683,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1788,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1788,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1788,
+      "metric": "brier",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1893,
+      "metric": "auroc",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1893,
+      "metric": "average_precision",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1893,
+      "metric": "brier",
+      "abs_difference": 1.3877787807814457e-17
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1999,
+      "metric": "auroc",
+      "abs_difference": 1.1102230246251565e-16
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1999,
+      "metric": "average_precision",
+      "abs_difference": 0.0
+    },
+    {
+      "variant": "baseline",
+      "regime": "row",
+      "fit_domain": "full_range",
+      "evaluation_domain": "full_range",
+      "model": "random_forest",
+      "draw": 1999,
+      "metric": "brier",
+      "abs_difference": 2.7755575615628914e-17
+    }
+  ],
+  "output_rows": {
+    "round2_model_comparison.csv": 4,
+    "round2_bootstrap_draws.csv": 4000,
+    "round2_within_source_auroc_summary.csv": 6,
+    "round2_within_source_auroc.csv": 419,
+    "round2_calibration_summary.csv": 30,
+    "round2_calibration_by_source.csv": 2095,
+    "round2_calibration_thresholds.csv": 180,
+    "round2_singleton_composition.csv": 60,
+    "round2_singleton_rows.csv": 28782,
+    "round2_rf_point_intervals.csv": 15,
+    "round2_rf_point_bootstrap_draws.csv": 10000,
+    "round2_rf_coverage_intervals.csv": 160,
+    "round2_rf_alpha_grid.csv": 160,
+    "round2_threshold_reconstruction_checks.csv": 24,
+    "round2_archive_grid_reconstruction.csv": 352,
+    "round2_role_bindings.csv": 69,
+    "round2_main_table3.csv": 5,
+    "round2_main_table4.csv": 12
+  },
+  "output_sha256": {
+    "round2_model_comparison.csv": "0422c035e33a44e925ffadda9c33d148a0ad5c274dbdd12db5b23417b1c1f904",
+    "round2_bootstrap_draws.csv": "042fca3f072b3f0c07857cb07219160f4667f37157a452a777e010a51d205782",
+    "round2_within_source_auroc_summary.csv": "3fa6318abc41378f154456ef69a6c435fe0face05f9d98d1cd81d4f2f7574c8b",
+    "round2_within_source_auroc.csv": "7cfb2d9aac3a78cc5e7918d3d4a731e2b333c2d159843bc08da308bd9deb91e9",
+    "round2_calibration_summary.csv": "8d0109ef6347115dee3789cab5f75c09c1275487f4a1877060962699d1cd270f",
+    "round2_calibration_by_source.csv": "8a9a9e90f229252fd86a2936dfdfc3fdff0a5a5dad6356fda6b377a784037431",
+    "round2_calibration_thresholds.csv": "a318b5afea6f0045f3cad97bafe348ecebb11febfd2d3c673fcb67bfc7e15338",
+    "round2_singleton_composition.csv": "9d2934e31406e4690ad702115e2d191ad71dd75d9d6e9535895ae5a96a055967",
+    "round2_singleton_rows.csv": "03317b9ed99c6e4d7c815c4d52076164076270d7a7cb02ef167ea2121dc2bb77",
+    "round2_rf_point_intervals.csv": "87cbf217722b71a1ab02083b4e12569fdb7c0654e0066ca81c8f4b182f68c43f",
+    "round2_rf_point_bootstrap_draws.csv": "48fd069fc09d960830bce1bcf9b266131d688d5ae5b5727dbc8143046bf60abd",
+    "round2_rf_coverage_intervals.csv": "d1681219b0eaf79746a1dad3e8fb87b15828265b59971801f705df0afc79eff5",
+    "round2_rf_alpha_grid.csv": "76a928a969b6f79c9ae6183377d59d09a6f30aed758d198708625366a89718c3",
+    "round2_threshold_reconstruction_checks.csv": "c716ca88f748660ba209573fcf1dee5bcd3850c5c7102f8ef056f1d0a75eabad",
+    "round2_archive_grid_reconstruction.csv": "e86f664ca3395bf5efdc1d3582ac9d953c9a4125626e2ec1e4a365b480730cb5",
+    "round2_role_bindings.csv": "d7b413fc03ae0cd7d2517ead5d3866747129cea1159f89332ebf5be27eb18eaf",
+    "round2_main_table3.csv": "32b5cb7e524c171282cc383c7bea1953850a527cbd27872e7de62f9f5f2a0b98",
+    "round2_main_table4.csv": "813ddd417c41aae571032d2d1709b396dcd9315b4d8c19d41bc798f2e4ab3a4b"
+  },
+  "no_model_refitting_or_tuning": true
+}

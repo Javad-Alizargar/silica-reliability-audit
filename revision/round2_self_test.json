@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "test_groups": [
+    "finite-sample ranks, infinite and exact-tie thresholds",
+    "class-present source denominators, empty sets and no-singleton errors",
+    "unequal source weights and absent outcome class",
+    "group-class maxima and missing calibration class",
+    "RF AUROC/AP/Brier oracle and class-coverage bootstrap intervals",
+    "coverage interval values and undefined draws versus explicit duplicated-source oracle",
+    "paired tied-score AUROC, scalar oracle, duplicate blocks, degenerate draws and exact row matching",
+    "within-source AUROC excludes single-class sources"
+  ]
+}

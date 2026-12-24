@@ -1,0 +1,17 @@
+{
+  "archived_learning_orders": 5,
+  "expanded_learning_orders": 10,
+  "fitting_source_counts": [
+    10,
+    20,
+    40,
+    60,
+    86
+  ],
+  "expanded_order_budget_records": 50,
+  "matched_archived_order_budget_records": 25,
+  "maximum_auroc_difference_for_original_five": 0.0,
+  "new_reduced_source_fits_in_round1": 20,
+  "full_86_source_model": "One existing full-source fit reused across all orders; permutation does not alter the full-source subset.",
+  "wording": "The original analysis used five source permutations; the revision expanded the reduced-source analysis to ten permutations, retaining the same 86-source pool and fixed calibration/evaluation sets."
+}

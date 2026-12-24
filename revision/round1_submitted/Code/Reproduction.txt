@@ -1,0 +1,18 @@
+Revision-stage analyses for manuscript ai-4747765
+
+The scripts use Python 3.12 and the public archive release v2.0.1 (commit ad5068d5391d03af0ee7616bff775555be210584) of https://github.com/Javad-Alizargar/silica-reliability-audit. The underlying Martin et al. data are distributed under CC BY-NC 4.0.
+
+Clone the pinned release into the archive folder alongside these scripts:
+  git clone --branch v2.0.1 https://github.com/Javad-Alizargar/silica-reliability-audit.git archive
+  git -C archive rev-parse HEAD
+  python -m pip install -r requirements-revision.txt
+
+For the descriptor analysis, download nn2c11968_si_003.xlsx from https://doi.org/10.1021/acsnano.2c11968.s003 and save it next to the scripts. The descriptor script verifies the publisher workbook checksum.
+
+Run:
+  python reanalyse.py
+  python descriptor_reanalysis.py
+  python repeat_analysis.py
+  python frozen_revision.py archive .
+
+The scripts write reproducible result tables in the working directory. Blank rates in CSV files indicate an undefined denominator, such as singleton error when no singletons were available. Blank thresholds in calibration_source_budgets.csv and class_source_thresholds.csv indicate that the finite-sample rank was unavailable and the corresponding threshold was set to infinity.
